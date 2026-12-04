@@ -344,3 +344,23 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - Main loops (frame end): $104440, $1045A4, $15B6FC are `jal FlushCache` right after the frame's END tag
   is written (delay slot) - a place to run per-frame code that may still append packets.
 - Training battle: no comm report voices (only tutorial dialogue from A01, shown as text).
+
+## Battle subtitles (tools/battlesubs.py, 2026-12-04)
+- Message objects: pool of 128 x 0x140 bytes at $1FFBA0 ($1481E8 allocates; word 0 = flags, 0 = free).
+  +8 = letter count ($148548), +0x20/+0x24 = x, y (1/16 px), +0x130 = owning script thread, +0x134 =
+  message (80-byte records). Script command 0x22 ($148580): sub 0 new object, 1 free (releases letters),
+  2 set message, 3 load its letters ($148250 per record with (flags & 3) == 0, then a DMA "call" tag to
+  $191A00), 4 release letters and clear +0x134.
+- Letter cache: 144 cells, table at $295BA0 (key = glyph * 180, refcount); $148250 (key, record+0x18)
+  finds or loads a letter (upload packet into the frame's list) and writes the record's u, v; $1484F8
+  (key) releases. All English text together uses 109 different letters: English alone can't fill it.
+- Help line (bottom of the battle screen): flags 3 (bit 1 = shown?) at x 0x2E0, y 0x1840. Slot 1 is a
+  system help line at the same place (owner in .data); the battle's own comes later in the pool (slot 24
+  in the training, 28 / 34 in others). Both shown during dialogue (slot 1 behind the dialogue box).
+- Our code: VOICE_HOOK on the voice-start calls $160B2C/$160C14, TICK in place of the packet-pointer load
+  before the END tag of the main loops ($10442C, $104590, $15B6E8; the delay slot `por a1,zero,zero` is
+  redone at TICK's end). Swapping the help line's message keeps the cache balanced (checked: same refcounts
+  before and after two back-to-back test lines).
+- Battle stage: global 0x0F ($2A745C) is read by the battle script (sbattle.dat) to pick the map; at the
+  first chapter's menu it is 1. Setting 2-5 there loads other maps but still the training mission; 6 gave
+  a black screen. A real (non-training) battle hasn't been reached on a test disc yet.

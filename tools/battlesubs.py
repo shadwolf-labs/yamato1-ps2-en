@@ -18,8 +18,10 @@ How (NOTES.md "Voice clips" and "Battle subtitles"):
 - Messages: u16 per letter (glyph number; 0x8000|px = a space of px pixels; 0xFFFE new line; 0xFFFF end),
   letter widths in WIDTHS (pixels, one byte per glyph).
 
-Text: script/battlevoices.tsv: clip (E00_012) <tab> English. Clips not listed get no subtitle (e.g. those
-already shown as a battle message). work/btable.json (from work/btable.py) maps clips to (file, sector).
+Text: script/battlevoices.tsv: clip (E00_012) <tab> keys <tab> event <tab> English. keys = the (voice file
+: start sector) pairs the battle script plays the clip with, e.g. "27:10866" (voice tables of
+dat/sbattle.dat, NOTES.md); event = kind of event (0-73, docs/battlevoices.md). Clips not listed get no
+subtitle (the reports, already shown as battle messages).
 Test discs: YM_BSUBTEST=1 shows a test line for every voice (also story voices).
 """
 import json
@@ -46,19 +48,22 @@ HOOKS = {0x160B2C: (0x0C058272, "VOICE_HOOK"), 0x160C14: (0x0C058272, "VOICE_HOO
 
 
 def load():
+    """-> {clip: (set of (file, sector), English)}"""
     rows = {}
     if os.path.exists(TSV):
         for line in open(TSV, encoding="utf-8"):
             if not line.strip() or line.startswith("#"):
                 continue
             f = line.rstrip("\n").split("\t")
-            if len(f) >= 2 and f[1].strip():
-                rows[f[0]] = f[1].strip()
+            if len(f) >= 4 and f[3].strip():
+                keys = {tuple(int(x) for x in k.split(":")) for k in f[1].split(",")}
+                rows[f[0]] = (keys, f[3].strip())
     return rows
 
 
 def clip_keys():
-    """clip name -> set of (file, sector) the battle script plays it with."""
+    """clip name -> set of (file, sector) the battle script plays it with (work/btable.json: for making
+    the tsv only)."""
     out = {}
     for ev in json.load(open(BTABLE)):
         for sec, cnt, hits in ev:
@@ -92,19 +97,17 @@ def encode(text):
 def build():
     """-> dict: blob (data block), offs (label -> offset in the block), consts."""
     rows = load()
-    keys = clip_keys()
+    if TEST:
+        rows = {"_test": (set(), "Test: battle radio subtitle. All ships, wing formation!")}
     msgs, index, widths = [], {}, {}
     entries = []
-    texts = dict(rows)
-    if TEST:
-        texts = {"_test": "Test: battle radio subtitle. All ships, wing formation!"}
-    for clip, text in sorted(texts.items()):
+    for clip, (keys, text) in sorted(rows.items()):
         if text not in index:
             enc, used = encode(text)
             widths.update(used)
             index[text] = sum(len(m) for m in msgs) * 2
             msgs.append(enc)
-        for f, sec in sorted(keys.get(clip, ())):
+        for f, sec in sorted(keys):
             assert sec < 0x10000
             entries.append((f << 16 | sec, index[text]))
     entries.sort()
