@@ -339,10 +339,10 @@ glyph	char	source
 337	決	auto:order:0.538
 338	限	auto:order:0.385
 339	護	auto:best:0.422
-340	雫	auto:order:0.425
+340	甲	fixed
 341	正	auto:best:0.651
 342	統	auto:order:0.406
-343	衍	auto:order:0.367
+343	行	fixed
 344	攻	auto:best:0.516
 345	降	auto:best:0.725
 346	高	auto:best:0.693
@@ -365,7 +365,7 @@ glyph	char	source
 363	示	auto:best:0.572
 364	自	auto:best:0.646
 365	式	auto:best:0.584
-366	竺	auto:best:0.528
+366	主	fixed
 367	収	auto:best:0.432
 368	修	auto:best:0.640
 369	重	auto:best:0.462
@@ -432,13 +432,13 @@ glyph	char	source
 430	統	auto:order:0.486
 431	闘	auto:order:0.516
 432	動	auto:best:0.604
-433	哭	auto:best:0.469
+433	突	fixed
 434	式	auto:best:0.467
 435	認	auto:best:0.430
 436	波	auto:best:0.558
 437	破	auto:best:0.614
-438	憮	auto:order:0.232
-439	爍	auto:best:0.399
+438	燃	fixed
+439	爆	fixed
 440	発	auto:best:0.579
 441	板	auto:best:0.465
 442	盤	auto:best:0.575
@@ -469,7 +469,7 @@ glyph	char	source
 467	力	auto:best:0.742
 468	列	auto:best:0.676
 469	惑	auto:best:0.660
-470	咯	auto:order:0.294
+470	路	fixed
 471	弩	auto:best:0.633
 472	々	auto:best:0.713
 473	以	auto:best:0.478
@@ -484,7 +484,7 @@ glyph	char	source
 482	議	auto:best:0.615
 483	久	auto:best:0.660
 484	技	auto:best:0.659
-485	杵	auto:order:0.540
+485	許	fixed
 486	供	auto:best:0.577
 487	興	auto:best:0.362
 488	鏡	auto:best:0.440
@@ -620,8 +620,8 @@ glyph	char	source
 618	閣	auto:order:0.581
 619	隔	auto:order:0.399
 620	学	auto:best:0.655
-621	山	auto:order:0.371
-622	粢	auto:order:0.565
+621	街	fixed
+622	楽	fixed
 623	舅	auto:order:0.360
 624	完	auto:best:0.760
 625	官	auto:order:0.669
@@ -674,11 +674,11 @@ glyph	char	source
 672	掘	auto:best:0.469
 673	携	auto:best:0.610
 674	敬	auto:best:0.550
-675	糸	auto:best:0.629
+675	系	fixed
 676	縵	auto:best:0.366
 677	訓	auto:best:0.633
 678	継	auto:best:0.441
-679	壯	auto:best:0.483
+679	計	fixed
 680	輊	auto:best:0.432
 681	兄	auto:best:0.695
 682	激	auto:best:0.524
@@ -695,7 +695,7 @@ glyph	char	source
 693	減	auto:order:0.537
 694	源	auto:best:0.493
 695	現	auto:best:0.437
-696	絃	auto:best:0.578
+696	舷	fixed
 697	呼	auto:best:0.696
 698	固	auto:best:0.648
 699	故	auto:best:0.696
@@ -712,7 +712,7 @@ glyph	char	source
 710	向	auto:best:0.587
 711	構	auto:best:0.603
 712	宰	auto:order:0.713
-713	竒	auto:order:0.519
+713	考	fixed
 714	衢	auto:order:0.328
 715	校	auto:best:0.614
 716	鉱	auto:order:0.524
@@ -733,7 +733,7 @@ glyph	char	source
 731	崎	auto:best:0.682
 732	錯	auto:best:0.485
 733	酸	auto:best:0.522
-734	設	auto:order:0.444
+734	殺	fixed
 735	剌	auto:best:0.525
 736	司	auto:best:0.681
 737	士	auto:order:0.666
@@ -742,7 +742,7 @@ glyph	char	source
 740	市	auto:best:0.701
 741	敗	auto:order:0.391
 742	攴	auto:order:0.564
-743	蓙	auto:order:0.486
+743	産	fixed
 744	算	auto:best:0.584
 745	私	auto:best:0.615
 746	紙	auto:order:0.368
@@ -770,9 +770,9 @@ glyph	char	source
 768	充	auto:best:0.556
 769	十	auto:best:0.580
 770	従	auto:best:0.483
-771	縱	auto:best:0.429
+771	縦	fixed
 772	諤	auto:order:0.372
-773	衛	auto:order:0.358
+773	術	fixed
 774	蹴	auto:best:0.297
 775	集	auto:best:0.681
 776	準	auto:order:0.635
@@ -802,7 +802,7 @@ glyph	char	source
 800	情	auto:best:0.668
 801	浄	auto:best:0.604
 802	申	auto:best:0.741
-803	抻	auto:best:0.694
+803	神	fixed
 804	触	auto:best:0.376
 805	侵	auto:best:0.431
 806	陣	auto:best:0.640
@@ -1059,7 +1059,7 @@ glyph	char	source
 1057	露	auto:best:0.330
 1058	労	auto:best:0.629
 1059	腕	auto:best:0.512
-1060	孅	auto:best:0.431
+1060	殲	fixed
 1061	廂	auto:best:0.466
 1062	站	auto:best:0.520
 1063	网	auto:order:0.126
@@ -1072,12 +1072,12 @@ glyph	char	source
 1070	囗	auto:order:0.104
 1071	夊	auto:order:0.178
 1072	洙	auto:order:0.257
-1073	疆	auto:order:0.260
-1074	竄	auto:order:0.323
-1075	 	auto:order:0.000
-1076	丗	auto:best:0.441
-1077	屎	auto:best:0.251
-1078	逋	auto:order:0.369
+1073	Ⅷ	fixed
+1074	Ⅸ	fixed
+1075	Ⅰ	fixed
+1076	Ⅲ	fixed
+1077	Ⅳ	fixed
+1078	Ⅶ	fixed
 1079	綾	auto:best:0.507
 1080	夷	auto:best:0.648
 1081	衣	auto:best:0.499
@@ -1103,7 +1103,7 @@ glyph	char	source
 1101	質	auto:best:0.613
 1102	城	auto:best:0.672
 1103	榛	auto:order:0.392
-1104	責	auto:order:0.454
+1104	青	fixed
 1105	智	auto:order:0.406
 1106	張	auto:order:0.369
 1107	朝	auto:best:0.363
@@ -1121,7 +1121,7 @@ glyph	char	source
 1119	麿	auto:order:0.369
 1120	夕	auto:best:0.725
 1121	莱	auto:best:0.741
-1122	怜	auto:order:0.430
+1122	鈴	fixed
 1123	零	auto:best:0.603
 1124	六	auto:best:0.705
 1125	朧	auto:best:0.322
@@ -1204,7 +1204,7 @@ glyph	char	source
 1202	笆	auto:order:0.531
 1203	糺	auto:order:0.391
 1204	譯	auto:order:0.290
-1205	迚	auto:order:0.269
+1205	逆	fixed
 1206	偽	auto:best:0.718
 1207	儀	auto:best:0.609
 1208	仇	auto:best:0.676
@@ -1304,7 +1304,7 @@ glyph	char	source
 1302	讐	auto:best:0.505
 1303	瞬	auto:best:0.488
 1304	往	auto:order:0.638
-1305	願	auto:best:0.484
+1305	順	fixed
 1306	所	auto:best:0.514
 1307	署	auto:best:0.472
 1308	除	auto:best:0.673
@@ -1328,8 +1328,8 @@ glyph	char	source
 1326	霎	auto:order:0.291
 1327	伸	auto:best:0.723
 1328	刃	auto:best:0.756
-1329	穫	auto:order:0.407
-1330	屈	auto:order:0.315
+1329	寝	fixed
+1330	尽	fixed
 1331	慎	auto:order:0.616
 1332	振	auto:best:0.530
 1333	森	auto:best:0.574
@@ -1373,7 +1373,7 @@ glyph	char	source
 1371	端	auto:best:0.660
 1372	奮	auto:order:0.452
 1373	曖	auto:order:0.398
-1374	迎	auto:best:0.402
+1374	辿	fixed
 1375	髄	auto:order:0.339
 1376	単	auto:best:0.587
 1377	恥	auto:best:0.546
@@ -1396,7 +1396,7 @@ glyph	char	source
 1394	頂	auto:best:0.555
 1395	鳥	auto:best:0.702
 1396	鎮	auto:best:0.581
-1397	嗔	auto:best:0.285
+1397	墜	fixed
 1398	痛	auto:best:0.380
 1399	掴	auto:order:0.523
 1400	潰	auto:best:0.581
@@ -1436,7 +1436,7 @@ glyph	char	source
 1434	被	auto:best:0.662
 1435	費	auto:order:0.471
 1436	尾	auto:best:0.575
-1437	夷	auto:best:0.497
+1437	美	fixed
 1438	賛	auto:order:0.448
 1439	紐	auto:best:0.405
 1440	百	auto:best:0.673
@@ -1456,7 +1456,7 @@ glyph	char	source
 1454	暮	auto:best:0.557
 1455	吠	auto:best:0.588
 1456	烽	auto:order:0.489
-1457	詁	auto:order:0.456
+1457	訪	fixed
 1458	麑	auto:order:0.440
 1459	侠	auto:order:0.466
 1460	傍	auto:order:0.480
@@ -1554,7 +1554,7 @@ glyph	char	source
 1552	匚	auto:order:0.133
 1553	网	auto:order:0.126
 1554	演	auto:best:0.647
-1555	界	auto:order:0.288
+1555	葬	fixed
 1556	袈	auto:best:0.688
 1557	裟	auto:best:0.556
 1558	職	auto:best:0.576

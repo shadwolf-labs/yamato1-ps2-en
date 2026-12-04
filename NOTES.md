@@ -1,0 +1,98 @@
+# Uchuu Senkan Yamato: Iscandar e no Tsuioku (PS2, Japan, SLPS-25080) - English translation notes
+
+Translation only (not a port), done the same way as the PS1 Yamato games (../../Yamato PSX).
+First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read first.
+
+## Disc (checked 2026-12-03)
+- Image: `Uchuu Senkan Yamato Iscandar he no Tsuioku.iso`, 3,612,278,784 bytes, plain 2048-byte sectors,
+  1,763,808 sectors. Read-only, never modified.
+- **Matches Redump** "Uchuu Senkan Yamato - Iscandar e no Tsuioku (Japan) (Genteiban)" (first-press limited
+  edition, the only SLPS-25080 entry): CRC32 C2486F6C, MD5 7c10a079f65808814539a607bc653eb7,
+  SHA-1 f2bfdb76707c04998da513b0a608cd42b5b1cb7e. Checked against the libretro copy of the Redump database
+  (version 2026.11.14); redump.org itself refused connections from here, so re-check there before release.
+- SYSTEM.CNF: `BOOT2 = cdrom0:\SLPS_250.80;1`, VER 1.05, NTSC. PCSX2 names it
+  "宇宙戦艦ヤマト イスカンダルへの追憶 [初回生産限定版]", CRC 1657E344.
+- 68 files: program, IOPRP24.IMG + 12 IRX modules, \MOVIE (20 .PSS), \VOICE (27 .STR), \DATA (DATA00, 01, 02,
+  11, 20). Directory sectors 262-265; the last file ends at sector 1,763,804. DVD-5 holds 2,295,104 sectors,
+  so ~1.09 GB (531,300 sectors) is free if files must grow.
+- **Files are found by name.** At start-up $15BEA8 calls the CD search routine ($17CB10, Sony sceCdSearchFile)
+  for each name in the table at $5D1720 (50-byte slots: \DATA\DATA00..24.DAT;1, then \VOICE\*.STR;1; empty slots
+  skipped) and keeps the result (sector, size) in 36-byte entries at $5D2D68. Movies are opened by path
+  (`cdrom0:\MOVIE\SCEN_OP.PSS;1` ... table at $5E8658, 64 bytes each, $1627D8). So a rebuilt disc may move files.
+- Developer leftovers: `host:/public/y3_local/cdvdpac/data00.dat` ... `host:vag/A00.str` (PC debug paths).
+
+## Program (SLPS_250.80)
+- One load segment at $100000 (file offset $1000), memory size $505CC0 (ends $605CC0); entry $100008;
+  $gp = $5FE6F0 (from .reginfo). Sections .text $100000 (547 KB), .data $192A00 (4.4 MB), no symbols.
+- Ghidra: `tools\re\ghidra_analyze.bat` (project out\ghidra\yamato.gpr), `tools\re\ghidra_export.bat`
+  (out\ghidra\export: decomp.c, functions.tsv, strings.tsv). 1,100 functions.
+
+## Archives (DATA*.DAT)
+- No compression seen. Each archive holds many sub-files on sector boundaries. Sub-files are named by entries
+  `u32 (archive << 24 | sector count), u32 start sector, name\0` inside scripts and tables (like the PS1 game's
+  (archive, sector, count, name)). E.g. vrm/fonto00.fnt = archive 0, sector 5, 0x90 sectors;
+  vrm/sukippu.vrm = archive 1 (DATA01), sector 0x2C9, 0x17 sectors.
+- DATA00: system scripts (dat/title.dat, logo, mstart, sbattle, movie ...), the font, menus. Starts with the same
+  script bytecode style as the PS1 game. DATA01 ("IECSsreV" = Sony sound bank at the start) also holds battle
+  scripts with most battle/mission text; DATA02 = sound banks (mikata/teki); DATA11 = scenes (dat/a01_03_f.dat ...,
+  uen/, scenase/: story text); DATA20 = models/animations.
+- DATA11 has a table of 28-byte entries at $190 (name 16 bytes + 3 words, zero on disc). To map.
+
+## Text (found 2026-12-03)
+- Not Shift-JIS anywhere: each character is an **80-byte record** (sprite) and a message is a list of records
+  ended by the word 0xFFFFFFFF. Little-endian words:
+
+      w0  flags (0 = character; 0x10 and 0x20 also seen - line/page marks? to confirm)
+      w1  glyph = byte offset into the font = glyph number x 180
+      w4,w5  0x120, 0x120 (18.0 in 1/16 px)          w6,w7  glyph cache u,v (filled at run time)
+      w8..w11  GS packet words 0x21411A40, 0x20070806, 6, 0
+      w12,w13  x0,y0 on screen (1/16 px)   w16,w17  x1,y1   (w14,w15,w18,w19 = 0,1)
+
+  Every record carries its own screen position, like the PS1 game's records: English letters can be placed
+  at any spacing without changing code.
+- Code: text script command handler $148580 (case 2: message = file base + offset table entry; case 3 draws:
+  for each record with (flags & 3) == 0 call $148250). $148250 = glyph cache: **144 cells** (12 x 12 grid of
+  20x18 at texture base 0x1A40), keyed by glyph offset, use-counted; new glyphs are copied from the font in
+  memory (base pointer at $2A8D50) by a GS image upload. $1484F8 releases a cell. Same design as the PS1 game
+  (144-cell cache), so the same "too many different glyphs in one message" limit applies.
+- Messages are reached through offset tables relative to the start of their script file (handler case 2), so
+  a longer message can be moved within its file with its table entry updated (to confirm per file type).
+- **Font** vrm/fonto00.fnt (DATA00 sector 5, 294,912 bytes): 1,638 glyphs of 20x18 pixels, 4-bit, 180 bytes each,
+  in the game's own order: 0 space, 1-10 digits, symbols, hiragana (あいうえお... own order), katakana, full-width
+  A-Z a-z, punctuation, button icons (254 Circle, 255 Triangle, 256 Square, 257 Cross, 273 L, 274 R ...), then
+  ~1,270 kanji in runs sorted by Shift-JIS code, and ~70 placeholder cells at the end (free).
+  tools/glyphs.tsv = the table (0-296 by hand; kanji matched automatically by tools/fontmatch.py +
+  tools/fontorder.py against Windows' Japanese fonts: a few kanji are still wrong; fix in tools/glyph_fixes.tsv).
+  tools/fontsheet.py draws the font.
+- tools/textscan.py -> work/messages.tsv (archive, offset, records, flags, text): 48,442 message copies;
+  **5,559 distinct messages, ~9,300 lines, ~117,000 characters** (PS1 Iscandar: 158,000). Many copies are
+  duplicates (DATA01 holds 38,613 copies of 1,509 texts: each battle file carries its own). Speaker names are
+  separate small messages ("デスラー："). 55 record lists (DATA00 49, DATA11 6) use another texture (offsets not
+  multiples of 180): to identify.
+- First Dessler speech of the prologue: DATA11 $2200E0.. (also a one-line copy at DATA11 $2D00B310: log/recap?).
+
+## Voices
+- \VOICE\*.STR: headerless PS2 ADPCM, mono, clips back to back (each ends with a frame flagged 1 then 7):
+  D01 = 38 clips. Rate probably 48 kHz (to confirm). tools/vag.py, tools/voice_split.py.
+- In the prologue every spoken line is also shown as text in the dialogue box (Dessler's speech), so in-game
+  voice probably needs no separate subtitles: to confirm by matching clip transcripts to the script.
+
+## Movies (\MOVIE\*.PSS)
+- 640x480, 30 fps MPEG-2 + sound in private stream 1 ("SShd": PCM16 little-endian, 48 kHz stereo, 512-byte
+  interleave; tools/ps2/pss.py, tools/movie_audio.py -> work/audio/movies/*.wav). 20 movies, 25.5 minutes.
+- SCEN_OP (opening, 77 s) has staff credits burned in. SCEN_Y01 (74 s) is the "next time" trailer (次回予告)
+  with burned-in Japanese titles (予告編, 暗黒星団帝国襲来!!, 請うご期待!!). Others sampled every 4 s: no text.
+- Player: Sony's standard library MPEG player (sceMpeg callbacks at $162368.., data read $162AD8, setup $161F30).
+
+## PCSX2 test setup
+- Private copy in captures\pcsx2 (PCSX2 2.8.2 portable, SCPH-70004 BIOS), **PINE port 28125**, hidden desktop
+  "yamato_capture" (Headhunter uses 28123 / "hh_capture"). Settings written by tools/ps2/pcsx2_setup.py.
+- tools/run.py OUTDIR STEPS...: invisible scripted runs (press, wait, shot, save, load, dump, peek, poke).
+  Run Python as `python -X utf8 -I` (Japanese output); tools that need Pillow/numpy run without -I.
+- Boot -> opening movie (SCEN_OP) -> Start -> title (state slot 1 = title screen, ~26 s after boot).
+  Title menu: オプション / はじめから (New game) / つづきから (Continue); Circle confirms.
+- New game: game's own English title card "SPACE BATTLESHIP YAMATO -THE REMINISCENCES FOR PLANET ISKANDALL-",
+  a movie (REM/SCEN), then Dessler's voiced speech (dialogue box bottom-left, name prefix, typed out).
+- Seen: loading a mid-scene save state right after boot gave black screenshots (window 1313x833 once).
+  States made in the same run, and the title state, are fine. To investigate (maybe the renderer after load).
+- Timing of a scripted run varies by a few seconds between runs.
