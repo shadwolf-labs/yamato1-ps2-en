@@ -1,0 +1,14 @@
+# Decisions taken without the user
+
+Decisions made while working unattended, each with how to reverse it. Decisions the user made are recorded in
+docs/PLAN.md ("Decisions made").
+
+| Date | Decision | Why | How to reverse |
+|---|---|---|---|
+| 2026-12-03 | PCSX2 copy uses PINE port 28125 and hidden desktop "yamato_capture" | never clash with Headhunter (28123, "hh_capture") or the user's PCSX2 | PORT in tools/ps2/pcsx2_setup.py, NAME in tools/capture/hidden_desktop.py, then rerun pcsx2_setup.py |
+| 2026-12-03 | The PCSX2 copy takes only the program files from Headhunter's copy (no save states, memory cards, settings) and the same SCPH-70004 (PAL) BIOS | a clean copy; the BIOS boots this NTSC-J game fine in PCSX2 | replace captures\pcsx2\bios and rerun pcsx2_setup.py with the new BIOS name |
+| 2026-12-03 | Ghidra 12.1.4 + JDK 21 copied into devtools\ (1.2 GB, ignored by git) | the brief asks for copies; Headhunter's stay untouched | delete devtools\ |
+| 2026-12-03 | Redump match checked against the libretro copy of the Redump database (redump.org refused connections) | only reachable copy; hashes match exactly | re-check on redump.org before release |
+| 2026-12-03 | Kanji in the glyph table identified automatically, then the ~620 most used checked by eye (34 fixed); rare kanji may still be wrong | 1,270 kanji by hand would take hours; errors show up during translation | tools/glyph_fixes.tsv |
+| 2026-12-03 | Script spreadsheet / Japanese dumps stay out of git (work/) | they contain the game's text (same rule as the PS1 project) | .gitignore |
+| 2026-12-03 | Overnight work continued into milestones 1-2 (disc rebuild, data map) but no English written into the game | the brief says not to translate or patch yet; these milestones change nothing in the game | n/a |
