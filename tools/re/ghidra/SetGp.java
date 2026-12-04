@@ -3,7 +3,7 @@
 // Headhunter USA (SLUS_204.16): $gp = 0x58E5F0, set once at start-up
 // (0x100028-0x100050: lui a0,0x59; addiu a0,a0,-0x1a10; daddu gp,a0,zero).
 // Run as a pre-script before analysis:  -preScript SetGp.java 0x58E5F0
-// @category Headhunter
+// @category PS2
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.lang.Register;
 import ghidra.program.model.mem.MemoryBlock;

@@ -2,7 +2,7 @@
 // OUT_DIR/<address>.c (output is derived from the game's code: keep it in
 // an ignored folder). Also writes, for each function, the functions it calls.
 // Run headless: -postScript DecompileList.java OUT_DIR 001c27c0 001bde38 ...
-// @category Headhunter
+// @category PS2
 import ghidra.app.decompiler.*;
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.listing.*;

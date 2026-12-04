@@ -2,7 +2,7 @@
 // with '#' are comments) to the program: renames the function starting at
 // that address, or else adds a label. Adapted from the BSG project.
 // Run headless with -postScript ApplyNames.java NAMES.tsv [MORE.tsv ...]
-// @category Headhunter
+// @category PS2
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.listing.Function;

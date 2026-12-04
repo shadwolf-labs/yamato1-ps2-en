@@ -4,7 +4,7 @@
 //   functions.tsv address, name, size, callers, callees
 //   strings.tsv  each defined string and the functions that use it
 // Run headless with -postScript ExportAll.java OUT_DIR
-// @category Headhunter
+// @category PS2
 import ghidra.app.decompiler.*;
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.data.StringDataInstance;

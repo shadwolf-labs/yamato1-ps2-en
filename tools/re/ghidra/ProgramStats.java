@@ -3,7 +3,7 @@
 // add-on or our name lists) versus the default FUN_xxxxxxxx.
 // Run headless: analyzeHeadless out\ghidra headhunter -process SLUS_204.16 -noanalysis
 //   -scriptPath tools\re\ghidra -postScript ProgramStats.java -readOnly
-// @category Headhunter
+// @category PS2
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.listing.*;
 import ghidra.program.model.mem.*;

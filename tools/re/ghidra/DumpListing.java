@@ -2,7 +2,7 @@
 // address range to a text file (output is derived from the game's code:
 // keep it in an ignored folder).
 // Run headless: -postScript DumpListing.java OUT.txt START END [START END ...]
-// @category Headhunter
+// @category PS2
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.*;
 import ghidra.program.model.listing.*;
