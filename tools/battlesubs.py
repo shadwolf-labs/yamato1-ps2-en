@@ -139,7 +139,7 @@ def build():
 
 CODE = r"""
 # ---- battle radio subtitles (tools/battlesubs.py). BSTATE: 0 active, 4 object, 8 its message, 12 its
-# letter count, 16 frames shown, 20 frames since the voice ended, 24 test trigger (test discs)
+# letter count, 16 frames shown, 20 frames since the voice ended, 24 test trigger (test discs), 28 our count
 VOICE_HOOK:                      # a0 voice file, a1 sector, a2 sectors: then on to 0x1609c8
     addiu sp, sp, -0x80
     sq    ra, 0(sp)
@@ -220,6 +220,7 @@ sh_show:
     jal   EXPAND
     move  a0, s0
     sw    v0, 8(s1)
+    sw    v0, 28(s2)             # our letter count, for KEEP
     la    a0, BBUF
     jal   ACQUIRE
     sw    a0, 0x134(s1)
@@ -254,6 +255,12 @@ TICK:                            # replaces `lw v0, -0x5a28(gp)` (packet pointer
 tk_run:
     lw    t1, 0(t0)
     beq   t1, zero, tk_out
+    nop
+    jal   KEEP                   # the game set new help text over ours: ours back on top
+    nop
+    la    t0, BSTATE
+    lw    t1, 0(t0)
+    beq   t1, zero, tk_out
     lw    t2, 16(t0)
     addiu t2, t2, 1
     sw    t2, 16(t0)
@@ -278,6 +285,49 @@ tk_out:
     .word 0x70002CA9             # por a1, zero, zero: the replaced delay slot's work, redone
     jr    ra
     lw    v0, -0x5a28(gp)
+
+KEEP:                            # subtitle up, but the game has changed the help line's message (it
+    addiu sp, sp, -0x30          # released ours then): keep its new one for later and show ours again;
+    sq    ra, 0(sp)              # if the object is no longer the help line, drop the subtitle
+    sq    s0, 0x10(sp)
+    sq    s1, 0x20(sp)
+    la    s0, BSTATE
+    lw    s1, 4(s0)
+    lw    t1, 0x134(s1)
+    la    t2, BBUF
+    beq   t1, t2, kp_out
+    nop
+    beq   t1, zero, kp_out       # cleared (ours released): wait for the game's next text
+    lw    t3, 0(s1)
+    addiu t4, zero, 3
+    bne   t3, t4, kp_drop
+    lw    t3, 0x20(s1)
+    addiu t4, zero, 0x2E0
+    bne   t3, t4, kp_drop
+    lw    t3, 0x24(s1)
+    addiu t4, zero, 0x1840
+    bne   t3, t4, kp_drop
+    nop
+    sw    t1, 8(s0)              # the game's new message, to restore later
+    lw    t3, 8(s1)
+    sw    t3, 12(s0)
+    jal   RELEASE
+    move  a0, t1
+    lw    t3, 28(s0)
+    sw    t3, 8(s1)
+    la    a0, BBUF
+    jal   ACQUIRE
+    sw    a0, 0x134(s1)
+    b     kp_out
+    nop
+kp_drop:
+    sw    zero, 0(s0)
+kp_out:
+    lq    ra, 0(sp)
+    lq    s0, 0x10(sp)
+    lq    s1, 0x20(sp)
+    jr    ra
+    addiu sp, sp, 0x30
 
 RESTORE:                         # help line back (if it still shows ours); BSTATE.active = 0
     addiu sp, sp, -0x20

@@ -1,0 +1,883 @@
+# Battle radio subtitles (tools/battlesubs.py): clip, (voice file:sector) keys, event, English.
+# Made by work/bv_en.py from Whisper transcripts (work/audio/bv_ja.tsv): to check by ear.
+E00_000	26:0	0	Yamato, switching to cruise mode.
+E00_001	26:44	0	Yamato, switching to cruise mode.
+E00_002	26:82	0	Yamato, switching to cruise mode.
+E00_003	26:134	0	Switching to cruise mode.
+E00_004	26:164	0	Fire control offline. Switching to cruise mode.
+E00_005	26:226	0	Unit 2, switching to cruise mode!
+E00_006	26:267	0	Unit 3, switching to cruise mode!
+E00_007	26:310	0	Unit 4, switching to cruise mode!
+E00_008	26:355	0	Unit 5, switching to cruise mode!
+E00_009	26:401	0	Guns off. Switching to high-speed mode!
+E00_010	26:446	0	Guns off. Switching to high-speed mode!
+E00_011	26:493	0	Guns off. Switching to high-speed mode!
+E00_013	26:547	0	All ships, switch to cruise mode!
+E00_014	26:588	0	Fire control off! Maximum battle speed, cruise mode!
+E00_015	26:662	0	Hagel, switching to cruise mode!
+E00_016	26:710	0	Unit 2, switching to cruise mode!
+E00_017	26:753	0	Unit 3, switching to cruise mode!
+E00_018	26:799	0	Unit 4, switching to cruise mode!
+E00_019	26:843	0	Unit 5, switching to cruise mode!
+E00_020	26:892	0	Guns off. High-speed flight.
+E00_021	26:940	0	Fire control offline. Switching to cruise mode.
+E00_023	26:995	0	Guns off. High-speed flight.
+E00_024	26:1043	0	Guns off. Switching to high-speed mode!
+E00_025	26:1091	1	Switching to battle mode! All hands, battle stations!
+E00_026	26:1144	1	Switching to battle mode! All hands, battle stations!
+E00_027	26:1200	1	Switching to battle mode! All hands, battle stations!
+E00_028	26:1261	1	Switching to battle mode.
+E00_029	26:1292	1	Fire control system connected. Switching to battle mode.
+E00_030	26:1356	1	Unit 2, switching to battle mode!
+E00_031	26:1396	1	Unit 3, switching to battle mode!
+E00_032	26:1440	1	Unit 4, switching to battle mode!
+E00_033	26:1485	1	Unit 5, switching to battle mode!
+E00_034	26:1530	1	Guns unlocked! All fighters, intercept positions!
+E00_035	26:1583	1	All fighters, guns unlocked! Let's get this party started!
+E00_036	26:1636	1	Guns unlocked! All fighters, intercept positions!
+E00_037	26:1698	1	All hands, battle stations!
+E00_038	26:1739	1	All hands, battle stations!
+E00_039	26:1784	1	All hands, battle stations!
+E00_040	26:1828	1	Unit 2, to battle stations!
+E00_041	26:1872	1	Unit 3, to battle stations!
+E00_042	26:1919	1	Unit 4, to battle stations!
+E00_043	26:1966	1	Unit 5, to battle stations!
+E00_044	26:2017	1	All fighters, attack positions!
+E00_045	26:2058	1	Fire control system online. Switching to battle mode!
+E00_047	26:2118	1	All fighters, attack positions!
+E00_048	26:2159	1	Guns unlocked! All fighters, intercept positions!
+E00_049	26:2206	2	All weapons on central control! Begin designating targets!
+E00_050	26:2283	2	All weapons on central control! Designate targets!
+E00_051	26:2347	2	Begin designating targets!
+E00_052	26:2384	2	Begin designating targets!
+E00_053	26:2428	2	Begin designating targets!
+E00_054	26:2465	2	Begin designating targets!
+E00_055	26:2502	2	Begin designating targets!
+E00_056	26:2541	2	Begin designating targets!
+E00_057	26:2581	2	All fighters, begin designating targets!
+E00_058	26:2627	2	Now then, which one shall I aim at?
+E00_059	26:2668	2	All fighters, begin designating targets!
+E00_060	26:2719	2	All weapons on central control! Designate targets!
+E00_061	26:2774	2	All weapons on central control! Designate targets!
+E00_062	26:2832	2	All weapons on central control! Designate targets!
+E00_063	26:2899	2	All weapons on central control! Designate targets!
+E00_064	26:2956	2	All weapons on central control! Designate targets!
+E00_065	26:3011	2	All weapons on central control! Designate targets!
+E00_066	26:3066	2	All weapons on central control! Designate gunnery targets!
+E00_067	26:3131	2	All fighters, begin designating targets!
+E00_068	26:3177	2	Fire control linked! Begin targeting!
+E00_070	26:3233	2	All fighters, begin designating targets!
+E00_071	26:3279	2	Target locked!
+E00_072	26:3310	3	Energy bypass to the Wave-Motion Gun connected. Beginning charge.
+E00_073	26:3378	3	Energy bypass to the Wave-Motion Gun connected. Beginning energy fill.
+E00_074	26:3462	3	Beginning Wave-Motion Gun charge.
+E00_075	26:3498	3	All ships, begin Wave-Motion Gun charge!
+E00_076	26:3546	3	Unit 2, beginning Wave-Motion Gun charge.
+E00_077	26:3591	3	Unit 3, beginning Wave-Motion Gun charge.
+E00_078	26:3640	3	Unit 4, beginning Wave-Motion Gun charge.
+E00_079	26:3691	3	Unit 5, beginning Wave-Motion Gun charge.
+E00_080	26:3740	3	For the Dessler Gun! Hurry the charge!
+E00_081	26:3799	3	Tell the Earth ships in our unit to start charging their Wave-Motion Guns!
+E00_082	26:3878	3	Earth ships in the unit, begin Wave-Motion Gun charge!
+E00_083	26:3943	3	Earth ships in the unit, begin Wave-Motion Gun charge!
+E00_084	26:3996	3	Earth ships in the unit, begin Wave-Motion Gun charge!
+E00_085	26:4048	3	Earth ships in the unit, begin Wave-Motion Gun charge!
+E00_086	26:4100	3	Earth ships in the unit, begin Wave-Motion Gun charge!
+E00_087	26:4168	3	Switching to Diffusion Wave-Motion Gun sequence. Energy charge begins!
+E00_088	26:4233	3	Wave-Motion Gun energy circuit connected.
+E00_089	26:4278	4	All ships, Wing formation!
+E00_090	26:4315	4	All ships, Wing formation!
+E00_091	26:4349	4	All ships, Wing formation!
+E00_092	26:4385	4	All ships, Wing formation!
+E00_093	26:4422	4	All ships, Wing formation!
+E00_094	26:4466	4	All ships, Wing formation!
+E00_095	26:4499	4	All ships, Wing formation!
+E00_096	26:4536	4	All ships, Wing formation!
+E00_097	26:4579	4	All ships, Wing formation!
+E00_098	26:4620	4	All fighters, Wing formation!
+E00_099	26:4661	4	All fighters, Wing formation!
+E00_100	26:4701	4	All fighters, Wing formation!
+E00_101	26:4745	4	All ships, Wing formation!
+E00_103	26:4786	4	Everyone, Wing formation!
+E00_105	26:4828	5	All ships, Multi formation!
+E00_106	26:4864	5	All ships, Multi formation!
+E00_107	26:4899	5	All ships, Multi formation!
+E00_108	26:4936	5	All ships, Multi formation!
+E00_109	26:4973	5	All ships, Multi formation!
+E00_110	26:5018	5	All ships, Multi formation!
+E00_111	26:5054	5	All ships, Multi formation!
+E00_112	26:5091	5	All ships, Multi formation!
+E00_113	26:5130	5	All ships, Multi formation!
+E00_114	26:5167	5	All fighters, Multi formation!
+E00_115	26:5206	5	All fighters, Multi formation!
+E00_116	26:5247	5	All fighters, Multi formation!
+E00_117	26:5290	5	All ships, Multi formation!
+E00_119	26:5328	5	All fighters, Multi formation!
+E00_121	26:5373	6	All ships, Tandem formation!
+E00_122	26:5410	6	All ships, Tandem formation!
+E00_123	26:5446	6	All ships, Tandem formation!
+E00_124	26:5486	6	All ships, Tandem formation!
+E00_125	26:5524	6	All ships, Tandem formation!
+E00_126	26:5571	6	All ships, Tandem formation!
+E00_127	26:5605	6	All ships, Tandem formation!
+E00_128	26:5643	6	All ships, Tandem formation!
+E00_129	26:5680	6	All ships, Tandem formation!
+E00_130	26:5720	6	All fighters, Tandem formation!
+E00_131	26:5761	6	All fighters, Tandem formation!
+E00_132	26:5802	6	All fighters, Tandem formation!
+E00_133	26:5845	6	All ships, Tandem formation!
+E00_135	26:5887	6	All fighters, Tandem formation!
+E00_137	26:5933	7	All ships, Solid formation!
+E00_138	26:5971	7	All ships, Solid formation!
+E00_139	26:6008	7	All ships, Solid formation!
+E00_140	26:6048	7	All ships, Solid formation!
+E00_141	26:6085	7	All ships, Solid formation!
+E00_142	26:6132	7	All ships, Solid formation!
+E00_143	26:6166	7	All ships, Solid formation!
+E00_144	26:6203	7	All ships, Solid formation!
+E00_145	26:6243	7	All ships, Solid formation!
+E00_146	26:6281	7	All fighters, Solid formation!
+E00_147	26:6326	7	All fighters, Solid formation!
+E00_148	26:6367	7	All fighters, Solid formation!
+E00_149	26:6411	7	All ships, Solid formation!
+E00_151	26:6452	7	All fighters, Solid formation!
+E00_153	26:6494	8	All ships, Wedge formation!
+E00_154	26:6531	8	All ships, Wedge formation!
+E00_155	26:6576	8	All ships, Wedge formation!
+E00_156	26:6621	8	All ships, Wedge formation!
+E00_157	26:6660	8	All ships, Wedge formation!
+E00_158	26:6699	8	All ships, Wedge formation!
+E00_159	26:6736	8	All ships, Wedge formation!
+E00_160	26:6787	8	All fighters, Wedge formation!
+E00_161	26:6830	9	All ships, Wall formation!
+E00_162	26:6868	9	All ships, Wall formation!
+E00_163	26:6911	9	All ships, Wall formation!
+E00_164	26:6956	9	All ships, Wall formation!
+E00_165	26:6996	9	All ships, Wall formation!
+E00_166	26:7034	9	All ships, Wall formation!
+E00_167	26:7072	9	All ships, Wall formation!
+E00_168	26:7119	9	All fighters, Wall formation!
+E00_169	26:7161	10	All ships, Line formation!
+E00_170	26:7200	10	All ships, Line formation!
+E00_171	26:7246	10	All ships, Line formation!
+E00_172	26:7292	10	All ships, Line formation!
+E00_173	26:7332	10	All ships, Line formation!
+E00_174	26:7369	10	All ships, Line formation!
+E00_175	26:7408	10	All ships, Line formation!
+E00_176	26:7454	10	All fighters, Line formation!
+E00_177	26:7493	11	All ships, Hexagon formation!
+E00_178	26:7529	11	All ships, Hexagon formation!
+E00_179	26:7572	11	All ships, Hexagon formation!
+E00_180	26:7618	11	All ships, Hexagon formation!
+E00_181	26:7658	11	All ships, Hexagon formation!
+E00_182	26:7695	11	All ships, Hexagon formation!
+E00_183	26:7731	11	All ships, Hexagon formation!
+E00_184	26:7779	11	All fighters, Hexagon formation!
+E00_185	26:7820	12	Bow Wave-Motion Gun, fire!
+E00_186	26:7861	12	Bow Wave-Motion Gun, fire!
+E00_187	26:7899	12	Wave-Motion Gun, fire!
+E00_188	26:7939	12	Wave-Motion Gun, fire!
+E00_189	26:7978	12	All ships, fire Wave-Motion Guns!
+E00_190	26:8025	12	Wave-Motion Gun, fire!
+E00_191	26:8058	12	Wave-Motion Gun, fire!
+E00_192	26:8097	12	Wave-Motion Gun, fire!
+E00_193	26:8132	12	Wave-Motion Gun, fire!
+E00_194	26:8173	12	Dessler Gun, fire!
+E00_195	26:8215	12	Relay to the Earth ships! Fire Wave-Motion Guns!
+E00_196	26:8279	12	Earth ships in the unit, fire Wave-Motion Guns!
+E00_197	26:8337	12	Earth ships in the unit, fire!
+E00_198	26:8380	12	Earth ships in the unit, fire Wave-Motion Guns!
+E00_199	26:8432	12	Earth ships in the unit, fire Wave-Motion Guns!
+E00_200	26:8484	12	Earth ships in the unit, fire Wave-Motion Guns!
+E00_201	26:8554	12	Diffusion Wave-Motion Gun, fire!
+E00_202	26:8602	13	Engines full speed ahead! Full speed!
+E00_203	26:8667	13	Engines full speed ahead! Full speed!
+E00_204	26:8727	13	Course set. Full speed ahead.
+E00_205	26:8771	13	Engines full speed ahead!
+E00_206	26:8812	13	Engines full speed ahead!
+E00_207	26:8855	13	Engines full speed ahead!
+E00_208	26:8893	13	Engines full speed ahead!
+E00_209	26:8934	13	Engines full speed ahead!
+E00_210	26:8974	13	Engines full speed ahead!
+E00_211	26:9019	13	All fighters, take off! Follow me!
+E00_212	26:9067	13	Let's go! All fighters, take off!
+E00_213	26:9106	13	All fighters, take off!
+E00_214	26:9142	13	Engines full speed ahead!
+E00_215	26:9183	13	Engines full, moving ahead!
+E00_216	26:9229	13	Engines full speed ahead!
+E00_217	26:9278	13	Engines full speed ahead!
+E00_218	26:9317	13	Engines full speed ahead!
+E00_219	26:9355	13	Engines full speed ahead!
+E00_220	26:9396	13	Engines full speed ahead!
+E00_221	26:9450	13	All fighters, take off!
+E00_222	26:9483	13	Engines full speed ahead!
+E00_224	26:9525	13	All fighters, let's go!
+E00_225	26:9557	13	Cosmo Zero, launch!
+E00_226	26:9589	13	Engines full speed ahead!
+E00_227	26:9627	14	Engines stop! Brake!
+E00_228	26:9670	14	Engines stop! Emergency brake!
+E00_229	26:9715	14	Engines stop! Emergency brake!
+E00_230	26:9755	14	Engines stopped. Braking.
+E00_231	26:9800	14	Engines stop! Emergency brake!
+E00_232	26:9840	14	Engines stop! Emergency brake!
+E00_233	26:9880	14	Engines stop! Emergency brake!
+E00_234	26:9920	14	Engines stop! Emergency brake!
+E00_235	26:9963	14	All fighters, stop!
+E00_236	26:9995	14	All fighters, stop!
+E00_237	26:10022	14	All fighters, stop!
+E00_238	26:10056	14	Engines stop! Brake!
+E00_239	26:10093	14	Engines stop! Brake!
+E00_240	26:10133	14	Engines stop! Brake!
+E00_241	26:10176	14	Engines stop! Brake!
+E00_244	26:10286	14	Engines stop! Brake!
+E00_245	26:10331	14	Everyone, stop!
+E00_246	26:10364	14	Engines stop! Emergency brake!
+E00_248	26:10408	14	All fighters, stop!
+E00_249	26:10441	14	Stop!
+E00_250	26:10462	14	Engines reverse! Emergency brake!
+E00_251	26:10498	15	Hard to port! Change course!
+E00_252	26:10541	15	Hard to port! Changing course!
+E00_253	26:10582	15	Shima, turn to port!
+E00_254	26:10622	15	Hard to port!
+E00_255	26:10650	15	Sharp turn to port.
+E00_256	26:10689	15	Hard to port!
+E00_257	26:10716	15	Hard to port!
+E00_258	26:10744	15	Hard to port!
+E00_259	26:10777	15	Hard to port!
+E00_260	26:10809	15	All fighters, turn left!
+E00_261	26:10845	15	Turn to port!
+E00_262	26:10870	15	Turning to port!
+E00_263	26:10906	15	Change course! Turn to port!
+E00_264	26:10949	15	Change course! Turn to port!
+E00_265	26:10995	15	Change course! Turn to port!
+E00_266	26:11040	15	Change course! Turn to port!
+E00_267	26:11080	15	Change course! Turn to port!
+E00_268	26:11118	15	Change course! Turn to port!
+E00_269	26:11161	15	Change course! Turn to port!
+E00_270	26:11209	15	All fighters, turn left!
+E00_271	26:11242	15	Hard to port! Sharp turn!
+E00_273	26:11290	15	All fighters, turn left!
+E00_274	26:11323	15	Turn to port!
+E00_275	26:11349	16	Hard to starboard! Change course!
+E00_276	26:11396	16	Hard to starboard! Changing course!
+E00_277	26:11438	16	Shima, turn to starboard!
+E00_278	26:11478	16	Hard to starboard! Changing course!
+E00_279	26:11523	16	Sharp turn to starboard.
+E00_280	26:11562	16	Hard to starboard! Changing course!
+E00_281	26:11602	16	Hard to starboard! Changing course!
+E00_282	26:11647	16	Hard to starboard! Changing course!
+E00_283	26:11695	16	Hard to starboard! Changing course!
+E00_284	26:11743	16	All fighters, turn right!
+E00_285	26:11780	16	Turn to starboard!
+E00_286	26:11806	16	Turning to starboard!
+E00_287	26:11841	16	Change course! Turn to starboard!
+E00_288	26:11882	16	Change course! Turn to starboard!
+E00_289	26:11927	16	Change course! Turn to starboard!
+E00_290	26:11973	16	Change course! Turn to starboard!
+E00_291	26:12014	16	Change course! Turn to starboard!
+E00_292	26:12052	16	Change course! Turn to starboard!
+E00_293	26:12093	16	Change course! Turn to starboard!
+E00_294	26:12144	16	All fighters, turn right!
+E00_295	26:12180	16	Hard to starboard! Sharp turn!
+E00_297	26:12226	16	All fighters, turn right!
+E00_298	26:12262	16	Turn to starboard!
+E00_299	26:12287	17	Pursuit mode set. Switching to autopilot.
+E00_300	26:12344	17	Pursuit mode set. Switching to autopilot.
+E00_301	26:12396	17	Track the target!
+E00_302	26:12429	17	Autopilot set. Beginning pursuit of the enemy.
+E00_303	26:12489	17	Beginning pursuit of the enemy.
+E00_304	26:12529	17	Autopilot set. Beginning pursuit of the enemy.
+E00_305	26:12585	17	Autopilot set. Beginning pursuit of the enemy.
+E00_306	26:12645	17	Autopilot set. Beginning pursuit of the enemy.
+E00_307	26:12703	17	Autopilot set. Beginning pursuit of the enemy.
+E00_308	26:12759	17	Enemy locked on! Beginning pursuit!
+E00_309	26:12803	17	Enemy locked on! Pursuing!
+E00_310	26:12845	17	Enemy lock complete. Beginning pursuit.
+E00_311	26:12898	17	Target locked! Begin pursuit!
+E00_312	26:12949	17	Pursue the target!
+E00_313	26:12985	17	Target locked! Begin pursuit!
+E00_314	26:13039	17	Target locked! Begin pursuit!
+E00_315	26:13085	17	Target locked! Begin pursuit!
+E00_316	26:13128	17	Target locked! Begin pursuit!
+E00_317	26:13179	17	Target locked! Begin pursuit!
+E00_318	26:13236	17	Target locked! All fighters, pursue the enemy!
+E00_319	26:13286	17	Autopilot set. Beginning pursuit of the enemy.
+E00_321	26:13348	17	Target locked! All fighters, pursue the enemy!
+E00_322	26:13398	17	Enemy locked on! Beginning pursuit!
+E00_323	26:13444	18	Entering the asteroids! Throttle closed! Slowing down!
+E00_324	26:13523	18	Entering the asteroids! Reducing speed!
+E00_325	26:13574	18	Entering the asteroids! Reduce speed!
+E00_326	26:13624	18	Asteroid belt. Reducing speed.
+E00_327	26:13673	18	Entering the asteroids! Reduce speed!
+E00_328	26:13720	18	Entering the asteroids! Reduce speed!
+E00_329	26:13770	18	Entering the asteroids! Reduce speed!
+E00_330	26:13820	18	Entering the asteroids! Reduce speed!
+E00_331	26:13872	18	Entering the asteroid belt!
+E00_332	26:13905	18	Entering the asteroid belt!
+E00_333	26:13936	18	Entering the asteroid belt!
+E00_334	26:13979	18	Entering the asteroids! Reducing speed!
+E00_335	26:14034	18	An asteroid belt! Reduce speed!
+E00_336	26:14084	18	Entering the asteroids! Reducing speed!
+E00_337	26:14143	18	Entering the asteroids! Reducing speed!
+E00_338	26:14191	18	Entering the asteroids! Reducing speed!
+E00_339	26:14242	18	Entering the asteroids! Reducing speed!
+E00_340	26:14297	18	Entering the asteroids! Reducing speed!
+E00_341	26:14361	18	Entering the asteroid belt!
+E00_344	26:14457	18	Entering the asteroid belt!
+E00_346	26:14520	19	Entering dark gas! Short-range radar blacked out!
+E00_347	26:14584	19	Entering dark gas! Short-range radar blacked out!
+E00_348	26:14661	19	Entering dark gas! Short-range radar blacked out!
+E00_349	26:14718	19	Entering dark gas! Short-range radar unusable!
+E00_350	26:14799	19	Entering dark gas! Short-range radar blacked out!
+E00_351	26:14862	19	Dark gas. Short-range radar failing.
+E00_352	26:14926	19	Entering dark gas! Short-range radar blacked out!
+E00_353	26:14983	19	Entering dark gas! Short-range radar blacked out!
+E00_354	26:15044	19	Entering dark gas! Short-range radar unusable!
+E00_355	26:15106	19	Entering dark gas! Short-range radar unusable!
+E00_356	26:15167	19	Entering dark gas! All fighters, radar's useless! Watch out!
+E00_357	26:15241	19	Entering dark gas! Short-range radar blacked out!
+E00_359	26:15358	19	Entering dark gas! Short-range radar unusable!
+E00_360	26:15422	19	Dark gas! Short-range radar won't work! All ships, switch to visual!
+E00_361	26:15515	19	Entering dark gas! Short-range radar unusable!
+E00_362	26:15581	19	Entering dark gas! Short-range radar unusable!
+E00_363	26:15642	19	Entering dark gas! Short-range radar unusable!
+E00_364	26:15706	19	Entering dark gas! Short-range radar unusable!
+E00_365	26:15770	19	Entering dark gas! Short-range radar unusable!
+E00_366	26:15843	19	Entering dark gas! Short-range radar unusable!
+E00_369	26:15905	19	Entering dark gas! Short-range radar unusable!
+E00_370	26:15961	19	Entering dark gas! Short-range radar off!
+E00_371	26:16014	20	Dead slow ahead. Engines, dead slow ahead!
+E00_372	26:16077	20	Dead slow ahead! Aye! Engines, dead slow ahead!
+E00_373	26:16145	20	Dead slow ahead.
+E00_374	26:16173	20	Dead slow ahead, begin!
+E00_375	26:16213	20	Dead slow ahead.
+E00_376	26:16241	20	Dead slow ahead.
+E00_377	26:16269	20	Dead slow ahead.
+E00_378	26:16300	20	Dead slow ahead.
+E00_379	26:16331	20	All ships, dead slow ahead!
+E00_380	26:16368	20	All ships, dead slow ahead!
+E00_381	26:16411	20	Dead slow ahead.
+E00_382	26:16442	20	Dead slow ahead.
+E00_383	26:16470	20	Dead slow ahead.
+E00_384	26:16496	20	Dead slow ahead.
+E00_385	26:16524	20	Dead slow ahead.
+E00_386	26:16561	20	Dead slow ahead.
+E00_387	26:16589	20	Dead slow ahead.
+E01_1291	27:51067	39	Here, of all places... Damn it!
+E01_1292	27:51149	39	After coming this far... Damn it!
+E01_1293	27:51242	39	Here, of all places?! Yuki!
+E01_1294	27:51333	39	Fools!
+E01_1295	27:51381	39	Starsha!
+E01_1296	27:51442	39	I... I regret...
+E01_1297	27:51488	39	I misjudged... What a shame!
+E01_1298	27:51542	39	L-L-L-Leader!
+E01_1299	27:51601	39	In a place like this...
+E02_000	28:0	41	Using Repair Unit Alpha!
+E02_001	28:42	41	Using Repair Unit Alpha!
+E02_002	28:78	41	Using Repair Unit Alpha!
+E02_003	28:125	41	Using Repair Unit Alpha!
+E02_004	28:166	41	Using Repair Unit Alpha!
+E02_005	28:202	41	Using Repair Unit Alpha!
+E02_006	28:239	41	Using Repair Unit Alpha!
+E02_008	28:281	41	Using Repair Unit Alpha!
+E02_009	28:327	41	Use the emergency repair unit! Hurry!
+E02_010	28:380	41	Using Repair Unit Alpha!
+E02_011	28:420	41	Using Repair Unit Alpha!
+E02_012	28:454	41	Using Repair Unit Alpha!
+E02_013	28:492	41	Using Repair Unit Alpha!
+E02_014	28:538	41	Using Repair Unit Alpha!
+E02_015	28:575	42	Using Repair Unit Beta!
+E02_016	28:626	42	Using Repair Unit Beta!
+E02_017	28:670	42	Using Repair Unit Beta!
+E02_018	28:726	42	Using Repair Unit Beta!
+E02_019	28:771	42	Using Repair Unit Beta!
+E02_020	28:815	42	Using Repair Unit Beta!
+E02_021	28:858	42	Using Repair Unit Beta!
+E02_022	28:901	42	Using Repair Unit Beta!
+E02_023	28:944	42	Using Repair Unit Beta!
+E02_024	28:996	42	Using Repair Unit Beta!
+E02_025	28:1041	42	Using Repair Unit Beta!
+E02_026	28:1083	42	Using Repair Unit Beta!
+E02_027	28:1126	42	Using Repair Unit Beta!
+E02_028	28:1169	42	Using Repair Unit Beta!
+E02_029	28:1211	43	Tech crew, use the Extinguisher Unit!
+E02_030	28:1259	43	Extinguisher Unit activated!
+E02_031	28:1297	43	Extinguisher Unit activated!
+E02_032	28:1341	43	Extinguisher Unit activated!
+E02_033	28:1382	43	Extinguisher Unit activated!
+E02_034	28:1420	43	Extinguisher Unit activated!
+E02_035	28:1461	43	Extinguisher Unit activated!
+E02_036	28:1498	43	Extinguisher Unit activated!
+E02_037	28:1534	43	Extinguisher Unit activated! To fire stations!
+E02_038	28:1591	43	Extinguisher Unit activated!
+E02_039	28:1628	43	Extinguisher Unit activated!
+E02_040	28:1663	43	Extinguisher Unit activated!
+E02_041	28:1700	43	Extinguisher Unit activated!
+E02_042	28:1736	43	Extinguisher Unit activated! Put out the fires, hurry!
+E02_043	28:1789	44	Tech crew! Change the weapons' barrels! Hurry!
+E02_044	28:1844	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_045	28:1899	44	Changing weapon barrels.
+E02_046	28:1946	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_047	28:2002	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_048	28:2057	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_049	28:2118	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_050	28:2177	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_051	28:2229	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_052	28:2302	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_053	28:2359	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_054	28:2412	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_055	28:2466	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_056	28:2518	44	All weapons, dump the damaged barrels! Replace them, hurry!
+E02_057	28:2585	45	Tech crew, hurry the emergency armor plate repairs!
+E02_058	28:2636	45	Beginning emergency repairs to the armor plate.
+E02_059	28:2682	45	Beginning emergency repairs to the armor plate.
+E02_060	28:2738	45	Begin emergency repairs to the armor plate!
+E02_061	28:2782	45	Beginning emergency repairs to the armor plate.
+E02_062	28:2828	45	Emergency repairs to the armor plate! Hurry!
+E02_063	28:2879	45	Begin emergency repairs to the armor plate!
+E02_064	28:2923	45	Emergency repairs to the armor plate! Hurry!
+E02_065	28:2969	45	Emergency repairs to the armor plate! Hurry!
+E02_066	28:3034	45	Beginning emergency repairs to the armor plate.
+E02_067	28:3082	45	Begin emergency repairs to the armor plate!
+E02_068	28:3124	45	Begin emergency repairs to the armor plate!
+E02_069	28:3169	45	Emergency repairs to the armor plate! Hurry!
+E02_070	28:3215	45	Emergency repairs to the armor plate! Hurry!
+E02_071	28:3266	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_072	28:3322	46	Scattering Tachyon Chaff!
+E02_073	28:3365	46	Scattering Tachyon Chaff!
+E02_074	28:3413	46	Scattering Tachyon Chaff!
+E02_075	28:3460	46	Scattering Tachyon Chaff!
+E02_076	28:3503	46	Scattering Tachyon Chaff!
+E02_077	28:3548	46	Scattering Tachyon Chaff!
+E02_078	28:3591	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_079	28:3651	46	Scattering Tachyon Chaff!
+E02_080	28:3699	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_081	28:3762	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_082	28:3825	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_083	28:3887	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_085	28:3997	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_086	28:4048	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_087	28:4111	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_088	28:4175	46	Scattering Tachyon Chaff!
+E02_090	28:4225	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_091	28:4289	46	Scattering Tachyon Chaff! Radar jamming begins!
+E02_092	28:4346	47	Firing a Signal Flare!
+E02_093	28:4388	47	Firing a Signal Flare!
+E02_094	28:4431	47	Firing a Signal Flare!
+E02_095	28:4472	47	Firing a Signal Flare!
+E02_096	28:4517	47	Firing a Signal Flare!
+E02_097	28:4560	47	Firing a Signal Flare!
+E02_098	28:4603	47	Firing a Signal Flare!
+E02_099	28:4646	47	Firing a Signal Flare!
+E02_100	28:4688	47	Firing a Signal Flare!
+E02_101	28:4732	47	Firing a Signal Flare!
+E02_102	28:4775	47	Firing a Signal Flare!
+E02_103	28:4815	47	Firing a Signal Flare! Draw the enemy to us!
+E02_105	28:4897	47	Firing a Signal Flare!
+E02_106	28:4935	47	Firing a Signal Flare!
+E02_107	28:4970	47	Firing a Signal Flare!
+E02_108	28:5010	47	Firing a Signal Flare!
+E02_109	28:5056	47	Firing a Signal Flare!
+E02_111	28:5101	47	Firing a Signal Flare!
+E02_112	28:5147	47	Firing a Signal Flare!
+E02_113	28:5186	48	WMG Charger connected to the main bypass. Charge accelerating.
+E02_114	28:5255	48	WMG Charger connected. Charge accelerating.
+E02_115	28:5310	48	WMG Charger connected. Charge accelerating.
+E02_116	28:5371	48	WMG Charger connected. Charge accelerating.
+E02_117	28:5426	48	WMG Charger connected. Charge accelerating.
+E02_118	28:5481	48	WMG Charger connected. Charge accelerating.
+E02_119	28:5540	48	WMG Charger connected. Charge accelerating.
+E02_120	28:5597	48	Connect the charger! Speed up the charge!
+E02_121	28:5630	48	Connect the charger! Speed up the charge!
+E02_122	28:5662	48	Connect the charger! Speed up the charge!
+E02_123	28:5694	48	Connect the charger!
+E02_124	28:5726	48	Connect the charger! Speed up the charge!
+E02_125	28:5756	48	Connect the charger! Speed up the charge!
+E02_126	28:5789	48	Connect the charger! Speed up the charge!
+E02_127	28:5852	49	Firing a Star Shell!
+E02_128	28:5891	49	Firing a Star Shell!
+E02_129	28:5933	49	Firing a Star Shell!
+E02_130	28:5977	49	Firing a Star Shell!
+E02_131	28:6020	49	Firing a Star Shell!
+E02_132	28:6062	49	Firing a Star Shell!
+E02_133	28:6101	49	Firing a Star Shell!
+E02_134	28:6144	49	Firing a Star Shell!
+E02_135	28:6183	49	Firing a Star Shell!
+E02_136	28:6226	49	Firing a Star Shell!
+E02_137	28:6271	49	Firing a Star Shell!
+E02_138	28:6314	49	Firing a Star Shell! Light up the area!
+E02_139	28:6386	49	Firing a Star Shell!
+E02_140	28:6423	49	Firing a Star Shell!
+E02_141	28:6461	49	Firing a Star Shell!
+E02_142	28:6497	49	Firing a Star Shell!
+E02_143	28:6540	49	Firing a Star Shell!
+E02_144	28:6588	49	Firing a Star Shell! Light them up!
+E02_146	28:6656	49	Firing a Star Shell!
+E02_147	28:6704	49	Firing a Star Shell!
+E02_148	28:6742	50	Wave Ram Field, deploy!
+E02_149	28:6783	50	Wave Ram Field, deploy!
+E02_150	28:6821	50	Wave Ram Field, deploy!
+E02_151	28:6869	50	Wave Ram Field, deploy!
+E02_152	28:6909	50	Wave Ram Field, deploy!
+E02_153	28:6947	50	Wave Ram Field, deploy!
+E02_154	28:6988	50	Wave Ram Field, deploy!
+E02_155	28:7028	50	Relay to the Earth ships! Deploy the Wave Ram Field!
+E02_156	28:7087	50	Relay to the Earth ships! Deploy the Wave Ram Field!
+E02_157	28:7148	50	Relay to the Earth ships! Deploy the Wave Ram Field!
+E02_158	28:7211	50	Relay to the Earth ships! Deploy the Wave Ram Field!
+E02_159	28:7267	50	Relay to the Earth ships! Deploy the Wave Ram Field!
+E02_160	28:7318	50	Relay to the Earth ships! Deploy the Wave Ram Field!
+E02_161	28:7377	50	Wave Ram Field, deploy!
+E02_162	28:7418	51	Firing the Rally Beacon! Gather all units!
+E02_163	28:7484	51	Firing the Rally Beacon!
+E02_164	28:7521	51	Firing the Rally Beacon!
+E02_165	28:7567	51	Firing the Rally Beacon!
+E02_166	28:7607	51	Firing the Rally Beacon!
+E02_167	28:7644	51	Firing the Rally Beacon!
+E02_168	28:7680	51	Firing the Rally Beacon!
+E02_169	28:7719	51	Firing the Rally Beacon!
+E02_170	28:7762	51	Firing the Rally Beacon!
+E02_171	28:7803	51	Firing the Rally Beacon!
+E02_172	28:7846	51	Firing the Rally Beacon!
+E02_173	28:7893	51	Firing the Rally Beacon! Gather all units!
+E02_174	28:7961	51	Firing the Rally Beacon!
+E02_175	28:8004	51	Firing the Rally Beacon!
+E02_176	28:8043	51	Firing the Rally Beacon!
+E02_177	28:8082	51	Firing the Rally Beacon!
+E02_178	28:8129	51	Firing the Rally Beacon!
+E02_179	28:8180	51	Firing the Rally Beacon! Gather all units!
+E02_181	28:8243	51	Firing the Rally Beacon!
+E02_182	28:8294	51	Firing the Rally Beacon!
+E02_183	28:8329	52	Launching a Radar Satellite! Setting it up!
+E02_184	28:8381	52	Launching a Radar Satellite! Setting it up!
+E02_185	28:8428	52	Launching a Radar Satellite!
+E02_186	28:8471	52	Launching a Radar Satellite! Setting it up!
+E02_187	28:8518	52	Launching a Radar Satellite! Setting it up!
+E02_188	28:8565	52	Launching a Radar Satellite! Setting it up!
+E02_189	28:8608	52	Launching a Radar Satellite! Setting it up!
+E02_190	28:8655	52	Launching a Radar Satellite! Setting it up!
+E02_191	28:8701	52	Launching a Radar Satellite! Setting it up!
+E02_192	28:8742	52	Launching a Radar Satellite! Setting it up!
+E02_193	28:8790	52	Launching a Radar Satellite!
+E02_194	28:8827	52	Launching a Radar Satellite!
+E02_195	28:8863	52	Launching a Radar Satellite!
+E02_196	28:8900	52	Launching a Radar Satellite!
+E02_197	28:8934	52	Launching a Radar Satellite!
+E02_198	28:8966	52	Launching a Radar Satellite!
+E02_199	28:9003	52	Launching a Radar Satellite!
+E02_200	28:9044	52	Radar Satellite launched! Online with all ships' radar systems!
+E02_202	28:9118	52	Launching a Radar Satellite!
+E02_203	28:9159	52	Launching a Radar Satellite! Setting it up!
+E02_204	28:9199	53	Wave Cartridge Shells, begin rapid loading!
+E02_205	28:9251	53	Wave Cartridge Shells, begin rapid loading!
+E02_206	28:9299	53	Wave Cartridge Shells, begin rapid loading!
+E02_207	28:9363	53	Wave Cartridge Shells, begin rapid loading!
+E02_208	28:9410	53	Wave Cartridge Shells, begin rapid loading!
+E02_209	28:9458	53	Wave Cartridge Shells, begin rapid loading!
+E02_210	28:9507	53	Wave Cartridge Shells, begin rapid loading!
+E02_211	28:9556	53	Contact the Earth ships! Load Wave Cartridge Shells!
+E02_212	28:9614	53	Contact the Earth ships! Load Wave Cartridge Shells!
+E02_213	28:9685	53	Contact the Earth ships! Load Wave Cartridge Shells!
+E02_214	28:9750	53	Contact the Earth ships! Load Wave Cartridge Shells!
+E02_215	28:9812	53	Contact the Earth ships! Load Wave Cartridge Shells!
+E02_216	28:9868	53	Contact the Earth ships! Load Wave Cartridge Shells!
+E02_217	28:9926	53	Wave Cartridge Shells, begin rapid loading!
+E02_218	28:9980	54	Connecting the Extra Fuel Pod!
+E02_219	28:10020	54	Connecting the Extra Fuel Pod!
+E02_220	28:10058	54	Connecting the Extra Fuel Pod!
+E02_221	28:10107	54	Connecting the Extra Fuel Pod!
+E02_223	28:10145	54	Connecting the Extra Fuel Pod!
+E02_224	28:10180	54	Connecting the Extra Fuel Pod!
+E02_225	28:10214	55	Booster Pod, ignite!
+E02_226	28:10251	55	Booster Pod, ignite!
+E02_227	28:10288	55	Booster Pod, ignite!
+E02_228	28:10335	55	Booster Pod, ignite!
+E02_230	28:10375	55	Booster Pod, ignite!
+E02_231	28:10412	55	Booster Pod, ignite!
+E02_232	28:10448	56	Anti-Ship Missile Pod, hatches open!
+E02_233	28:10490	56	Anti-Ship Missile Pod, hatches open!
+E02_234	28:10534	56	Using the Anti-Ship Missile Pod.
+E02_235	28:10581	56	Anti-Ship Missile Pod, unlock!
+E02_237	28:10625	56	Anti-Ship Missile Pod, unlock!
+E02_238	28:10666	56	Anti-Ship Missile Pod, hatches open!
+E02_239	28:10710	57	Super Missile Pod, hatches open!
+E02_240	28:10755	57	Super Missile Pod, hatches open!
+E02_241	28:10798	57	Using the Super Missile Pod.
+E02_242	28:10842	57	Super Missile Pod, unlock!
+E02_244	28:10885	57	Super Missile Pod, unlock!
+E02_245	28:10925	57	Super Missile Pod, hatches open!
+E02_246	28:10966	58	ECM Pod on! Electronic jamming begins!
+E02_247	28:11021	58	ECM Pod on! Electronic jamming begins!
+E02_248	28:11081	58	ECM Pod on! Electronic jamming begins!
+E02_249	28:11148	58	ECM Pod on! Electronic jamming begins!
+E02_251	28:11211	58	ECM Pod on! Electronic jamming begins!
+E02_252	28:11271	58	ECM Pod on! Electronic jamming begins!
+E03_000	29:0	59	One enemy ship sunk!
+E03_001	29:40	59	A hit! Enemy sunk!
+E03_002	29:83	59	Enemy sunk!
+E03_003	29:121	59	One enemy ship sunk!
+E03_004	29:152	59	Drop dead!
+E03_005	29:181	59	Enemy ship sunk!
+E03_006	29:221	59	Enemy formation, all shot down!
+E03_007	29:267	59	All shot down!
+E03_008	29:298	59	A hit! Shot down!
+E03_009	29:342	59	Enemy shot down!
+E03_010	29:371	59	Downed the whole enemy formation!
+E03_011	29:415	59	Enemy fighters wiped out!
+E03_012	29:460	60	One enemy ship sunk!
+E03_013	29:499	60	A hit! Enemy sunk!
+E03_014	29:542	60	Enemy sunk!
+E03_015	29:570	60	One enemy ship sunk!
+E03_016	29:601	60	You dare defy the Leader? Know your place!
+E03_017	29:662	60	Fool!
+E03_018	29:692	60	Enemy formation, all shot down!
+E03_019	29:735	60	All shot down!
+E03_020	29:762	60	A hit! Shot down!
+E03_021	29:802	60	All shot down!
+E03_022	29:839	60	You dare defy the Leader? Know your place!
+E03_023	29:899	60	Fools!
+E03_024	29:931	61	One enemy ship sunk!
+E03_025	29:968	61	Sunk! Who's next?
+E03_026	29:1015	61	A hit! Sank it!
+E03_027	29:1056	61	One enemy ship sunk!
+E03_028	29:1087	61	Bad luck, running into me.
+E03_029	29:1130	61	Enemy ship sunk!
+E03_030	29:1161	61	Enemy formation, all shot down!
+E03_031	29:1200	61	All shot down!
+E03_032	29:1241	61	A hit! Enemy sunk!
+E03_033	29:1278	61	All shot down! Next!
+E03_034	29:1318	61	Took down the whole enemy formation!
+E03_035	29:1362	61	Enemy taken care of!
+E03_036	29:1395	62	One enemy ship sunk!
+E03_037	29:1425	62	Sunk! Too easy!
+E03_038	29:1462	62	Adios!
+E03_039	29:1486	62	One ship sunk! Plenty more to go!
+E03_040	29:1527	62	That's how it's done!
+E03_041	29:1557	62	Yahoo!
+E03_042	29:1590	62	Enemy formation, all shot down!
+E03_043	29:1626	62	All shot down!
+E03_044	29:1661	62	A hit! Shot down!
+E03_045	29:1697	62	All shot down! Next!
+E03_046	29:1737	62	Took down the whole enemy formation!
+E03_047	29:1786	62	Enemy taken care of!
+E03_048	29:1815	63	One enemy ship sunk!
+E03_049	29:1853	63	A hit! Enemy sunk!
+E03_050	29:1894	63	Enemy sunk!
+E03_051	29:1925	63	One enemy ship sunk!
+E03_052	29:1957	63	No hard feelings.
+E03_053	29:1989	63	Enemy ship sunk!
+E03_054	29:2022	63	Enemy formation, all shot down!
+E03_055	29:2063	63	All shot down!
+E03_056	29:2099	63	A hit! Shot down!
+E03_057	29:2139	63	All shot down! Who's next?
+E03_058	29:2187	63	No hard feelings.
+E03_059	29:2219	63	Enemy fighters wiped out!
+E03_060	29:2254	64	One enemy ship sunk!
+E03_061	29:2289	64	A hit! Enemy sunk!
+E03_062	29:2329	64	Enemy sunk!
+E03_063	29:2360	64	One enemy ship sunk!
+E03_064	29:2392	64	Feel the true strength of the Defense Force!
+E03_065	29:2435	64	Enemy ship sunk!
+E03_066	29:2471	64	Enemy formation, all shot down!
+E03_067	29:2514	64	All shot down!
+E03_068	29:2545	64	A hit! Shot down!
+E03_069	29:2584	64	Enemy shot down!
+E03_070	29:2612	64	Downed the whole enemy formation!
+E03_071	29:2656	64	Enemy fighters wiped out!
+E03_072	29:2695	64	One enemy ship sunk!
+E03_073	29:2730	64	A hit! Enemy sunk!
+E03_074	29:2771	64	Enemy sunk!
+E03_075	29:2803	64	One enemy ship sunk!
+E03_076	29:2831	64	Feel the true strength of the Defense Force!
+E03_077	29:2874	64	Enemy ship sunk!
+E03_078	29:2910	64	Enemy formation, all shot down!
+E03_079	29:2947	64	All shot down!
+E03_080	29:2978	64	A hit! Shot down!
+E03_081	29:3017	64	Enemy shot down!
+E03_082	29:3047	64	Downed the whole enemy formation!
+E03_083	29:3088	64	Enemy fighters wiped out!
+E03_084	29:3125	64	One enemy ship sunk!
+E03_085	29:3159	64	A hit! Enemy sunk!
+E03_086	29:3194	64	Enemy sunk!
+E03_087	29:3222	64	One enemy ship sunk!
+E03_088	29:3249	64	Feel the true strength of the Defense Force!
+E03_089	29:3288	64	Enemy ship sunk!
+E03_090	29:3320	64	Enemy formation, all shot down!
+E03_091	29:3359	64	All shot down!
+E03_092	29:3383	64	A hit! Shot down!
+E03_093	29:3418	64	Enemy shot down!
+E03_094	29:3443	64	Downed the whole enemy formation!
+E03_095	29:3480	64	Enemy fighters wiped out!
+E03_096	29:3517	64	One enemy ship sunk!
+E03_097	29:3553	64	A hit! Enemy sunk!
+E03_098	29:3590	64	Enemy sunk!
+E03_099	29:3620	64	One enemy ship sunk!
+E03_100	29:3649	64	Feel the true strength of the Defense Force!
+E03_101	29:3691	64	Enemy ship sunk!
+E03_102	29:3726	64	Enemy formation, all shot down!
+E03_103	29:3766	64	All shot down!
+E03_104	29:3794	64	A hit! Shot down!
+E03_105	29:3833	64	Enemy shot down!
+E03_106	29:3862	64	Downed the whole enemy formation!
+E03_107	29:3906	64	Enemy fighters wiped out!
+E03_108	29:3946	65	One enemy ship sunk!
+E03_109	29:3981	65	A hit! Enemy sunk!
+E03_110	29:4024	65	Enemy sunk!
+E03_111	29:4057	65	One enemy ship sunk!
+E03_112	29:4086	65	Go to hell!
+E03_113	29:4117	65	Fool!
+E03_114	29:4147	65	Enemy formation, all shot down!
+E03_115	29:4188	65	All shot down!
+E03_116	29:4219	65	A hit! Shot down!
+E03_117	29:4257	65	Enemy shot down!
+E03_118	29:4281	65	Downed the whole enemy formation!
+E03_119	29:4322	65	Fools!
+E03_120	29:4354	65	One enemy ship sunk!
+E03_121	29:4393	65	A hit! Enemy sunk!
+E03_122	29:4433	65	Enemy sunk!
+E03_123	29:4463	65	One enemy ship sunk!
+E03_124	29:4492	65	Go to hell!
+E03_125	29:4526	65	Fool!
+E03_126	29:4555	65	Enemy formation, all shot down!
+E03_127	29:4598	65	All shot down!
+E03_128	29:4625	65	A hit! Shot down!
+E03_129	29:4666	65	Enemy shot down!
+E03_130	29:4694	65	Downed the whole enemy formation!
+E03_131	29:4733	65	Fools!
+E03_132	29:4762	65	One enemy ship sunk!
+E03_133	29:4794	65	A hit! Enemy sunk!
+E03_134	29:4829	65	Enemy sunk!
+E03_135	29:4858	65	One enemy ship sunk!
+E03_136	29:4884	65	Go to hell!
+E03_137	29:4914	65	Fool!
+E03_138	29:4941	65	Enemy formation, all shot down!
+E03_139	29:4977	65	All shot down!
+E03_140	29:5002	65	A hit! Shot down!
+E03_141	29:5037	65	Enemy shot down!
+E03_142	29:5061	65	Downed the whole enemy formation!
+E03_143	29:5101	65	Fools!
+E03_144	29:5128	65	One enemy ship sunk!
+E03_145	29:5159	65	A hit! Enemy sunk!
+E03_146	29:5196	65	Enemy sunk!
+E03_147	29:5222	65	One enemy ship sunk!
+E03_148	29:5249	65	Go to hell!
+E03_149	29:5278	65	Fool!
+E03_150	29:5302	65	Enemy formation, all shot down!
+E03_151	29:5339	65	All shot down!
+E03_152	29:5365	65	A hit! Shot down!
+E03_153	29:5401	65	Enemy shot down!
+E03_154	29:5426	65	Downed the whole enemy formation!
+E03_155	29:5466	65	Fools!
+E03_156	29:5494	66	All fighters, returning to the Yamato to resupply!
+E03_157	29:5542	66	All fighters, resupply! We're heading back to the Yamato!
+E03_158	29:5594	66	Time to resupply. All fighters, back to the Yamato!
+E03_159	29:5652	66	All fighters, returning to resupply!
+E03_160	29:5699	66	All fighters! Returning to resupply!
+E03_161	29:5740	66	Resupply! Heading back to the Yamato for now!
+E03_162	29:5784	67	Out of fuel? Damn!
+E03_163	29:5828	67	Out of fuel? What rotten luck.
+E03_164	29:5876	67	Out of fuel? Oh well.
+E03_165	29:5930	67	Out of fuel...
+E03_166	29:5965	67	Hm, out of fuel.
+E03_167	29:6004	67	Out of fuel, at a time like this!
+E03_169	29:6049	68	No... nooo...
+E03_170	29:6102	68	Damage beyond tolerance. System down.
+E03_171	29:6169	68	I can't steer!
+E03_172	29:6235	68	No, no!
+E03_173	29:6288	68	What a shame!
+E03_174	29:6314	68	Ngh... Aaaaargh!
+E03_175	29:6369	68	This is it? Damn, just my luck!
+E03_176	29:6431	68	You're kidding! Aaaagh!
+E03_177	29:6470	68	Main engine hit! Withdrawing!
+E03_178	29:6516	68	This is the Hagel! We can't steer!
+E03_179	29:6581	68	Glory to Gamilas!
+E03_180	29:6652	68	Long live the Leader!
+E03_181	29:6712	68	Failing in my duty... What a shame!
+E03_182	29:6771	68	Gwaaaargh!
+E03_183	29:6830	68	C-can't steer!
+E03_184	29:6893	68	Did I misjudge my command...?
+E03_187	29:6981	68	Main engine hit! Damn! Nothing for it but to withdraw!
+E03_188	29:7044	69	Development of the Repair Unit Beta is complete. Adding it to the production line.
+E03_189	29:7124	69	Development of the Extinguisher Unit is complete. Adding it to the production line.
+E03_190	29:7190	69	Development of the Spare Barrels is complete. Adding it to the production line.
+E03_191	29:7259	69	Development of the Spare Armor Plate is complete. Adding it to the production line.
+E03_192	29:7335	69	Development of the Tachyon Chaff is complete. Adding it to the production line.
+E03_193	29:7403	69	Development of the Signal Flare is complete. Adding it to the production line.
+E03_194	29:7474	69	Development of the WMG Charger is complete. Adding it to the production line.
+E03_195	29:7546	69	Development of the Star Shell is complete. Adding it to the production line.
+E03_196	29:7614	69	Development of the Wave Ram Field is complete. Adding it to the production line.
+E03_197	29:7687	69	Development of the Rally Beacon is complete. Adding it to the production line.
+E03_198	29:7755	69	Development of the Radar Satellite is complete. Adding it to the production line.
+E03_199	29:7822	69	Development of the Extra Fuel Pod is complete. Adding it to the production line.
+E03_200	29:7895	69	Development of the Booster Pod is complete. Adding it to the production line.
+E03_201	29:7966	69	Development of the Anti-Ship Missile Pod is complete. Adding it to the production line.
+E03_202	29:8039	69	Development of the Super Missile Pod is complete. Adding it to the production line.
+E03_203	29:8110	69	Development of the ECM Pod is complete. Adding it to the production line.
+E03_204	29:8177	70	Tachyon Chaff to jam radar looks workable. Let's add it to the development plans.
+E03_205	29:8270	70	A signal flare to draw the enemy? Looks workable. Let's add it to the development plans.
+E03_206	29:8371	70	A fast charger for the Wave-Motion Gun looks workable. Let's add it to the development plans.
+E03_207	29:8454	70	A star shell to light up a wide area? Looks workable. Let's add it to the development plans.
+E03_208	29:8558	70	A ram field for charging the enemy looks workable. Let's add it to the development plans.
+E03_209	29:8639	70	A beacon for gathering the fleet looks workable. Let's add it to the development plans.
+E03_210	29:8729	70	A radar satellite for scouting from a base? Looks workable. Let's add it to the development plans.
+E03_211	29:8829	70	Stronger missiles for fighters look workable. Let's add them to the development plans.
+E03_212	29:8913	70	A radar jammer for fighters looks workable. Let's add it to the development plans.
+E03_213	29:9004	71	Roger. We'll get started on the repairs.
+E03_214	29:9049	71	Tech crew, hurry those repairs!
+E03_215	29:9090	71	Roger.
+E03_216	29:9115	71	Hey, Oyama! Give me a hand!
+E03_217	29:9152	71	A full repair, then. Understood.
+E03_218	29:9196	71	Right, we'll put the whole tech crew on it.
+E03_219	29:9253	71	All right, we'll make it good as new. Eh, Sanada?
+E03_220	29:9316	71	As long as we have the resources, we'll manage. Just watch.
+E03_221	29:9373	71	Scrapping it? Understood.
+E03_222	29:9418	71	Understood. We'll break it down for resources.
+E03_223	29:9470	71	Still, what a waste.
+E03_224	29:9514	71	Break it up and scrap it? Well, can't be helped.
+E03_225	29:9576	72	Th-the Wave-Motion Gun!
+E03_226	29:9621	72	Gwaaaaaaargh!
+E03_227	29:9670	72	The Wave-Motion Gun... S-so this is its power...
+E03_228	29:9718	72	Aaaaaaaaargh!
+E03_229	29:9759	72	This flash...!
+E03_230	29:9785	72	Wh-what is this weapon?!
+E03_231	29:9857	72	N-n-n-no way!!
+E03_232	29:9914	72	Impossible!
+E03_233	29:9960	72	E-evade!!
+E03_234	29:10024	72	N-n-no way!!
+E03_235	29:10087	72	Wh-what?!
+E03_236	29:10145	72	Ah! Waaaaaargh!
+E03_237	29:10208	72	Th-the energy recoil... Waaaargh!!
+E03_238	29:10286	72	This light! This weapon!
+E03_239	29:10385	72	Im-impossible!!
+E03_240	29:10457	72	All hands, evade!
+E03_241	29:10504	72	E-evade, hurry!
+E03_242	29:10549	72	Is this the end?!
+E03_244	29:10736	72	Wh-why?!
+E03_245	29:10797	72	Is this the Wave-Motion Gun?
+E03_246	29:10873	72	S-so this is its power...
+E03_247	29:10932	72	W-Wave-Motion...! Wave...!
+E03_248	29:11019	72	S-so this is the Wave-Motion Gun's destructive power!
+E03_249	29:11083	72	Waaaaaaargh!
+E03_250	29:11142	73	I've worked out a fleet organization for this operation. What do you think?
+E03_251	29:11230	73	Thank you. I'll give the orders for the fleet organization right away.
+E03_252	29:11312	73	I see. A pity.
+E03_253	29:11376	73	I've worked out a fleet organization suited to this operation. How is it?
+E03_254	29:11441	73	Thank you. I'll give the orders for the fleet organization right away.
+E03_255	29:11510	73	I see. A pity. Is something wrong with my plan?
+E03_256	29:11595	73	I've worked out a fleet organization for this operation. What do you think?
+E03_257	29:11659	73	Sir, thank you. I'll give the orders for the fleet organization right away.
+E03_258	29:11733	73	I see. A pity.
+E03_259	29:11777	73	I've worked out a fleet organization for this operation. What do you think?
+E03_260	29:11837	73	Sir, thank you. I'll give the orders for the fleet organization right away.
+E03_261	29:11916	73	I see. A pity.
+E03_262	29:11963	73	I'm thinking of going with this fleet organization for this operation. How about it?
+E03_263	29:12034	73	Right, then get to work on the fleet organization at once.
+E03_264	29:12091	73	I see. Do you have a better idea?
+E03_265	29:12145	73	I've worked out a fleet organization worthy of this operation. Well?
+E03_266	29:12249	73	Ha ha ha, a genius like me thought of it. Of course it's adopted. I'll give the orders at once.
+E03_267	29:12401	73	Hmph, too much for an ordinary mind? Don't blame me if we lose!
+E03_268	29:12512	73	I analyzed the enemy's current deployment and worked out a fleet organization. How is it?
+E03_269	29:12610	73	Right, let's get to work on the fleet organization at once.
+E03_270	29:12669	73	I see. I'm sure my analysis has no mistakes, though.
+E03_271	29:12742	73	I'm thinking of going with this fleet organization for this operation. How about it?
+E03_272	29:12802	73	Then I'll get to work on the fleet organization at once.
