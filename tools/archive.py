@@ -34,6 +34,7 @@ class Archives:
         for arch, sec, cnt, name, where in datamap.refs():
             tag, off = where.split(":")
             self.refs.setdefault((arch, sec, cnt, name), []).append((tag, int(off, 16)))
+        self.moved = {}  # (name, original sector) -> new sector
         self.by_name = {}
         for key in self.refs:
             self.by_name.setdefault(key[3], set()).add(key[:3])
@@ -46,7 +47,14 @@ class Archives:
         return self.data[tag]
 
     def locate(self, name):
-        spans = self.by_name.get(name)
+        """Name, or "name@sector" for names used by several sub-files (e.g. dat/dummy.dat)."""
+        if "@" in name:
+            name, sec = name.split("@")
+            spans = {s for s in self.by_name.get(name, ()) if s[1] == int(sec)}
+            if not spans:   # the sub-file moved in this build: follow it
+                spans = {s for s in self.by_name.get(name, ()) if self.moved.get((name, int(sec))) == s[1]}
+        else:
+            spans = self.by_name.get(name)
         if not spans:
             raise KeyError(name)
         if len(spans) > 1:
@@ -59,6 +67,7 @@ class Archives:
 
     def replace(self, name, new):
         arch, sec, cnt = self.locate(name)
+        name = name.split("@")[0]
         tag = datamap.ARCH[arch]
         buf = self.blob(tag)
         need = (len(new) + SECTOR - 1) // SECTOR
@@ -84,7 +93,11 @@ class Archives:
                 struct.pack_into("<II", hb, off, (arch << 24) | need, new_sec)
                 self.dirty.add(holder)
             self.refs[(arch, new_sec, need, key[3])] = []
-            self.by_name[key[3]] = {(arch, new_sec, need)}
+            spans = self.by_name[key[3]]
+            spans.discard((arch, sec, cnt))
+            spans.add((arch, new_sec, need))
+            first = next((o for (n, o), v in self.moved.items() if n == key[3] and v == sec), sec)
+            self.moved[(key[3], first)] = new_sec
         return new_sec, need
 
     def save(self, outdir):

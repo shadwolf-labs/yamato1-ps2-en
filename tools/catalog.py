@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""
+Message catalogue: every message (record list) by sub-file, with its layout, and which messages are the same.
+
+Reads work/messages.tsv (tools/textscan.py) and work/datamap.tsv (tools/datamap.py); writes work/catalog.json:
+  {"files": {sub-file name: {"arch": tag, "sector": n, "messages": [
+        {"off": hex offset in the sub-file, "n": records, "ja": text, "key": id of its text,
+         "lines": [[x0, x1, y0], ...], "ptr": hex offset of the table word pointing at it or null}]}},
+   "keys": {id: [first place "file:off", copies]}}
+A message's id ("key") is "file:offset" (file = sub-file name without dat/ and extension) of the first place its
+Japanese text (with line breaks) appears, so every identical copy (e.g. the battle messages repeated in each
+chapter file) shares one id and one translation.
+Also checks that each message is pointed at by exactly one word of its sub-file (the offset table).
+
+  python -X utf8 -I tools/catalog.py
+"""
+import bisect
+import collections
+import json
+import os
+import struct
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GLYPH = 180
+
+
+def load_spans():
+    spans = collections.defaultdict(list)
+    for l in open(os.path.join(ROOT, "work", "datamap.tsv"), encoding="utf-8").readlines()[1:]:
+        a, s, c, n = l.split("\t")[:4]
+        spans[a].append((int(s), int(c), n))
+    for a in spans:
+        spans[a] = sorted(set(spans[a]))
+    return spans
+
+
+def owner(spans, arch, sec):
+    """Smallest named span holding this sector."""
+    best = None
+    for s, c, n in spans[arch]:
+        if s > sec:
+            break
+        if sec < s + c and (best is None or c < best[1]):
+            best = (s, c, n)
+    return best
+
+
+def layout(data, off):
+    lines, recs = [], []
+    p = off
+    while struct.unpack_from("<I", data, p)[0] != 0xFFFFFFFF:
+        w = struct.unpack_from("<20I", data, p)
+        recs.append(w)
+        if not lines or w[0] & 0x10 or w[13] != lines[-1][2]:
+            lines.append([w[12], w[16], w[13]])
+        else:
+            lines[-1][1] = max(lines[-1][1], w[16])
+        p += 80
+    return lines, recs
+
+
+def speakers(d, msgs):
+    """Story scenes show a line by setting script variable 0x82 = text number and 0x87 = name number (-1: none)
+    ("0B 00 82 00 t", then "0B 00 87 00 n" a few instructions on); numbers index a message table whose address is in the
+    show-message instruction "28 02 vv 00 table". Adds "speaker": [keys of name messages] to each line found."""
+    bases = set()
+    for p in range(0, len(d) - 8, 4):
+        if d[p] == 0x28 and d[p + 1] == 2 and d[p + 3] == 0:
+            b = struct.unpack_from("<I", d, p + 4)[0]
+            if b < len(d):
+                bases.add(b)
+    byptr = {int(m["ptr"], 16): m for m in msgs if m["ptr"]}
+    for p in range(0, len(d) - 16, 4):
+        if d[p:p + 4] != b"\x0b\x00\x82\x00":
+            continue
+        t = struct.unpack_from("<i", d, p + 4)[0]
+        n = None
+        for q in range(p + 8, p + 64, 8):
+            if d[q:q + 4] == b"\x0b\x00\x87\x00":
+                n = struct.unpack_from("<i", d, q + 4)[0]
+                break
+        for b in bases:
+            m = byptr.get(b + 4 * t)
+            if m is None:
+                continue
+            nm = byptr.get(b + 4 * n) if n is not None and n >= 0 else None
+            sp = m.setdefault("speaker", [])
+            k = nm["key"] if nm else None
+            if k not in sp:
+                sp.append(k)
+
+
+def main():
+    spans = load_spans()
+    places = collections.Counter(n for a in spans for s, c, n in set(spans[a]))
+    def fname(name, s):  # noqa: E306
+        return name if places[name] == 1 else "%s@%d" % (name, s)
+    blobs = {}
+    files = collections.OrderedDict()
+    keys = collections.OrderedDict()
+    by_bytes = {}
+    rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(ROOT, "work", "messages.tsv"), encoding="utf-8")][1:]
+    for arch, offs, n, flags, ended, text in rows:
+        off = int(offs, 16)
+        o = owner(spans, arch, off // 2048)
+        if o is None:
+            continue
+        s, c, name = o
+        name = fname(name, s)
+        if arch not in blobs:
+            blobs[arch] = open(os.path.join(ROOT, "work", "disc", "DATA", arch + ".DAT"), "rb").read()
+        data = blobs[arch]
+        lines, recs = layout(data, off)
+        if any(w[1] % GLYPH or w[4] != 0x120 for w in recs):
+            continue        # another texture (pictures, not font letters): handled separately
+        rel = off - s * 2048
+        f = files.setdefault(name, {"arch": arch, "sector": s, "count": c, "messages": []})
+        key = by_bytes.setdefault(text, "%s:%x" % (name[4:].replace(".dat", ""), rel))
+        keys.setdefault(key, [key, 0])[1] += 1
+        f["messages"].append({"off": "%x" % rel, "n": len(recs), "ja": text, "key": key,
+                              "lines": lines, "ptr": None})
+    bad = collections.Counter()
+    for name, f in files.items():
+        sub = blobs[f["arch"]][f["sector"] * 2048:(f["sector"] + f["count"]) * 2048]
+        words = collections.defaultdict(list)
+        for p in range(0, len(sub) - 3, 4):
+            words[struct.unpack_from("<I", sub, p)[0]].append(p)
+        offs = {int(m["off"], 16) for m in f["messages"]}
+        for m in f["messages"]:
+            hits = [p for p in words.get(int(m["off"], 16), []) if p < int(m["off"], 16)]
+            if len(hits) > 1:   # keep the one inside the offset table: a neighbour is another message
+                hits = [p for p in hits if {struct.unpack_from("<I", sub, p + d)[0] for d in (-4, 4)} & offs]
+            if len(hits) == 1:
+                m["ptr"] = "%x" % hits[0]
+            else:
+                bad[name] += 1
+        speakers(sub, f["messages"])
+    out = os.path.join(ROOT, "work", "catalog.json")
+    json.dump({"files": files, "keys": keys}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
+    nmsg = sum(len(f["messages"]) for f in files.values())
+    print("%d sub-files, %d messages, %d distinct; messages without a single table pointer: %d in %d files"
+          % (len(files), nmsg, len(keys), sum(bad.values()), len(bad)))
+    for name, k in bad.most_common(15):
+        print("  ", name, k, "of", len(files[name]["messages"]))
+    print("->", out)
+
+
+if __name__ == "__main__":
+    main()

@@ -341,7 +341,7 @@ glyph	char	source
 339	護	auto:best:0.422
 340	甲	fixed
 341	正	auto:best:0.651
-342	統	auto:order:0.406
+342	航	fixed
 343	行	fixed
 344	攻	auto:best:0.516
 345	降	auto:best:0.725
@@ -452,7 +452,7 @@ glyph	char	source
 450	母	auto:order:0.371
 451	方	auto:best:0.749
 452	砲	auto:best:0.511
-453	坊	auto:order:0.334
+453	防	fixed
 454	味	auto:best:0.491
 455	無	auto:best:0.543
 456	明	auto:best:0.708
@@ -675,11 +675,11 @@ glyph	char	source
 673	携	auto:best:0.610
 674	敬	auto:best:0.550
 675	系	fixed
-676	縵	auto:best:0.366
+676	経	fixed
 677	訓	auto:best:0.633
 678	継	auto:best:0.441
 679	計	fixed
-680	輊	auto:best:0.432
+680	軽	fixed
 681	兄	auto:best:0.695
 682	激	auto:best:0.524
 683	欠	auto:best:0.640
@@ -711,7 +711,7 @@ glyph	char	source
 709	口	auto:order:0.753
 710	向	auto:best:0.587
 711	構	auto:best:0.603
-712	宰	auto:order:0.713
+712	幸	fixed
 713	考	fixed
 714	衢	auto:order:0.328
 715	校	auto:best:0.614
@@ -740,7 +740,7 @@ glyph	char	source
 738	始	auto:best:0.540
 739	姉	auto:best:0.665
 740	市	auto:best:0.701
-741	敗	auto:order:0.391
+741	散	fixed
 742	攴	auto:order:0.564
 743	産	fixed
 744	算	auto:best:0.584
@@ -771,7 +771,7 @@ glyph	char	source
 769	十	auto:best:0.580
 770	従	auto:best:0.483
 771	縦	fixed
-772	諤	auto:order:0.372
+772	秀	fixed
 773	術	fixed
 774	蹴	auto:best:0.297
 775	集	auto:best:0.681
@@ -924,8 +924,8 @@ glyph	char	source
 922	二	auto:best:0.774
 923	肉	auto:best:0.717
 924	能	auto:best:0.611
-925	仟	auto:order:0.617
-926	泥	auto:order:0.354
+925	任	fixed
+926	派	fixed
 927	熱	auto:best:0.565
 928	年	auto:best:0.696
 929	念	auto:best:0.618
@@ -937,7 +937,7 @@ glyph	char	source
 935	剥	auto:best:0.497
 936	白	auto:order:0.539
 937	莫	auto:best:0.658
-938	剤	auto:best:0.297
+938	罰	fixed
 939	抜	auto:best:0.644
 940	半	auto:best:0.666
 941	反	auto:best:0.527
@@ -960,7 +960,7 @@ glyph	char	source
 958	不	auto:best:0.621
 959	付	auto:best:0.716
 960	夫	auto:best:0.714
-961	慓	auto:best:0.542
+961	標	fixed
 962	布	auto:best:0.546
 963	怖	auto:best:0.700
 964	父	auto:best:0.643
@@ -995,7 +995,7 @@ glyph	char	source
 993	望	auto:best:0.538
 994	胞	auto:best:0.479
 995	北	auto:best:0.538
-996	麻	auto:order:0.269
+996	忘	fixed
 997	妹	auto:best:0.674
 998	万	auto:best:0.767
 999	満	auto:best:0.484
@@ -1006,7 +1006,7 @@ glyph	char	source
 1004	名	auto:best:0.712
 1005	命	auto:best:0.655
 1006	滅	auto:best:0.609
-1007	摸	auto:order:0.564
+1007	模	fixed
 1008	茂	auto:best:0.603
 1009	猛	auto:best:0.471
 1010	網	auto:best:0.416
@@ -1055,7 +1055,7 @@ glyph	char	source
 1053	劣	auto:order:0.374
 1054	練	auto:order:0.359
 1055	和	auto:best:0.644
-1056	詁	auto:best:0.415
+1056	話	fixed
 1057	露	auto:best:0.330
 1058	労	auto:best:0.629
 1059	腕	auto:best:0.512
@@ -1320,7 +1320,7 @@ glyph	char	source
 1318	賞	auto:best:0.567
 1319	条	auto:best:0.697
 1320	深	auto:best:0.617
-1321	視	auto:best:0.482
+1321	親	fixed
 1322	食	auto:best:0.652
 1323	辛	auto:best:0.650
 1324	針	auto:best:0.570

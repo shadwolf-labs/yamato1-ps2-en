@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""
+Build a test disc with all English written so far.
+
+  python -X utf8 -I tools/build.py OUT.iso [--jump SCENE] [--files-only]
+
+English lives in script/en/*.json: {"_scene": "note", "<key>": "English", ...}; keys are the message ids of
+work/catalog.json (tools/catalog.py): "file:offset" of the first place a Japanese text appears; every copy of
+that text gets the English. "\\n" in the English forces a new line; otherwise words wrap.
+
+For each sub-file with English: each translated message's records (tools/entext.py) are appended after the
+file's data (identical record lists shared) and the file's offset-table word repointed; the sub-file then
+grows and moves if needed (tools/archive.py). The font with English letters (work/fonto00_en.fnt from
+tools/enfont.py) replaces vrm/fonto00.fnt. The disc is written by tools/ps2/isopatch.py.
+
+Layout follows the Japanese message: same first-line y and line step; the first line starts where the
+Japanese one did, except dialogue after a "Name:" message, which starts after the English name (the speaker
+read from the scene script, tools/catalog.py; if unknown, after the widest English name of that Japanese width); next lines start where the Japanese second line did (or one cell in); lines wrap at the wider
+of the Japanese lines and the dialogue box (MAX_X).
+"""
+import glob
+import json
+import os
+import struct
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "ps2"))
+import entext  # noqa: E402
+from archive import Archives, ROOT  # noqa: E402
+
+EN = os.path.join(ROOT, "script", "en")
+CAT = os.path.join(ROOT, "work", "catalog.json")
+ORIGINAL = os.path.join(ROOT, "Uchuu Senkan Yamato Iscandar he no Tsuioku.iso")
+NAME_GAP = 5 * entext.UNIT      # pixels between "Name:" and the dialogue
+
+
+def load_en():
+    en = {}
+    for path in sorted(glob.glob(os.path.join(EN, "*.json"))):
+        for k, v in json.load(open(path, encoding="utf-8")).items():
+            if not k.startswith("_") and v:
+                if k in en and en[k] != v:
+                    print("warning: %s translated differently in %s" % (k, os.path.basename(path)))
+                en[k] = v
+    return en
+
+
+def is_name(m):
+    return m["ja"].endswith("：") and len(m["lines"]) == 1 and m["lines"][0][0] == 0
+
+
+def plan(m, name_x, en):
+    """(first_x, indent, max_x, y0, line_step) for a message."""
+    lines = m["lines"]
+    j0, y0 = lines[0][0], lines[0][2]
+    step = (lines[1][2] - lines[0][2]) if len(lines) > 1 else entext.LINE_Y
+    sp = [k for k in m.get("speaker", []) if k]
+    if j0 > 0 and sp and all(k in en for k in sp):   # known speaker(s): start after the English name
+        first = max(entext.width(en[k]) * entext.UNIT + NAME_GAP for k in sp)
+    else:
+        first = name_x.get(j0, j0)
+    if len(lines) > 1:
+        indent = lines[1][0]
+    else:
+        indent = entext.INDENT if j0 > 0 else 0
+    max_x = max(max(l[1] for l in lines), entext.MAX_X)
+    return first, indent, max_x, y0, step
+
+
+def translate_file(data, msgs, en, report):
+    """Append English for translated messages of one sub-file; returns new bytes or None if unchanged."""
+    todo = [m for m in msgs if m["key"] in en]
+    if not todo:
+        return None
+    # dialogue start positions: Japanese name width -> English name width (widest English name of that width)
+    name_x = {}
+    for m in msgs:
+        if is_name(m) and m["key"] in en:
+            jw = m["lines"][0][1]
+            name_x[jw] = max(name_x.get(jw, 0), entext.width(en[m["key"]]) * entext.UNIT + NAME_GAP)
+    data = bytearray(data)
+    end = (len(data.rstrip(b"\0")) + 16 + 15) & ~15
+    placed = {}
+    for m in todo:
+        if m["ptr"] is None:
+            report["no pointer"].append("%s(%s)" % (m["key"], m["off"]))
+            continue
+        first, indent, max_x, y0, step = plan(m, name_x, en)
+        rec = records(en[m["key"]], first, indent, max_x, y0, step)
+        nlines = len(entext.wrap(en[m["key"]], first, indent, max_x))
+        if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
+            report["too many lines"].append("%s (%d)" % (m["key"], nlines))
+        if rec not in placed:
+            placed[rec] = end
+            data[end:end + len(rec)] = rec
+            end += len(rec)
+        struct.pack_into("<I", data, int(m["ptr"], 16), placed[rec])
+    return bytes(data)
+
+
+def records(text, first, indent, max_x, y0, step):
+    old = entext.LINE_Y
+    entext.LINE_Y = step
+    try:
+        return entext.records(text, first, indent, max_x, y0)
+    finally:
+        entext.LINE_Y = old
+
+
+def build(out, jump=None, files_only=False):
+    cat = json.load(open(CAT, encoding="utf-8"))
+    en = load_en()
+    a = Archives()
+    font = open(os.path.join(ROOT, "work", "fonto00_en.fnt"), "rb").read()
+    a.replace("vrm/fonto00.fnt", font)
+    report = {"no pointer": [], "too many lines": []}
+    changed = 0
+    for name, f in cat["files"].items():
+        new = translate_file(a.read(name), f["messages"], en, report)
+        if new is not None:
+            a.replace(name, new)
+            changed += 1
+    used = {m["key"] for f in cat["files"].values() for m in f["messages"]}
+    unknown = [k for k in en if k not in used]
+    print("%d English messages, %d sub-files changed" % (len(en), changed))
+    for k, v in report.items():
+        if v:
+            print("  %s: %d  %s" % (k, len(v), " ".join(v[:8])))
+    if unknown:
+        print("  keys not in the catalogue: %d  %s" % (len(unknown), " ".join(unknown[:8])))
+    if jump is not None:
+        import jump as jmp
+        idx, nm = jmp.apply(a, int(jump) if str(jump).isdigit() else jump)
+        print("  jump to scene %d (%s)" % (idx, nm))
+    files = a.save(os.path.join(ROOT, "work", "build"))
+    if files_only:
+        return files
+    import isopatch
+    isopatch.build(ORIGINAL, out, {p: open(l, "rb").read() for p, l in files.items()})
+    return files
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    jump = None
+    if "--jump" in argv:
+        i = argv.index("--jump")
+        jump = argv[i + 1]
+        del argv[i:i + 2]
+    build(argv[0], jump, "--files-only" in argv)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
