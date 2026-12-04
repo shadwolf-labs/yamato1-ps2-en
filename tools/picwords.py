@@ -18,6 +18,7 @@ screen moves; text too wide is narrowed (down to MIN_SQUEEZE, then made smaller)
   left / right    align in the rectangle (default: centre)
   px=N            letter size (default: from the rectangle height)
   italic          slanted letters (for the italic Japanese headings)
+  blur=R          blurred copy (glow layers drawn behind the sharp word), R in pixels
 (Pillow + numpy: no -I)
 """
 import os
@@ -137,38 +138,134 @@ def load_specs(screen):
             continue
         f = line.rstrip("\n").split("\t")
         opts = f[3].split() if len(f) > 3 else []
-        out.append((int(f[0], 16), tuple(int(c) for c in f[1].split(",")), f[2].replace("\\n", "\n"), opts))
+        rects = [tuple(int(c) for c in r.split(",")) for r in f[1].split(";")]
+        out.append((int(f[0], 16), rects, f[2].replace("\\n", "\n"), opts))
     return out
 
 
+def draw(text, w, h, opts):
+    """-> float array (h, w) 0..1 of TEXT with the spec options (lines, align, italic, blur)."""
+    px = next((int(o[3:]) for o in opts if o.startswith("px=")), None)
+    align = "left" if "left" in opts else "right" if "right" in opts else "centre"
+    lines = text.split("\n")
+    lh = h // len(lines)
+    area = np.zeros((h, w), dtype=np.float32)
+    for k, line in enumerate(lines):
+        if line:
+            area[k * lh:(k + 1) * lh] = render(line, w, lh, px, align, "italic" in opts)
+    blur = next((float(o[5:]) for o in opts if o.startswith("blur=")), 0)
+    if blur:                    # glow copies: grown, blurred, brightest point at full level
+        from PIL import Image, ImageFilter
+        g = Image.fromarray((area * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
+        area = np.asarray(g.filter(ImageFilter.GaussianBlur(blur)), dtype=np.float32)
+        area = area / max(float(area.max()), 1e-6)
+    return area
+
+
+def repoint(dat, s, tbp, uv, xy):
+    """Rewrite packet S of DAT (bytearray): picture TBP, rectangle UV, screen rectangle XY."""
+    lo = struct.unpack_from("<I", dat, s["off"])[0]
+    struct.pack_into("<I", dat, s["off"], (lo & ~0x3FFF) | tbp)
+    ou0, ov0, ou1, ov1 = s["uv"]
+    ox0, oy0, ox1, oy1 = s["xy"]
+    q = s["off"] + 0x20
+    for k in range(4):
+        u, v, _, _, x, y, _, _ = struct.unpack_from("<4I4i", dat, q + 32 * k)
+        nu = uv[0] if u / 16 == ou0 else uv[2]
+        nv = uv[1] if v / 16 == ov0 else uv[3]
+        nx = xy[0] if x / 16 == ox0 else xy[2]
+        ny = xy[1] if y / 16 == oy0 else xy[3]
+        struct.pack_into("<II", dat, q + 32 * k, int(nu * 16), int(nv * 16))
+        struct.pack_into("<ii", dat, q + 32 * k + 16, int(nx * 16), int(ny * 16))
+
+
 def apply(a, only=None):
-    """Draw the English of script/pictures/*.tsv into the word sheets. -> number of pieces drawn."""
-    done, n = set(), 0
+    """Draw the English of script/pictures/*.tsv into the word sheets. -> number of pieces drawn.
+    Screens that load the same .vrm share one spec file (named after the first of them in SCREENS).
+    A spec with several rectangles (r1;r2;...) joins pieces drawn side by side (letters with gaps between):
+    the English goes into free space on a sheet, each packet of the first piece is stretched over the whole
+    span (to the right end of its partner in the last piece: same palette, same line), the others get no width."""
+    from PIL import Image, ImageFilter
+    groups = {}
     for screen, (sub, vr) in SCREENS.items():
-        if only and screen not in only:
+        groups.setdefault(vr, []).append((screen, sub))
+    n = 0
+    for vr, members in groups.items():
+        specs = load_specs(members[0][0])
+        if not specs or (only and not any(m[0] in only for m in members)):
             continue
-        specs = load_specs(screen)
-        if not specs or vr in done:
-            continue
-        done.add(vr)
         d = bytearray(a.read(vr))
         sh = sheets(bytes(d))
-        for tbp, (u0, v0, u1, v1), text, opts in specs:
+        dats = {sub: bytearray(a.read(sub)) for _, sub in members}
+        S = {sub: [s for s in sprites.sprites(bytes(dat)) if s["tbp"] in sh] for sub, dat in dats.items()}
+
+        def uvkey(s):
+            return tuple(int(round(c)) for c in s["uv"])
+        replaced = {(tbp, r) for tbp, rects, _, _ in specs if len(rects) > 1 for r in rects}
+        moves = []
+        joins = []
+        for tbp, rects, text, opts in specs:
             img = sh[tbp][1]
-            top = int(img[v0:v1, u0:u1].max()) or 15
-            px = next((int(o[3:]) for o in opts if o.startswith("px=")), None)
-            align = "left" if "left" in opts else "right" if "right" in opts else "centre"
-            lines = text.split("\n")
-            img[v0:v1, u0:u1] = 0
-            lh = (v1 - v0) // len(lines)
-            for k, line in enumerate(lines):
-                r = render(line, u1 - u0, lh, px, align, "italic" in opts)
-                img[v0 + k * lh:v0 + (k + 1) * lh, u0:u1] = np.rint(r * top).astype(np.uint8)
+            top = max(int(img[r[1]:r[3], r[0]:r[2]].max()) for r in rects) or 15
+            for u0, v0, u1, v1 in rects:
+                img[v0:v1, u0:u1] = 0
+            if len(rects) == 1:
+                u0, v0, u1, v1 = rects[0]
+                img[v0:v1, u0:u1] = np.rint(draw(text, u1 - u0, v1 - v0, opts) * top).astype(np.uint8)
+            else:
+                joins.append((tbp, rects, text, opts, top))
             n += 1
+        # free space: sheet pixels in use + every packet rectangle that stays
+        busy = {}
+        for t, (_, img) in sh.items():
+            m = img > 0
+            for sub in S:
+                for s in S[sub]:
+                    if s["tbp"] == t and (t, uvkey(s)) not in replaced:
+                        u0, v0, u1, v1 = uvkey(s)
+                        m[v0:v1, u0:u1] = True
+            busy[t] = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
+
+        def place(w, h, first):
+            for t in [first] + [k for k in sh if k != first]:
+                m = busy[t]
+                for v in range(0, 256 - h + 1):
+                    for u in range(0, 256 - w + 1):
+                        if not m[v:v + h, u:u + w].any():
+                            m[v:v + h, u:u + w] = True
+                            return t, u, v
+            raise SystemExit("picwords: no room on the sheets of %s for a %dx%d word" % (vr, w, h))
+        for tbp, rects, text, opts, top in joins:
+            h = rects[0][3] - rects[0][1]
+            spans = []
+            for sub in S:
+                firsts = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == rects[0]]
+                for f in firsts:
+                    last = f
+                    for r in rects[1:]:
+                        cands = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == r and
+                                 s["tex0hi"] == f["tex0hi"] and s["xy"][1] == f["xy"][1] and s["xy"][0] > last["xy"][0]]
+                        if not cands:
+                            raise SystemExit("picwords: no partner for %s piece %s in %s" % (text, r, sub))
+                        nxt = min(cands, key=lambda s: s["xy"][0])
+                        moves.append((sub, nxt, tbp, (r[0], r[1], r[0], r[3]),
+                                      (nxt["xy"][0], nxt["xy"][1], nxt["xy"][0], nxt["xy"][3])))
+                        last = nxt
+                    spans.append((sub, f, last))
+            w = int(max(l["xy"][2] - f["xy"][0] for _, f, l in spans))
+            t, u, v = place(w, h, tbp)
+            sh[t][1][v:v + h, u:u + w] = np.rint(draw(text, w, h, opts) * top).astype(np.uint8)
+            for sub, f, l in spans:
+                moves.append((sub, f, t, (u, v, u + w, v + h), (f["xy"][0], f["xy"][1], f["xy"][0] + w, f["xy"][3])))
+        for sub, s, t, uv, xy in moves:
+            repoint(dats[sub], s, t, uv, xy)
         for tbp, (t, img) in sh.items():
             packed = vrm.swizzle4(img.flatten().tolist(), 256, 256)
             d[t["off"]:t["off"] + len(packed)] = packed
         a.replace(vr, bytes(d))
+        for sub, dat in dats.items():
+            if moves:
+                a.replace(sub, bytes(dat))
     return n
 
 

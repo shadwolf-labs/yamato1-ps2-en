@@ -1,0 +1,13 @@
+# Load and save screens (dat/mload.dat + dat/msave.dat, both vrm/menyuu04.vrm: 0x1AC0 words, 0x1D40 Format).
+1ac0	2,2,98,32	LOAD
+1ac0	100,2,206,30	SAVE
+1ac0	208,2,246,18	Place	left
+1ac0	192,32,254,48	Start
+1ac0	2,34,190,52	Memory Card Slot	right
+1ac0	192,50,254,68	End
+1ac0	2,54,68,68	Title	left
+1ac0	192,70,254,88	Melee
+1ac0	2,94,102,128	LOAD	blur=2
+1ac0	104,96,214,128	SAVE	blur=2
+1d40	2,54,198,88	FORMAT
+1d40	2,90,192,118	FORMAT
