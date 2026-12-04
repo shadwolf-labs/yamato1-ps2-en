@@ -61,6 +61,8 @@ LINE = 24           # line step on screen
 BOTTOM = 404        # top of the last line's cell (frame buffer rows; the TV shows 16..463)
 BOTTOM_LB = 432     # same for 640 x 360 movies (picture rows 60..419): the bottom black bar
 BAR = (420, 464)    # rows of that bar cleared every frame (the movie never redraws it)
+TOPBAR = (16, 60)   # the top bar, cleared too: English for burned-in Japanese titles goes there
+TOP = 26            # top of a caption's cell in the top bar
 WRAP = 576          # widest line
 CENTRE = 320
 MAXG = 400          # sprites (letters and boxes) per frame
@@ -203,6 +205,8 @@ def layout(item, table, letterbox):
     lines = wrap(text, table, opt.get("wrap", WRAP), opt.get("lines", 2))
     step = opt.get("line", LINE)
     bottom = opt.get("y", BOTTOM_LB if letterbox else BOTTOM)
+    if opt.get("top"):
+        bottom = TOP + step * (len(wrap(text, table, opt.get("wrap", WRAP), opt.get("lines", 2))) - 1)
     y = bottom - step * (len(lines) - 1)
     for line in lines:
         w = width(line, table)
@@ -213,11 +217,12 @@ def layout(item, table, letterbox):
 
 
 def records(subs, table, letterbox):
-    """One movie's list -> bytes. Header (6 x u16): flags (1 = clear the bottom bar every frame), bar box
-    x0, y0, x1, y1, 0. Then per subtitle (6 x u16) start, end, size, parts, scroll (1/16 px per frame), 0, and
+    """One movie's list -> bytes. Header (10 x u16): flags (3 = clear both black bars every frame), bottom
+    bar x0, y0, x1, y1, top bar x0, y0, x1, y1, 0. Then per subtitle (6 x u16) start, end, size, parts, scroll (1/16 px per frame), 0, and
     its parts: box = x0, y0, 0x8000, x1, y1; text = x, y, letters, letters (padded to even). x are + BIAS.
     Ends with start 0xFFFF. Subtitles may overlap in time (all due ones are drawn)."""
-    out = bytearray(struct.pack("<6H", 1 if letterbox else 0, BIAS, BAR[0], BIAS + 640, BAR[1], 0))
+    out = bytearray(struct.pack("<10H", 3 if letterbox else 0, BIAS, BAR[0], BIAS + 640, BAR[1],
+                                BIAS, TOPBAR[0], BIAS + 640, TOPBAR[1], 0))
     items = sorted((layout(it, table, letterbox) for it in subs), key=lambda r: r[0])
     for f0, f1, scroll, parts in items:
         body = bytearray()
@@ -243,7 +248,7 @@ def simulate(rec, frame, table, tex, img):
     pal = palette()
     al_t = np.array([p[1] for p in pal])
     lu_t = np.array([p[0] for p in pal]) * 255
-    flags, bx0, by0, bx1, by1, _ = struct.unpack_from("<6H", rec, 0)
+    flags, bx0, by0, bx1, by1, tx0, ty0, tx1, ty1, _ = struct.unpack_from("<10H", rec, 0)
 
     def box(x0, y0, x1, y1):
         x0, x1 = max(0, x0 - BIAS), min(640, x1 - BIAS)
@@ -251,7 +256,8 @@ def simulate(rec, frame, table, tex, img):
 
     if flags:
         box(bx0, by0, bx1, by1)
-    p = 12
+        box(tx0, ty0, tx1, ty1)
+    p = 20
     while True:
         f0, f1, size, n, scroll, _ = struct.unpack_from("<6H", rec, p)
         if f0 == 0xFFFF or frame < f0:
@@ -338,7 +344,7 @@ def static_packet(buf, font_addr, font_qwc, font_rows, dyn_addr):
 # ---------------------------------------------------------------------------------------------- code
 CODE = r"""
 # STATE: 0 frame, 4 record pointer, 8/12 END tag of packet A/B (uncached), 16 scroll shift, 20 a0, 24 flags,
-# 28..35 bar box (u16 x0 y0 x1 y1), 36 ra, 40..56 s0..s4
+# 28..35 bottom bar box (u16 x0 y0 x1 y1), 36 ra, 40..56 s0..s4, 60..67 top bar box
 SUB_INIT:
     la    t0, STATE
     sw    zero, 0(t0)            # frame counter
@@ -365,7 +371,15 @@ SUB_INIT:
     sh    t1, 32(t0)
     lhu   t1, 8(t2)
     sh    t1, 34(t0)
-    addiu t2, t2, 12
+    lhu   t1, 10(t2)
+    sh    t1, 60(t0)
+    lhu   t1, 12(t2)
+    sh    t1, 62(t0)
+    lhu   t1, 14(t2)
+    sh    t1, 64(t0)
+    lhu   t1, 16(t2)
+    sh    t1, 66(t0)
+    addiu t2, t2, 20
     sw    t2, 4(t0)
 init_done:
     j     0x162d18
@@ -449,6 +463,11 @@ dyn_a:
     lhu   t8, 32(t0)
     jal   emit_box
     lhu   t9, 34(t0)
+    lhu   a1, 60(t0)             # and the top bar
+    lhu   a2, 62(t0)
+    lhu   t8, 64(t0)
+    jal   emit_box
+    lhu   t9, 66(t0)
 adv:                             # move the record pointer past subtitles that are over
     lhu   v0, 0(s1)
     li    v1, 0xffff
@@ -639,6 +658,9 @@ def build_blob(subs):
     font_bytes = (tex[:rows, 0::2] | (tex[:rows, 1::2] << 4)).astype(np.uint8).tobytes()
     font_qwc = len(font_bytes) // 16
     lists = {MOVIES.index(k): records(v, table, movie_height(k) == 360) for k, v in subs.items()}
+    for pair in filter(None, os.environ.get("YM_SUBTEST", "").split(",")):   # test discs only: FROM=TO
+        src, dst = pair.split("=")                # shows FROM's subtitles on movie TO (e.g. one in Extras)
+        lists[MOVIES.index(dst)] = lists.pop(MOVIES.index(src))
     g8 = bytearray(128 * 16)
     for code, (u, v, w, adv, xoff) in table.items():
         struct.pack_into("<5h", g8, code * 16, u, v, w, adv, xoff)
@@ -648,7 +670,7 @@ def build_blob(subs):
     def layout(code_len):
         a = (ORG + code_len + 15) & ~15
         pos = {"STATE": a}
-        a += 64
+        a += 80
         pos["TABLE"] = a
         a += 4 * len(MOVIES)
         a = (a + 15) & ~15
@@ -741,7 +763,7 @@ def save_preview(lists, tex, table, outdir):
     start (+ 1 s for scrolling ones)."""
     from PIL import Image
     for n, rec in lists.items():
-        frames, p = [], 12
+        frames, p = [], 20
         while True:
             f0, f1, size, _, scroll, _ = struct.unpack_from("<6H", rec, p)
             if f0 == 0xFFFF:
