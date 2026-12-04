@@ -16,20 +16,30 @@
 - The game drops ~7 px where a banner line is cut in two: the English is cut at a word space.
 - tools/jump.py screen:NAME opens any menu screen directly (works for extras, not for game over).
 
+- Also tonight: load-screen recap pages (13, tools/recaps.py), training manual pages (10, tools/tutopages.py,
+  two checked in game), the shared "Next" button, extras menu, "To be continued", "Attack/Defense" labels,
+  briefing map labels. Spelling fixes: Taran (not Talan), Yoshikazu Aihara.
+
 **Not yet seen in game** (drawn, reasonable guesses): results screen, production screen, battle main menu,
-save slot list (no memory card in the test copy), game over ("MISSION FAILED").
+save slot list (no memory card in the test copy), game over ("MISSION FAILED"), recap pages (need a save),
+Attack/Defense labels.
 
 **Still Japanese**
-- Tutorial manual pages (tuto00-09, colour pictures), story recap pictures (arasua00-09), and a few
-  picture groups not yet checked (hm*, se/sf/sg, engu, ebs, epe, trp, c*).
+- Star map words (dat/smap_a.dat, vrm/chizu00.vrm): words share pieces and the screen can't be opened on its
+  own for checking; needs the chapter flow (a save would help).
+- Operation Thunder King document page in the prologue briefing (uen/raioh01.vrm): long text picture.
 - 7 lines per battle file without a pointer.
+- Picture groups looked at with nothing to do: espa/espy, wef, rogo, doiawa, ikari, e_title (already
+  English), hwep, hmapa01, memori01; trp_* place captions already have English.
+- Not yet looked at: c*, em*, hm*, se/sf/sg, henssf/henssg, meinsf/meinsg, ebs/engu/epe, hmapa02+, hmapd.
 
-**Next step**: recap pictures (arasua), then tutorial pages, then the unchecked picture groups.
+**Next step**: star map (needs a way to reach it: maybe a save file made with the chapter-end save option),
+then the briefing document; then milestone 9+ per docs/PLAN.md.
 
 **Needs the user** (nothing blocking)
 - Disk space ran out tonight (C: was full). I deleted only the three jump discs I'd made in the last hour
   (test_o/test_g/test_j, rebuilt in a minute when needed). The older test discs test_a01.iso, test_cap.iso,
-  test_ui2.iso (~11 GB) can go if you agree. C: now has ~11 GB free.
+  test_ui2.iso (~11 GB) can go if you agree. C: has about 11 GB free (test_j.iso is reused for every jump disc).
 
 ## 2026-12-04 (overnight) - whole story, menus, fleet screen and battle text in English
 

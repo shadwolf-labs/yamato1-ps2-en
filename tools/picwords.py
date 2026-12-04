@@ -50,6 +50,7 @@ SCREENS = {
     "tuzuku": ("dat/a01_52_h.dat", "uen/tuzuku00.vrm"),
     "eboxa": ("dat/spa01.dat", "vrm/eboxa.vrm"),
     "doiefe": ("dat/a02_00_s.dat", "uen/doiefe.vrm"),
+    "raioh": ("dat/a00_05_h.dat", "uen/raioh01.vrm"),
 }
 # the battle screen word sheet: loaded by every battle file and dat/default.dat (all their packets are patched)
 for _n in (["dat/spa01.dat", "dat/default.dat"] + ["dat/spa%02d.dat" % i for i in range(2, 14)] +
@@ -202,7 +203,8 @@ def inker(regions):
     px = np.concatenate([r.ravel() for r in regions])
     bg = int(np.bincount(px, minlength=16).argmax())
     if bg >= 14:
-        return (lambda c: np.where(c < 0.08, bg, np.rint((1 - c) * 13)).astype(np.uint8)), bg
+        lo = int(px.min())
+        return (lambda c: np.where(c < 0.08, bg, np.rint(lo + (1 - c) * (13 - lo))).astype(np.uint8)), bg
     top = int(px.max()) or 15
     return (lambda c: np.rint(c * top).astype(np.uint8)), 0
 

@@ -271,3 +271,7 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   others zero-wide; a blank border round written areas avoids filtering streaks.
 - Shared button sheet GS 0x37C0 (次へ "Next"): a copy in 12 vrms (sukippu, menyuu00-04, taitoru, omake00,
   chizu00, memori01); picwords.apply_shared redraws every matching copy (script/pictures/shared.tsv).
+- Crew captions (uen/opt_a00*) are done by tools/captions.py (repositioned pieces), not picwords: check
+  tools/captions.py before adding specs for the prologue.
+- Grey 4-bit palettes come in two orientations: menus 0 = see-through ... 15 white; captions / つづく /
+  briefing 0 = white ... 13 black, 14 see-through. picwords.inker picks by the region's commonest index.

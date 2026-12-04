@@ -115,3 +115,6 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
 - Location captions uen/trp_*.vrm kept: like the area cards, they already carry the game's own English line.
 - Star map (dat/smap_a.dat, vrm/chizu00.vrm 0x1FC0 words) left for later: the screen can't be opened on its
   own for checking, and several words share pieces (大マゼラン+星+雲, 銀河+系).
+- Briefing (a00_05_h): map labels 第11番惑星 "Planet 11", 土星圏 "Saturn" (checked in game). The
+  Operation Thunder King document page (uen/raioh01.vrm sheets 0x2AC0/0x2B40) stays Japanese for now: long
+  rotated print text, and the officer reads the plan out in the dialogue. Open for the user (see progress).
