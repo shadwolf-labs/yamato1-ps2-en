@@ -37,6 +37,18 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   scripts with most battle/mission text; DATA02 = sound banks (mikata/teki); DATA11 = scenes (dat/a01_03_f.dat ...,
   uen/, scenase/: story text); DATA20 = models/animations.
 - DATA11 has a table of 28-byte entries at $190 (name 16 bytes + 3 words, zero on disc). To map.
+- tools/datamap.py -> work/datamap.tsv: every (archive, sector, count, name) reference and where it is. Covered:
+  DATA00 94.6%, DATA01/02/11 100%, DATA20 97.7% of sectors. A master scene table exists in three copies
+  (DATA00 $259xxx, DATA01 $170xxx, DATA11 $1xxx), so most scene files have 3 references.
+- Text-holding sub-files (506, none overlapping another named span): DATA01 dat/spa00-13.dat + spd00.dat (space
+  battles: the same ~2,200 battle messages copied into each chapter's file), organize/factory/result/smap_a.dat;
+  DATA11 dat/aNN_NN_h/_m/_f/_s.dat (story scenes; _m = chapter files with many messages), r00_NNN.dat,
+  dummy.dat; DATA00 dat/title/mstart/msave/mload.dat (menus); DATA02 dat/quiz.dat.
+- In a scene file every message's offset (from the file start) is a word in a table just before the messages
+  (checked: a00_02_h 18/18, a01_03_f 8/8, a00_m 407/407). First word of the file = its used size (to confirm).
+- tools/archive.py: replace a sub-file; a bigger one is appended to the end of its archive, every reference
+  rewritten, the old sectors zeroed. tools/ps2/isopatch.py then writes the disc.
+  Checked (2026-12-03): a00_02_h.dat grown by 2 sectors and moved -> Dessler's speech plays normally.
 
 ## Text (found 2026-12-03)
 - Not Shift-JIS anywhere: each character is an **80-byte record** (sprite) and a message is a list of records
@@ -72,10 +84,18 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - First Dessler speech of the prologue: DATA11 $2200E0.. (also a one-line copy at DATA11 $2D00B310: log/recap?).
 
 ## Voices
-- \VOICE\*.STR: headerless PS2 ADPCM, mono, clips back to back (each ends with a frame flagged 1 then 7):
-  D01 = 38 clips. Rate probably 48 kHz (to confirm). tools/vag.py, tools/voice_split.py.
-- In the prologue every spoken line is also shown as text in the dialogue box (Dessler's speech), so in-game
-  voice probably needs no separate subtitles: to confirm by matching clip transcripts to the script.
+- \VOICE\*.STR: headerless PS2 ADPCM, mono, **48 kHz** (24 kHz garbles Whisper's transcript), clips back to back
+  (each ends with a frame flagged 1 then 7): D01 = 38 clips. tools/vag.py, tools/voice_split.py.
+- Voice lines are in the script as text: D01 clips 0-5 (narration "時に、西暦2199年12月3日", 雪‼周囲のバリヤーは⁉ ...)
+  all found (DATA11 $219AAD00.., plus one-line copies at DATA11 $2D30xxxx). With the prologue's on-screen speech,
+  in-game voice is shown as text; no separate subtitles expected (milestone 11 checks every clip).
+
+## Disc rebuild (milestone 1, 2026-12-03) - tools/ps2/isopatch.py
+- The disc has ISO9660 and UDF 1.02 directories (UDF partition from sector 265; one File Entry per file with
+  one extent). isopatch writes a file in place if it fits its sectors, else after the end of the image (old
+  sectors zeroed), and updates both directories (UDF tags re-checksummed) and the volume sizes.
+- Checked: unchanged rebuild = original MD5; DATA00 + DATA11 + SCEN_OP moved to the end (old copies blanked) ->
+  opening movie, title and prologue text all play.
 
 ## Movies (\MOVIE\*.PSS)
 - 640x480, 30 fps MPEG-2 + sound in private stream 1 ("SShd": PCM16 little-endian, 48 kHz stereo, 512-byte
