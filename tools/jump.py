@@ -11,7 +11,7 @@ plays it. A jump disc:
 
   python -X utf8 -I tools/jump.py list                        scene numbers and names
   python -X utf8 -I tools/jump.py OUT.iso SCENE [DISC/PATH=LOCALFILE ...]
-      SCENE = number or name (a04_09_s), or screen:NAME (dat/NAME.dat as the title screen) or screen:sector:ARCH:SECTOR:COUNT; extra files (e.g. from a translated build) are applied first.
+      SCENE = number or name (a04_09_s), or screen:NAME (dat/NAME.dat as the title screen) or screen:sector:ARCH:SECTOR:COUNT, or stage:N (first battle = stage N's); extra files (e.g. from a translated build) are applied first.
   from jump import apply; apply(archives, scene)               inside a build (tools/archive.Archives)
 """
 import os
@@ -41,6 +41,15 @@ def scenes(arch=None):
 def apply(a, scene):
     """SCENE: number, scene name, or any DATA11 sub-file name (e.g. a00_m): then table entry 0 is pointed at
     that file and played."""
+    if isinstance(scene, str) and scene.startswith("stage:"):
+        # test discs: the battle flow (dat/sbattle.dat) starts straight away and its first stage uses stage N's
+        # mission script (sss_aNN, table +0x990) and map (spaNN, table +0xB88), both indexed by the stage
+        n = int(scene[6:])
+        sb = bytearray(a.read("dat/sbattle.dat"))
+        for tab in (0x990, 0xB88):
+            struct.pack_into("<I", sb, tab + 4, struct.unpack_from("<I", sb, tab + 4 * n)[0])
+        a.replace("dat/sbattle.dat", bytes(sb))
+        scene = "screen:sbattle"
     if isinstance(scene, str) and scene.startswith("screen:"):
         # a screen (not a scene): the boot script's title entry loads it directly, e.g. screen:gameover
         if scene[7:].startswith("sector"):   # screen:sector:ARCH:SECTOR:COUNT, an unnamed script
