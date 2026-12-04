@@ -327,6 +327,51 @@ def apply(a, only=None):
     return n
 
 
+def apply_shared(a):
+    """script/pictures/shared.tsv: words on the button sheet that many .vrm files carry a copy of (GS 0x37C0,
+    e.g. 次へ in vrm/sukippu.vrm, menyuu00-04, taitoru, omake00...). Every copy whose pixels there are the
+    same as the first file's is redrawn. -> number of copies changed."""
+    specs = load_specs("shared")
+    if not specs:
+        return 0
+    want = {}
+    ref = sheets(a.read(REF_SHARED))
+    for tbp, rects, text, opts in specs:
+        u0, v0, u1, v1 = rects[0]
+        want[(tbp, rects[0])] = ref[tbp][1][v0:v1, u0:u1].copy()
+    changed = 0
+    for n in sorted(a.by_name):
+        if not n.endswith(".vrm"):
+            continue
+        for place in copies(a, n):
+            d = bytearray(a.read(place))
+            try:
+                sh = sheets(bytes(d))
+            except Exception:  # noqa: BLE001
+                continue
+            hit = False
+            for tbp, rects, text, opts in specs:
+                u0, v0, u1, v1 = rects[0]
+                if tbp not in sh or sh[tbp][1].shape[0] < v1 or sh[tbp][1].shape[1] < u1:
+                    continue
+                img = sh[tbp][1]
+                if not (img[v0:v1, u0:u1] == want[(tbp, rects[0])]).all():
+                    continue
+                top = int(img[v0:v1, u0:u1].max()) or 15
+                img[v0:v1, u0:u1] = np.rint(draw(text, u1 - u0, v1 - v0, opts) * top).astype(np.uint8)
+                hit = True
+            if hit:
+                for t, img in sh.values():
+                    raw = sheet_bytes(t, img)
+                    d[t["off"]:t["off"] + len(raw)] = raw
+                a.replace(place, bytes(d))
+                changed += 1
+    return changed
+
+
+REF_SHARED = "vrm/sukippu.vrm@713"
+
+
 def main(argv):
     from archive import Archives
     a = Archives()

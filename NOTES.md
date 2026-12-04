@@ -263,3 +263,11 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - Recap pages vrm/arasua00-12.vrm (load screen "story so far", tools/recaps.py): 640x448 page of six 8-bit
   tiles, two of them 8-bit 256x256 stored as 32-bit 128x128 (vrm.swz8_index, the usual 8-bit swizzle).
   Palette alpha bytes 0x80 = opaque. The anchor emblem is identical on all pages (clean copy rebuilt).
+- Training manual pages uen/tuto00-09.vrm (tools/tutopages.py), shown in dat/a01_*_f.dat: sheets id 55/56
+  at GS 0x35C0/0x3640 (one slot below the 0x1AC0 + id*0x80 rule); 12 palettes, CBP low byte = palette id - 0xC0;
+  text = the sprites with palette 0x4ED (grey, 14/15 see-through), drawn 1:1 in one run per page; frame and
+  icons use other palettes. Two-page scenes list the runs in reverse load order (a01_12: tuto02 then tuto03;
+  a01_36: tuto08 then tuto09). The tool re-aims two packets as two columns (left from the taller free band),
+  others zero-wide; a blank border round written areas avoids filtering streaks.
+- Shared button sheet GS 0x37C0 (次へ "Next"): a copy in 12 vrms (sukippu, menyuu00-04, taitoru, omake00,
+  chizu00, memori01); picwords.apply_shared redraws every matching copy (script/pictures/shared.tsv).

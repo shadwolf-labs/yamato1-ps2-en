@@ -106,3 +106,6 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
 - Recap pages: text redrawn in DejaVu Sans Bold Oblique over the rebuilt emblem, new palette per page.
   Not yet seen in game (needs a save file). Reverse: remove the recaps hook in tools/build.py.
 - タラン is "Taran" everywhere (glossary); the battle text had "Talan" in 8 lines, fixed.
+- Training manual pages: text re-laid out in two columns (the Japanese key-term underlines are dropped);
+  button symbols kept as △ ○ □. Mode/target names as in the battle menus (Engines / Drive / Weapons / Armor,
+  Guns / Torpedo / Mixed). Reverse: remove the tutopages hook in tools/build.py.

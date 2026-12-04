@@ -277,12 +277,15 @@ def build(out, jump=None, files_only=False):
     title.apply(a)
     captions.apply(a)
     print(picwords.apply(a), "picture words drawn (script/pictures)")
+    print(picwords.apply_shared(a), "copies of the shared button sheet")
     import banners
     print(banners.apply(a), "mission banners")
     import cards
     print(cards.apply(a), "story cards")
     import recaps
     print(recaps.apply(a), "recap pages")
+    import tutopages
+    print(tutopages.apply(a), "training manual pages")
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
               "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
