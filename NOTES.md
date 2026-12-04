@@ -113,6 +113,7 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   Title menu: オプション / はじめから (New game) / つづきから (Continue); Circle confirms.
 - New game: game's own English title card "SPACE BATTLESHIP YAMATO -THE REMINISCENCES FOR PLANET ISKANDALL-",
   a movie (REM/SCEN), then Dessler's voiced speech (dialogue box bottom-left, name prefix, typed out).
-- Seen: loading a mid-scene save state right after boot gave black screenshots (window 1313x833 once).
-  States made in the same run, and the title state, are fine. To investigate (maybe the renderer after load).
+- Save states: slot 1 = title screen; slot 20 = prologue speech (loads and resumes correctly, checked). Slot 3
+  (also mid-speech) gave only black screenshots when loaded right after boot, and one run's screenshots came
+  out black at 1313x833: cause unknown; if a state misbehaves, make a fresh one.
 - Timing of a scripted run varies by a few seconds between runs.
