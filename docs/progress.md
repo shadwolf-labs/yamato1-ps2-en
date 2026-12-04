@@ -1,24 +1,42 @@
 # Progress
 
-## 2026-12-04 (early morning) - movie subtitles (milestone 9)
+## 2026-12-04 (early morning) - movie subtitles (milestones 9 and 10)
 
 **Finished**
 - Movie subtitles drawn by the game over the movie (decision 2a): tools/moviesubs.py, text in
-  script/movies.json. First movie done: REM_00 (Dessler flashback narration, 3 subtitles).
-- Checked in PCSX2: all three subtitles show at the right time, clean white letters with a dark outline
-  (captures/m9/hw1.png, hw2.png, hw3.png); after the movie the Extras menu works normally (hw4/hw5).
+  script/movies.json. 10 movies in English, 125 subtitles: REM_00, REM_02, REM_03, REM_06 (flashbacks),
+  SCEN_A (launch), SCEN_B (Gamilas falls), SCEN_C (Iscandar stops), SCEN_E (Dessler's sacrifice, Starsha),
+  SCEN_F (ending: Dessler's farewell), SCEN_Y01 (trailer for the next game).
+- Burned-in Japanese titles in the trailer (次回予告, 予告編, 暗黒星団帝国襲来!!, 請うご期待!!): English
+  caption in the top black bar while the title is on screen (see DECISIONS.md).
+- New transcripts with the stronger speech model (large-v3, music removed first): work/audio/v3/*.srt.
+- Checked in PCSX2: REM_00 (all three subtitles), SCEN_A (all of them, widescreen), the trailer's captions
+  and narration (shown on another movie with a test switch), the Extras menu working after each movie
+  (captures/m9/hw*.png, captures/m9a/sheet.png). Also REM_00 with the software renderer (probably: the
+  log doesn't say which renderer ran).
 
 **Learned**
 - How the movie player sends each frame to the screen, and two places to hook it (NOTES.md "Movie player").
 - The font fits in picture rows the TV never shows, so no game graphics memory is borrowed.
-- Two bugs found on the way: the game's start-up wipes 16 bytes past its data (our block now starts after
-  them), and the graphics chip refuses textures taller than 1024.
+- The story movies are widescreen (640x360) with black bars the player never redraws: both bars are
+  cleared every frame, which also gives room for English there.
+- Bugs found on the way: the game's start-up wipes 16 bytes past its data (our block starts after them),
+  and the graphics chip refuses textures taller than 1024.
+- Extras > Movies: entry N plays movie N-1 (01 opening, 02-07 SCEN_A-F, 08 REM_00); Start skips.
 
-**Not checked yet**: a story movie followed by a scene (that the game's own graphics come back right after
-a subtitled movie in the story, not just in Extras); the long movies.
+**Didn't work**: reaching a story-triggered movie with a jump disc (a10_01_h, a10_05_s loop back before it).
 
-**Next step**: transcripts checked and translated for the other voiced movies (REM_01..16, SCEN_A..F,
-SCEN_Y01, SCEN_OP), then the burned-in captions (SCEN_OP credits, SCEN_Y01 titles) on a black box.
+**Not checked yet**: a subtitled movie inside the story followed by a scene (same player and same return
+code as in Extras, where it is fine).
+
+**Needs checking by ear (you)**: the machine transcripts are good but not perfect. Lines left out because
+the words didn't make sense: REM_01 (Saito/Sanada/Teresa flashback: whole movie), SCEN_D (the one line at
+2 s), SCEN_E at 0:47 and 1:00 (around Dessler ramming the gun port) and 2:55, and the countdown in SCEN_E
+(2:03-2:12). No speech found in REM_04, 05, 07, 08, 09, 15, 16 (music only); SCEN_OP is the theme song
+(not subtitled, as you asked).
+
+**Next step**: the opening's staff credits (SCEN_OP, scrolling along the bottom) and the ending's credits
+roll (SCEN_F, 3 minutes of cast and staff); names need their correct readings.
 
 ## 2026-12-04 (later in the night) - words in pictures (milestone 8)
 

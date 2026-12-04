@@ -133,3 +133,9 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   code live in an extra program block after the game's data (42 KB with one movie's text); the heap starts that
   much later (still ~1 MB below its limit at its highest). To reverse: build with YM_MOVIESUBS=0, or drop the
   moviesubs call in tools/build.py; wording in script/movies.json.
+- Burned-in Japanese in movies (decision 5): the Japanese stays visible; its English is a caption in the
+  black bar (top bar for titles, so it never collides with spoken subtitles in the bottom bar). A black box
+  over the big trailer titles would black out most of the picture. To reverse: give those entries a "box"
+  option over the Japanese in script/movies.json (the code supports it).
+- The ending's credits roll (SCEN_F) gets the same treatment as the opening's credits, though decision 5
+  only named the opening and the trailer (the ending's roll was missed in the first survey).
