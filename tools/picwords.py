@@ -7,7 +7,7 @@ cuts a rectangle (UV) from a picture at a GS address (TBP) and draws it on scree
 .vrm the screen loads sit at GS address 0x1AC0 + entry id * 0x80 (checked on the title screen). Word sheets
 are "32-bit 128x64" entries that really hold 4-bit 256x256 pictures (vrm.decode_packed4).
 
-  python -X utf8 tools/picwords.py list SCREEN      -> captures/m8/SCREEN_pieces.png + work/pic_SCREEN.tsv:
+  python -X utf8 tools/picwords.py list SCREEN[:TBP,..] -> captures/m8/SCREEN_pieces.png + work/pic_SCREEN.tsv:
                                                        every distinct piece (number, TBP, UV, use count,
                                                        first screen XY) on the screen's word sheets
   from picwords import apply; apply(archives)       in tools/build.py: script/pictures/*.tsv
@@ -45,6 +45,16 @@ SCREENS = {
     "mload": ("dat/mload.dat", "vrm/menyuu04.vrm"),
     "msave": ("dat/msave.dat", "vrm/menyuu04.vrm"),
 }
+# the battle screen word sheet: loaded by every battle file and dat/default.dat (all their packets are patched)
+for _n in (["dat/spa01.dat", "dat/default.dat"] + ["dat/spa%02d.dat" % i for i in range(2, 14)] +
+           ["dat/spd%02d.dat" % i for i in range(4)] + ["dat/spx00.dat", "dat/spx01.dat"]):
+    SCREENS["battle" if _n.endswith("spa01.dat") else os.path.basename(_n)[:-4]] = (_n, "vrm/menyuu00.vrm")
+
+
+def copies(a, name):
+    """All places of a sub-file name (menyuu00.vrm is on the disc twice): names for Archives.read."""
+    spans = sorted(a.by_name[name])
+    return [name] if len(spans) == 1 else ["%s@%d" % (name, sp[1]) for sp in spans]
 
 
 def sheets(d):
@@ -68,9 +78,12 @@ def pieces(dat, sh):
 
 
 def list_screen(a, screen):
+    """SCREEN or SCREEN:TBP,TBP (only those sheets in the picture)."""
     from PIL import Image, ImageDraw
+    screen, _, keep = screen.partition(":")
+    keep = {int(t, 16) for t in keep.split(",")} if keep else None
     sub, vr = SCREENS[screen]
-    d = a.read(vr)
+    d = a.read(copies(a, vr)[0])
     sh = sheets(d)
     ps = pieces(a.read(sub), sh)
     grey = np.arange(16, dtype=np.uint8) * 17
@@ -80,7 +93,7 @@ def list_screen(a, screen):
             u0, v0, u1, v1 = uv
             x0, y0, x1, y1 = ss[0]["xy"]
             o.write("%d\t%x\t%d,%d,%d,%d\t%d\t%d,%d,%d,%d\n" % (i, tbp, u0, v0, u1, v1, len(ss), x0, y0, x1, y1))
-            if u1 > u0 and v1 > v0:
+            if u1 > u0 and v1 > v0 and (keep is None or tbp in keep):
                 crop = Image.fromarray(grey[sh[tbp][1][v0:v1, u0:u1]])
                 tiles.append((i, "%d %x %d,%d %dx%d" % (i, tbp, u0, v0, u1 - u0, v1 - v0),
                               crop.resize((crop.width * 2, crop.height * 2), Image.NEAREST)))
@@ -194,7 +207,8 @@ def apply(a, only=None):
         specs = load_specs(members[0][0])
         if not specs or (only and not any(m[0] in only for m in members)):
             continue
-        d = bytearray(a.read(vr))
+        places = copies(a, vr)
+        d = bytearray(a.read(places[0]))
         sh = sheets(bytes(d))
         dats = {sub: bytearray(a.read(sub)) for _, sub in members}
         S = {sub: [s for s in sprites.sprites(bytes(dat)) if s["tbp"] in sh] for sub, dat in dats.items()}
@@ -227,42 +241,70 @@ def apply(a, only=None):
             busy[t] = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
 
         def place(w, h, first):
-            for t in [first] + [k for k in sh if k != first]:
+            """Room for a w x h word: the full width if possible, else the widest free strip (>= 60%)."""
+            order = [first] + [k for k in sh if k != first]
+            for t in order:
                 m = busy[t]
                 for v in range(0, 256 - h + 1):
                     for u in range(0, 256 - w + 1):
                         if not m[v:v + h, u:u + w].any():
                             m[v:v + h, u:u + w] = True
-                            return t, u, v
-            raise SystemExit("picwords: no room on the sheets of %s for a %dx%d word" % (vr, w, h))
-        for tbp, rects, text, opts, top in joins:
-            h = rects[0][3] - rects[0][1]
+                            return t, u, v, w
+            best = (0,)
+            for t in order:
+                m = busy[t]
+                for v in range(0, 256 - h + 1):
+                    col = ~m[v:v + h].any(axis=0)
+                    run = 0
+                    for u in range(256):
+                        run = run + 1 if col[u] else 0
+                        if run > best[0]:
+                            best = (run, t, u - run + 1, v)
+            if best[0] < w * 0.6:
+                raise SystemExit("picwords: no room on the sheets of %s for a %dx%d word" % (vr, w, h))
+            run, t, u, v = best
+            busy[t][v:v + h, u:u + run] = True
+            return t, u, v, run
+
+        def span_of(tbp, rects, text):
             spans = []
             for sub in S:
                 firsts = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == rects[0]]
                 for f in firsts:
-                    last = f
+                    last, hidden = f, []
                     for r in rects[1:]:
                         cands = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == r and
                                  s["tex0hi"] == f["tex0hi"] and s["xy"][1] == f["xy"][1] and s["xy"][0] > last["xy"][0]]
                         if not cands:
                             raise SystemExit("picwords: no partner for %s piece %s in %s" % (text, r, sub))
-                        nxt = min(cands, key=lambda s: s["xy"][0])
-                        moves.append((sub, nxt, tbp, (r[0], r[1], r[0], r[3]),
-                                      (nxt["xy"][0], nxt["xy"][1], nxt["xy"][0], nxt["xy"][3])))
-                        last = nxt
-                    spans.append((sub, f, last))
-            w = int(max(l["xy"][2] - f["xy"][0] for _, f, l in spans))
-            t, u, v = place(w, h, tbp)
+                        last = min(cands, key=lambda s: s["xy"][0])
+                        hidden.append(last)
+                    spans.append((sub, f, last, hidden))
+            return spans
+        joins = [(tbp, rects, text, opts, top, span_of(tbp, rects, text)) for tbp, rects, text, opts, top in joins]
+        joins.sort(key=lambda j: -max(l["xy"][2] - f["xy"][0] for _, f, l, _ in j[5]))
+        for tbp, rects, text, opts, top, spans in joins:
+            h = rects[0][3] - rects[0][1]
+            full = int(max(l["xy"][2] - f["xy"][0] for _, f, l, _ in spans))
+            t, u, v, w = place(full, h, tbp)
             sh[t][1][v:v + h, u:u + w] = np.rint(draw(text, w, h, opts) * top).astype(np.uint8)
-            for sub, f, l in spans:
-                moves.append((sub, f, t, (u, v, u + w, v + h), (f["xy"][0], f["xy"][1], f["xy"][0] + w, f["xy"][3])))
+            shift = 0 if "left" in opts else (full - w) // 2
+            for sub, f, l, hidden in spans:
+                for s in hidden:
+                    r = uvkey(s)
+                    moves.append((sub, s, s["tbp"], (r[0], r[1], r[0], r[3]),
+                                  (s["xy"][0], s["xy"][1], s["xy"][0], s["xy"][3])))
+                x0 = f["xy"][0] + shift
+                moves.append((sub, f, t, (u, v, u + w, v + h), (x0, f["xy"][1], x0 + w, f["xy"][3])))
         for sub, s, t, uv, xy in moves:
             repoint(dats[sub], s, t, uv, xy)
         for tbp, (t, img) in sh.items():
             packed = vrm.swizzle4(img.flatten().tolist(), 256, 256)
             d[t["off"]:t["off"] + len(packed)] = packed
-        a.replace(vr, bytes(d))
+        for pl in places[1:]:           # the copies must be the same file
+            assert a.read(pl).rstrip(bytes(1)) == a.read(places[0]).rstrip(bytes(1)), pl
+        for pl in places:
+            a.replace(pl, bytes(d))
         for sub, dat in dats.items():
             if moves:
                 a.replace(sub, bytes(dat))
