@@ -143,3 +143,15 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   Design" for リメイクデザイン／メカニック, "Music" for 編曲／オリジナルBGM作曲／演奏, no company in brackets); the
   ending roll has the full forms. The first cast line reads "Kodai, Oyama, Mi-kun" (one line, like the
   Japanese). To change: script/credits.json.
+
+## 2026-12-04 Battle radio voices: subtitles in the help line, only where the game shows no text
+- The 2,215 battle "comm report" clips (E00-E03) belong to 74 kinds of event. Reports (events 21-38: new
+  enemy, in range, under attack, obstacles ahead, damage, ship lost/sunk, unit wiped out, enemy destroyed,
+  Wave-Motion Gun charged) already appear as per-speaker text messages in the battle (they match the battle
+  files' messages); they get no subtitle. Orders and chatter (events 0-20: cruise/battle mode, targeting,
+  formations, engines, turns, pursuit, asteroids/dark gas, launch; 39-73: item use, kills, fuel, refit and
+  research remarks, fleet suggestions) have no text: they get an English line in the help line at the
+  bottom of the screen while the voice plays, then the help line comes back. It follows the "Comm Report
+  Voices" option (no voice, no subtitle). Tested with a test line in the training battle; real battles with
+  radio voices not yet seen (no route to one yet).
+- Reverse: build with YM_BATTLESUBS=0 (tools/moviesubs.py), or remove lines from script/battlevoices.tsv.
