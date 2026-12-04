@@ -1,5 +1,25 @@
 # Progress
 
+## 2026-12-04 (early morning) - movie subtitles (milestone 9)
+
+**Finished**
+- Movie subtitles drawn by the game over the movie (decision 2a): tools/moviesubs.py, text in
+  script/movies.json. First movie done: REM_00 (Dessler flashback narration, 3 subtitles).
+- Checked in PCSX2: all three subtitles show at the right time, clean white letters with a dark outline
+  (captures/m9/hw1.png, hw2.png, hw3.png); after the movie the Extras menu works normally (hw4/hw5).
+
+**Learned**
+- How the movie player sends each frame to the screen, and two places to hook it (NOTES.md "Movie player").
+- The font fits in picture rows the TV never shows, so no game graphics memory is borrowed.
+- Two bugs found on the way: the game's start-up wipes 16 bytes past its data (our block now starts after
+  them), and the graphics chip refuses textures taller than 1024.
+
+**Not checked yet**: a story movie followed by a scene (that the game's own graphics come back right after
+a subtitled movie in the story, not just in Extras); the long movies.
+
+**Next step**: transcripts checked and translated for the other voiced movies (REM_01..16, SCEN_A..F,
+SCEN_Y01, SCEN_OP), then the burned-in captions (SCEN_OP credits, SCEN_Y01 titles) on a black box.
+
 ## 2026-12-04 (later in the night) - words in pictures (milestone 8)
 
 **Finished**

@@ -104,6 +104,30 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   with burned-in Japanese titles (予告編, 暗黒星団帝国襲来!!, 請うご期待!!). Others sampled every 4 s: no text.
 - Player: Sony's standard library MPEG player (sceMpeg callbacks at $162368.., data read $162AD8, setup $161F30).
 
+## Movie player and subtitles (milestone 9, 2026-12-04) - tools/moviesubs.py
+- FUN_001618d0 plays movie DAT_005f8ef8 (index in the path table at $5E8658: 0 SCEN_OP, 1-6 SCEN_A-F,
+  7-16 REM_00-09, 17-18 REM_15/16, 19 SCEN_Y01) through FUN_00161f30. Script opcode 0x64 (handler
+  FUN_00161998) starts movies; the REM_ flashbacks are started with a variable number (not found as constants).
+- Extras > Movies > item 08 "Memory: 01" plays REM_00: an easy test route (jump disc screen:omake, then
+  Down, Circle, 7x Down, Circle). The movie takes ~2.7 s to start after the press.
+- Each frame: FUN_001686f8 decodes; FUN_00161b18 builds a GIF DMA chain (base DAT_005f8f08 = packet A, +0x1C300
+  = packet B) of CNT + REF tags that upload the 640x480 CT32 picture (BITBLTBUF DBP 0 DBW 10; A at y 0, B at
+  y 480 = GS page 150), ending in an END tag; FUN_00161ef8 kicks it (D2 chain, CHCR 0x105, call at $162248).
+  Display: DISPFB FBP 0 / 0x96 alternately, DBY 16, 448 lines: rows 0..15 and 464..479 of each buffer are
+  never shown. Frame count = calls to the kick, 30 a second.
+- Hooks: $161F80 (`jal 0x162d18`, movie start) and $162248 (`jal 0x161ef8`, the kick). Our code replaces the
+  END tag with a NEXT to our own packet: font upload, colours, drawing set-up, one sprite per letter.
+- Free video memory without touching the game's: hidden rows. CT32 page = 64x32 px, so a hidden 16-row band is
+  half of each page: blocks 8-15 and 24-31 of pages 140..149 (rows 464..479). A 4-bit texture with TBW 2 at
+  TBP = page*32+8 uses exactly those blocks in its columns 0..63 (rows 0..63 -> 8-15, 64..127 -> 24-31, next
+  128 rows -> next page): 64 x 1024 texels. Colours (16 x CT32): block 0 (rows 0..7).
+- GS limits found the hard way: TW/TH at most 10 (1024); a 2048-tall texture draws nothing.
+- Extra program block: a second PT_LOAD entry in the ELF header (room for it at 0x54) loaded at $605D00; the
+  heap start moves after it ($10006C/$100074 SetupHeap argument, DAT_005ee3cc newlib sbrk pointer). Not at
+  $605CC0: the start-up code's clearing loop also clears the 16 bytes at its end address.
+- Heap: limit $1F00000 (SetupThread stack size 1 MB at the top); highest end seen $1DFB000 (during a movie,
+  and after it). $1E00000-$1FF0000 was unused in every dump.
+
 ## PCSX2 test setup
 - Private copy in captures\pcsx2 (PCSX2 2.8.2 portable, SCPH-70004 BIOS), **PINE port 28125**, hidden desktop
   "yamato_capture" (Headhunter uses 28123 / "hh_capture"). Settings written by tools/ps2/pcsx2_setup.py.

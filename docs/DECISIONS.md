@@ -128,3 +128,8 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   Magellanic Cloud / refitted unarmed ship. To reverse: drop the engu call in tools/build.py.
 - r00 reinforcement scenes are laid out as dialogue (text after the English speaker name, wrapped at the
   dialogue box) instead of keeping the Japanese line positions. Reverse: the scene regex in build.py.
+- Movie subtitles (decision 2a, drawn in-game): white letters with a black outline (DejaVu Sans Bold 18 px),
+  centred, at most 2 lines of up to 576 px, bottom line ending ~30 px above the bottom of the picture. Font and
+  code live in an extra program block after the game's data (42 KB with one movie's text); the heap starts that
+  much later (still ~1 MB below its limit at its highest). To reverse: build with YM_MOVIESUBS=0, or drop the
+  moviesubs call in tools/build.py; wording in script/movies.json.
