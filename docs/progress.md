@@ -1,5 +1,45 @@
 # Progress
 
+## 2026-12-04 (overnight) - whole story, menus, fleet screen and battle text in English
+
+**Finished**
+- Story: every chapter (a00-a13) and the memory missions (d00-d03) translated (script/en/*.json); the
+  dialogue log pieces follow automatically.
+- Menus: options, save/load help, quiz, mission list, chapter-end menu, fleet organization screen (ship
+  names, classes, formations, map info, error messages), battle help lines (sbattle.json).
+- Battle text (the big spa/spd files): 633 patterns cover ~1,000 lines in every battle file - enemy names,
+  items, radio reports from each unit, ship status ("Unit 2, ship 3: fire in the engine room!!"), tutorial
+  instructions. Source: script/battle_src/*.tsv -> tools/battle_en.py -> script/en/battle.json.
+- Checked in PCSX2 (captures/ui3, captures/ng, captures/bt): options menu; New Game -> skip scenes ->
+  fleet organization (all four tabs, map info); first battle loads, its tutorial subtitle, in-battle
+  options menu in English.
+- Memory check: battle file loaded whole into the heap; 10.5 MB still free with the English (training battle).
+- Tools: per-line menu layout (each English line where the Japanese line was; a tab = next column),
+  blank-letter spaces for menus that pack letters, number patterns ({1} {2}), more table finding in
+  tools/catalog.py (relative tables beating chance matches, small tables right before their messages).
+
+**Learned**
+- Save states only work with the disc they were made on when files moved: rebuild = replay from power-on
+  (about 2 minutes to the first battle: Start, Start, Circle, Start, Circle ...; see captures/bt runs).
+- Jump discs can't reach the fleet screen (the scene player has nowhere to go); New Game + "skip all" can.
+- Some menus place letters themselves (fleet screen class name): spaces need a blank letter there.
+
+**Didn't work**
+- A looser table search found fake tables in ordinary data (would have corrupted the game); now a table
+  base may not be a message address, and small tables must sit next to their messages.
+
+**Still Japanese**
+- About 31 rare lines per battle file (Admiral Hijikata variants, some damage reports) and the training
+  battle's tutorial help lines: no pointer found yet.
+- Pictures: tutorial pages, battle banners, fleet-screen tabs, save/load headers, memory-card buttons (M8).
+
+**Needs the user** (nothing blocking)
+- Disk space: C: has ~7 GB free. Old test discs can go if you agree: test_a01.iso, test_cap.iso,
+  test_ui2.iso (about 11 GB). I now reuse test_all.iso / test_j.iso instead of making new ones.
+- Review when convenient: captures/ng/s2.png and w2.png (fleet screen), captures/bt/h2.png (battle options).
+
+**Next step** - tutorial/remaining battle lines (find how the game points at them), then M8 pictures.
+
 ## 2026-12-04 (night) - Milestone 6: title screen
 
 **Finished**

@@ -210,3 +210,23 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   per picture loaded there, same rows. vrm files end their entry list with 0x1A (no count; vrm.parse fixed).
 - Other text pictures found: uen/area_*.vrm (place cards, Japanese + the game's own English line),
   uen/e_title.vrm (the game's English card, kept: decision 6).
+
+## Menus, fleet screen and battle files (2026-12-04, overnight)
+- Heap: blocks of [next, prev, 0x80000000|size (bit 31 = in use), tag] from 0x605D00 to 0x1AFF000 (~21 MB).
+  In the training battle: the battle file (spa01) is one block at 0x71C680 (data at +0x40), loaded whole;
+  original 6.7 MB -> 13.5 MB free; with English 9.73 MB -> 10.5 MB free (captures/bt/battle*.ee).
+- Battle files spaNN/spdNN: same ~2,200 messages each; tables relative to block starts: 0x2490D0,
+  0x1A3CE0, 0x3E94E0 (spa01), plus small tables right before their messages: options menu copy (6 words at
+  0x233770, base 0x225420) and a 186-word set (base 0x4860E0). ~31 lines per file still unexplained: words
+  in the 0x2490D0 tables point near them but not at the catalogued start. The tutorial line on screen is
+  held at runtime in 0x201AD4 (absolute address); its source not found yet.
+- Fleet screen (dat/organize.dat): the class-name panel ignores record x and packs letters by width, so
+  spaces need a record (glyph 0 is blank: entext.SPACES, build.PACKED). Stat values sit at fixed x after
+  each label (labels get ~3-4 Japanese letters). Map info draws letters larger.
+- Menus with one Japanese line per row: build.per_line puts each English line at its Japanese line's x/y;
+  a tab splits a row into columns at the Japanese gaps (build.line_segments).
+- Save states remember where DATA files are on the disc: after a rebuild that moves files, old states
+  black-screen when loading new data. Replay from power-on.
+- Route to the first battle from power-on (run.py): ff:on wait:12 ff:off, Start, Start, Circle (New Game),
+  Start + Circle (skip all), Cross (leave save), Circle, Circle, Start + Circle (skip chapter 1) -> fleet
+  preview "Next" -> Circle -> Circle (use this fleet) -> save screen -> Cross ... -> battle intro.

@@ -186,6 +186,15 @@ def relative_tables(sub, msgs):
             if b1 != b2 and abs(b1 - b2) < 0x1000 and (b1 in local or b2 in local) and won[b2] > won[b1]:
                 best = {j: v for j, v in best.items() if v[2] != b1}
                 break
+    # a single word next to an entry of a well-established table (20+ words) is an entry too (runs broken
+    # by messages the catalogue splits differently: battle files' damage reports, base 0x2490D0)
+    won = collections.Counter(v[2] for v in best.values())
+    for base in [b for b, k in won.items() if k >= 20]:
+        want = {(o - base) & 0xFFFFFFFF: mm for o, mm in missing if not mm.get("ptrs") and mm["ptr"] is None}
+        sides = {jj for j, v in best.items() if v[2] == base for jj in (j - 1, j + 1)} - set(best)
+        for j in sides:
+            if 0 <= j < n and W[j] in want:
+                best[j] = (1, 0, base, want[W[j]])
     for j in sorted(best):
         k, _, base, mm = best[j]
         if mm["ptr"] is not None and not mm.get("ptrs"):

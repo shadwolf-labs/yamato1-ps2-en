@@ -69,3 +69,18 @@ text stays Japanese). Reverse: delete the `dat/sp[ad]` skip in build().
 ## 2026-12-04 Teresa, General Domel (Japanese names)
 The user chose Japanese names, so テレサ = Teresa and ドメル = Domel (not the dub's Trelaina / Lysis).
 Reverse: replace the names in script/en and docs/GLOSSARY.md.
+
+## 2026-12-04 Battle files translated after all (supersedes "held back" above)
+Memory check (captures/bt/battle2.ee, training battle): the battle file is loaded whole into the game's heap
+(0x605D00-0x1AFF000); with English it is 9.73 MB (+3 MB) and 10.5 MB of heap is still free. Heavier battles
+are not checked yet (needs reaching later stages; milestone 12). Reverse: put back the `dat/sp[ad]` skip in
+tools/build.py build().
+
+## 2026-12-04 Short fleet-screen labels
+The fleet screen gives each stat label the width of 3-4 Japanese letters, so: 波動砲 = "WMG" (the help
+texts spell out "Wave-Motion Gun"), 雷撃性能 = "Torpedo", 敵部隊数/敵艦影/敵機影 = "Units/Ships/Craft" under
+"<Enemy so far>", chapter menu 艦隊編成に移る = "Organize Fleet". Reverse: script/en/organize.json, a00.json.
+
+## 2026-12-04 Robot and AI voices in capitals
+Battle lines written in katakana by the game (Analyzer, the Yukikaze's computer) are in CAPITALS, as the
+Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.py.
