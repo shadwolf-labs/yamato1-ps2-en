@@ -1,5 +1,5 @@
 {
- "_scene": "Menus and small screens: options (title.dat), the Aida quiz, mission list (smap_a), factory, battle results, save/load (mload), a few battle callouts (r00_*).",
+ "_scene": "Menus and small screens: options (title.dat), the Aida quiz, mission list (smap_a), factory, battle results, save/load (mload), a few battle callouts (r00_*; most r00 files share their disc place with dat/dummy.dat, so their keys are dummy@SECTOR:off).",
  "title:ffd0": "Game Speed\nVibration\nComm Report Voices\nShow Route Trail\nAlways Show HP\nRestore Defaults\nConfirm",
  "title:10f30": "Fast",
  "title:10f90": "Normal",
@@ -150,5 +150,9 @@
  "mload:25090": "Showdown with the Pleiades",
  "mload:25370": "Golba, the Automated Planet",
  "mload:255b0": "The Final Battle",
- "mload:25790": "Clear Data"
+ "mload:25790": "Clear Data",
+ "dummy@317039:27520": "Reinforcements arriving from Ganymede Base!\nHelp is here!",
+ "dummy@317431:27320": "Reinforcements have arrived from Ganymede Base!",
+ "dummy@355469:27760": "Friendly IFF signals detected!\n...They're our surviving comrades!",
+ "dummy@355944:27760": "Answering your call, Leader, more of our\ncomrades have gathered!!"
 }

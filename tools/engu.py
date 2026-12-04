@@ -14,7 +14,10 @@ Each file holds two pictures:
   so with the card's top left at x 110, y 71: left texel (u, v) = card (row v, col u); right texel in the
   top band = card (v - 129, 255 + u), lower band = card (v - 128, 256 + u). Card rows 33..38 are not shown:
   the heading goes in rows 2..32, the body in rows 39..126, both right-aligned like the Japanese.
-engu209 (two units on one card) is laid out differently and is skipped for now.
+dat/r00_201.dat shows three units on one card (engu209 page): heading as usual, two more headings from the
+banner picture (engu209's banner is 256 x 136: rows 57..89 and 95..127, texels 70..242, drawn at x 436 /
+434, y 105 / 136), and the body lower down (left rows 32..123 and right rows 164..255 at y 171). The right
+top band there starts at row 126, so card rows 126..127 must stay blank, and the heading ends at row 31.
 
 Text: script/pictures/engu.tsv, one line per file: file, class (small), name (large), body (wrapped).
 
@@ -38,9 +41,12 @@ TTF_I = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-BoldOblique.ttf")
 TSV = os.path.join(HERE, "..", "script", "pictures", "engu.tsv")
 CW, CH = 512, 128
 RIGHT = 506                  # right edge of the text on the card
-HEAD = (2, 33)               # heading rows
-BODY = (39, 127)             # body rows
-SKIP = {"uen/engu209.vrm"}
+HEAD = (2, 32)               # heading rows
+BODY = (39, 126)             # body rows
+SKIP = set()
+# extra headings in a tall banner picture: file -> [(class, name, rows, texel columns)]
+EXTRA = {"uen/engu209.vrm": [("Type M", "Gral II", (57, 90), (70, 243)),
+                             ("Type M", "Ihal VIII", (95, 128), (69, 242))]}
 
 # banner (texture 0) by the original picture's checksum: subtitle under "Reinforcements"
 BANNERS = {
@@ -98,12 +104,16 @@ def put(card, img, top, right):
     card[top:top + h, x0:right] = np.maximum(card[top:top + h, x0:right], img)
 
 
+def heading(card, cls, name, top, right, big_px=20):
+    big = text_img(name, big_px, TTF_I)
+    small = text_img(cls, 11, TTF)
+    put(card, big, top, right)
+    put(card, small, top + int(big_px * 1.15) - int(11 * 1.15), right - big.shape[1] - 10)
+
+
 def render_card(cls, name, body):
     card = np.zeros((CH, CW), dtype=np.float32)
-    big = text_img(name, 20, TTF_I)
-    small = text_img(cls, 11, TTF)
-    put(card, big, HEAD[0] + 1, RIGHT)
-    put(card, small, HEAD[0] + 1 + int(20 * 1.15) - int(11 * 1.15), RIGHT - big.shape[1] - 10)
+    heading(card, cls, name, HEAD[0], RIGHT)
     for px, step in ((13, 21), (12, 18), (11, 17), (10, 15)):
         lines = wrap(body, px, RIGHT - 4)
         if len(lines) * step <= BODY[1] - BODY[0]:
@@ -156,7 +166,7 @@ def apply(a, preview=None):
         tex, _ = vrm.parse(bytes(d))
         sh = picwords.sheets(bytes(d))
         keys = sorted(sh)
-        bkey = [k for k in keys if sh[k][1].shape == (56, 256)][0]
+        bkey = [k for k in keys if sh[k][1].shape != (256, 256)][0]
         pkey = [k for k in keys if sh[k][1].shape == (256, 256)][0]
         # page
         t, img = sh[pkey]
@@ -167,9 +177,14 @@ def apply(a, preview=None):
         d[t["off"]:t["off"] + len(packed)] = packed
         # banner
         t, img = sh[bkey]
-        sub = BANNERS[hashlib.md5(img.tobytes()).hexdigest()[:8]]
+        sub = BANNERS[hashlib.md5(img[:56].tobytes()).hexdigest()[:8]]
         bbg = int(np.bincount(img[:38].ravel(), minlength=16).argmax())
         img[1:38, 1:255] = to_index(render_banner(sub), bbg)[1:38, 1:255]
+        for ecls, ename, (r0, r1), (c0, c1) in EXTRA.get(name, []):
+            area = np.zeros((r1 - r0, c1 - c0), dtype=np.float32)
+            heading(area, ecls, ename, 2, c1 - c0 - 2)
+            ebg = int(np.bincount(img[r0:r1, c0:c1].ravel(), minlength=16).argmax())
+            img[r0:r1, c0:c1] = to_index(area, ebg)
         d[t["off"]:t["off"] + len(picwords.sheet_bytes(t, img))] = picwords.sheet_bytes(t, img)
         a.replace(name, bytes(d))
         shots.append((card, img[:40].copy()))

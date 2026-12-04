@@ -295,7 +295,8 @@ def build(out, jump=None, files_only=False):
     for name, f in cat["files"].items():
         # battle containers (spa/spd, ~6.6 MB each) are loaded whole into the heap, which had 13.5 MB free
         # in the training battle (NOTES.md "Battle files in memory"): English is appended like elsewhere
-        scene = re.match(r"dat/[ad]\d\d_", name) is not None
+        # story scenes and reinforcement scenes (r00_*, most catalogued as dat/dummy.dat@sector: same place)
+        scene = re.match(r"dat/([ad]\d\d_|r00_|dummy\.dat)", name) is not None
         entext.SPACES = name in PACKED
         new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
         entext.SPACES = False
