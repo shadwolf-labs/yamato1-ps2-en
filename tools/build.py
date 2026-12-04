@@ -2,7 +2,7 @@
 """
 Build a test disc with all English written so far.
 
-  python -X utf8 -I tools/build.py OUT.iso [--jump SCENE] [--files-only]
+  python -X utf8 tools/build.py OUT.iso [--jump SCENE] [--files-only]     (needs Pillow + numpy: no -I)
 
 English lives in script/en/*.json: {"_scene": "note", "<key>": "English", ...}; keys are the message ids of
 work/catalog.json (tools/catalog.py): "file:offset" of the first place a Japanese text appears; every copy of
@@ -11,7 +11,7 @@ that text gets the English. "\\n" in the English forces a new line; otherwise wo
 For each sub-file with English: each translated message's records (tools/entext.py) are appended after the
 file's data (identical record lists shared) and the file's offset-table word repointed; the sub-file then
 grows and moves if needed (tools/archive.py). The font with English letters (work/fonto00_en.fnt from
-tools/enfont.py) replaces vrm/fonto00.fnt. The disc is written by tools/ps2/isopatch.py.
+tools/enfont.py) replaces vrm/fonto00.fnt; the title screen gets its English subtitle (tools/title.py). The disc is written by tools/ps2/isopatch.py.
 
 Layout follows the Japanese message: same first-line y and line step; the first line starts where the
 Japanese one did, except dialogue after a "Name:" message, which starts after the English name (the speaker
@@ -169,6 +169,8 @@ def build(out, jump=None, files_only=False):
     a = Archives()
     font = open(os.path.join(ROOT, "work", "fonto00_en.fnt"), "rb").read()
     a.replace("vrm/fonto00.fnt", font)
+    import title
+    title.apply(a)
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
     changed = 0

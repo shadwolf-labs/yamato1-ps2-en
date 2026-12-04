@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""
+English subtitle for the title screen (milestone 6).
+
+The title screen (dat/title.dat, pictures vrm/taitoru.vrm) builds the subtitle イスカンダルへの追憶 from ten
+letter pieces in three layers (see NOTES.md, "Title screen"):
+  A  solid letters, 3 drawing packets each (two still copies, one moved by the fly-in animation),
+  B  outlined letters, 1 packet each,
+  G  two soft "glow" strips behind the whole line.
+The pictures are 4-bit, stored as 32-bit textures (tools/vrm.py decode_packed4); entry 0 (GS address 0x1AC0)
+and entry 1 (0x1B40) hold the letters. The packets (tools/sprites.py) give each piece's place in the picture
+(UV) and on screen (XY, 640 wide).
+
+This tool draws the English line (DejaVu Sans Bold) as one picture, cuts it into ten pieces that keep the
+Japanese pieces' screen columns (so the fly-in still reads left to right), finds room for the pieces in the
+freed picture space, and rewrites the packets' UV and XY; the glow strips are redrawn in place.
+
+  python -X utf8 tools/title.py [--preview OUT.png]      (Pillow + numpy: no -I)
+  from title import apply; apply(archives)              inside tools/build.py
+"""
+import os
+import struct
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sprites  # noqa: E402
+import vrm  # noqa: E402
+
+TEXT = "Reminiscences of Iscandar"
+TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
+TBP = {0x1AC0: 0, 0x1B40: 1, 0x1BC0: 2, 0x1CC0: 3}   # GS address -> vrm texture entry (4-bit atlases)
+# Japanese pieces, left to right: (GS address, UV rect) of set A (solid) and set B (outline)
+SET_A = [(0x1AC0, (118, 142)), (0x1AC0, (50, 178)), (0x1AC0, (122, 176)), (0x1AC0, (226, 206)),
+         (0x1AC0, (82, 142)), (0x1AC0, (84, 178)), (0x1AC0, (212, 234)), (0x1AC0, (190, 206)),
+         (0x1AC0, (2, 142)), (0x1AC0, (42, 142))]
+SET_B = [(0x1AC0, (70, 208)), (0x1B40, (138, 118)), (0x1B40, (2, 60)), (0x1B40, (2, 94)),
+         (0x1AC0, (30, 208)), (0x1B40, (176, 118)), (0x1AC0, (2, 180)), (0x1B40, (216, 118)),
+         (0x1AC0, (102, 208)), (0x1AC0, (146, 208))]
+GLOW = [(0x1B40, (2, 2)), (0x1B40, (126, 60))]
+REF_HI = 0x20070CC6                     # the packets of the finished title (still)
+COLS = [137, 168, 203, 236, 267, 302, 338, 381, 420, 460, 501]   # screen columns of the ten pieces
+LINE_H = 28                             # piece height (pixels)
+LINE_MID = 197                          # screen y of the line's middle (Japanese line 178..217)
+
+
+def _near(uv, at):
+    return abs(uv[0] - at[0]) <= 2 and abs(uv[1] - at[1]) <= 2
+
+
+def render(width, height):
+    """-> (fill, outline, glow-source) float arrays (height, width) 0..1 of the English line."""
+    font = ImageFont.truetype(TTF, 200)
+    box = font.getbbox(TEXT)
+    big = Image.new("L", (box[2] - box[0] + 32, box[3] - box[1] + 32), 0)
+    ImageDraw.Draw(big).text((16 - box[0], 16 - box[1]), TEXT, font=font, fill=255)
+    ink_h = height - 8                  # room for the outline
+    scale = ink_h / (box[3] - box[1])
+    w = int((box[2] - box[0]) * scale)
+    squeeze = min(1.0, (width - 6) / w)
+    small = big.resize((int(big.width * scale * squeeze), int(big.height * scale)), Image.LANCZOS)
+    fill = Image.new("L", (width, height), 0)
+    fill.paste(small, ((width - small.width) // 2, (height - small.height) // 2))
+    f = np.asarray(fill, dtype=np.float32) / 255
+    grown = np.asarray(fill.filter(ImageFilter.MaxFilter(5)), dtype=np.float32) / 255
+    soft = np.asarray(Image.fromarray((grown * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7)),
+                      dtype=np.float32) / 255
+    outline = np.clip(soft - f * 0.85, 0, 1)
+    return f, outline, squeeze
+
+
+def apply(a, preview=None):
+    title = bytearray(a.read("dat/title.dat"))
+    vr = bytearray(a.read("vrm/taitoru.vrm"))
+    tex, _ = vrm.parse(bytes(vr))
+    atl = {}
+    for tbp, ti in TBP.items():
+        t = tex[ti]
+        vals = vrm.unswizzle4(bytes(vr[t["off"]:t["off"] + t["w"] * t["h"] * 4]), t["w"] * 2, t["h"] * 4)
+        atl[tbp] = np.array(vals, dtype=np.uint8).reshape(t["h"] * 4, t["w"] * 2)
+    S = sprites.sprites(bytes(title))
+
+    def packets(tbp, at):
+        return [s for s in S if s["tbp"] == tbp and _near(s["uv"], at)]
+
+    # pixel levels of the originals (palette index 15 is see-through in some palettes)
+    def top(sets):
+        m = 0
+        for tbp, at in sets:
+            for s in packets(tbp, at):
+                u0, v0, u1, v1 = map(int, s["uv"])
+                m = max(m, int(atl[tbp][v0:v1, u0:u1].max()))
+        return m
+    top_a, top_b, top_g = top(SET_A), top(SET_B), top(GLOW)
+
+    # free the old pieces, mark what must stay
+    replaced = set()
+    for tbp, at in SET_A + SET_B:
+        for s in packets(tbp, at):
+            replaced.add(s["off"])
+            u0, v0, u1, v1 = map(int, s["uv"])
+            atl[tbp][v0:v1, u0:u1] = 0
+    busy = {}
+    for tbp in TBP:
+        m = atl[tbp] > 0
+        for s in S:
+            if s["tbp"] == tbp and s["off"] not in replaced:
+                u0, v0, u1, v1 = map(int, s["uv"])
+                m[v0:v1, u0:u1] = True
+        busy[tbp] = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
+
+    width = COLS[-1] - COLS[0]
+    fill, outline, squeeze = render(width, LINE_H)
+    y0 = LINE_MID - LINE_H // 2
+
+    def place(w, h):
+        for tbp in TBP:
+            m = busy[tbp]
+            for v in range(0, 256 - h + 1):
+                for u in range(0, 256 - w + 1):
+                    if not m[v:v + h, u:u + w].any():
+                        m[v:v + h, u:u + w] = True
+                        return tbp, u, v
+        raise SystemExit("title: no room in the pictures for a %dx%d piece" % (w, h))
+
+    # Each letter has a still packet per layer (palette); the animated copy (drawn relative to an origin that
+    # the animation moves) is tied to the still copy of its layer. The Japanese layers sit a few pixels apart,
+    # by a different amount per letter (letter shapes); the English pieces get one offset per layer (median).
+    moves = []      # (packet, new tbp, new uv rect, new xy rect)
+    for sets, img, cap in ((SET_A, fill, top_a), (SET_B, outline, top_b)):
+        groups = [packets(tbp, at) for tbp, at in sets]
+        refs = [next(s for s in pk if s["tex0hi"] == REF_HI and s["xy"][0] > 0) for pk in groups]
+        layer = {}
+        for pk, ref in zip(groups, refs):
+            for s in pk:
+                if s["xy"][0] > 0:
+                    layer.setdefault(s["tex0hi"], []).append((s["xy"][0] - ref["xy"][0], s["xy"][1] - ref["xy"][1]))
+        layer = {k: (float(np.median([d[0] for d in v])), float(np.median([d[1] for d in v]))) for k, v in layer.items()}
+        order = sorted(range(10), key=lambda i: -(COLS[i + 1] - COLS[i]))
+        for i in order:
+            pk = groups[i]
+            w = COLS[i + 1] - COLS[i]
+            ntbp, u, v = place(w, LINE_H)
+            piece = img[:, COLS[i] - COLS[0]:COLS[i + 1] - COLS[0]]
+            atl[ntbp][v:v + LINE_H, u:u + w] = np.rint(piece * cap).astype(np.uint8)
+            still = {}
+            for s in pk:
+                if s["xy"][0] > 0:
+                    dx, dy = layer[s["tex0hi"]]
+                    still[s["tex0hi"]] = (s, (COLS[i] + dx, y0 + dy))
+                    moves.append((s, ntbp, (u, v, u + w, v + LINE_H),
+                                  (COLS[i] + dx, y0 + dy, COLS[i + 1] + dx, y0 + LINE_H + dy)))
+            for s in pk:
+                if s["xy"][0] <= 0:      # animated: same place relative to its origin as the still copy
+                    st, (nx, ny) = still[s["tex0hi"]]
+                    ox, oy = st["xy"][0] - s["xy"][0], st["xy"][1] - s["xy"][1]
+                    moves.append((s, ntbp, (u, v, u + w, v + LINE_H),
+                                  (nx - ox, ny - oy, nx - ox + w, ny - oy + LINE_H)))
+
+    # glow strips: blur of the (grown) English line, drawn where the strips sit on screen
+    for tbp, at in GLOW:
+        for s in packets(tbp, at):
+            u0, v0, u1, v1 = map(int, s["uv"])
+            x0, gy0, x1, gy1 = map(int, s["xy"])
+            canvas = np.zeros((gy1 - gy0, x1 - x0), dtype=np.float32)
+            lx0, ly0 = COLS[0] - x0, y0 - gy0
+            src = np.maximum(fill, outline)
+            sx0, sy0 = max(0, -lx0), max(0, -ly0)
+            ex, ey = min(src.shape[1], canvas.shape[1] - lx0), min(src.shape[0], canvas.shape[0] - ly0)
+            canvas[ly0 + sy0:ly0 + ey, lx0 + sx0:lx0 + ex] = src[sy0:ey, sx0:ex]
+            g = Image.fromarray((canvas * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
+            g = np.asarray(g.filter(ImageFilter.GaussianBlur(3)), dtype=np.float32) / 255
+            g = g / max(g.max(), 1e-6)
+            atl[tbp][v0:v1, u0:u1] = np.rint(g * top_g).astype(np.uint8)
+
+    # rewrite the packets
+    for s, ntbp, uv, xy in moves:
+        lo = struct.unpack_from("<I", title, s["off"])[0]
+        struct.pack_into("<I", title, s["off"], (lo & ~0x3FFF) | ntbp)
+        ou0, ov0, ou1, ov1 = s["uv"]
+        ox0, oy0, ox1, oy1 = s["xy"]
+        q = s["off"] + 0x20
+        for k in range(4):
+            u, v, _, _, x, y, _, _ = struct.unpack_from("<4I4i", title, q + 32 * k)
+            nu = uv[0] if u / 16 == ou0 else uv[2]
+            nv = uv[1] if v / 16 == ov0 else uv[3]
+            nx = xy[0] if x / 16 == ox0 else xy[2]
+            ny = xy[1] if y / 16 == oy0 else xy[3]
+            struct.pack_into("<II", title, q + 32 * k, int(nu * 16), int(nv * 16))
+            struct.pack_into("<ii", title, q + 32 * k + 16, int(nx * 16), int(ny * 16))
+
+    for tbp, ti in TBP.items():
+        t = tex[ti]
+        packed = vrm.swizzle4(atl[tbp].flatten().tolist(), t["w"] * 2, t["h"] * 4)
+        vr[t["off"]:t["off"] + len(packed)] = packed
+    a.replace("dat/title.dat", bytes(title))
+    a.replace("vrm/taitoru.vrm", bytes(vr))
+    if preview:
+        grey = np.arange(16, dtype=np.uint8) * 17
+        Image.fromarray(np.hstack([grey[atl[0x1AC0]], grey[atl[0x1B40]]])).save(preview)
+    return squeeze
+
+
+def main(argv):
+    from archive import Archives
+    a = Archives()
+    prev = argv[argv.index("--preview") + 1] if "--preview" in argv else None
+    sq = apply(a, prev)
+    print("title: English subtitle placed (letters narrowed to %.0f%%)" % (sq * 100))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
