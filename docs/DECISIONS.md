@@ -118,3 +118,10 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
 - Briefing (a00_05_h): map labels 第11番惑星 "Planet 11", 土星圏 "Saturn" (checked in game). The
   Operation Thunder King document page (uen/raioh01.vrm sheets 0x2AC0/0x2B40) stays Japanese for now: long
   rotated print text, and the officer reads the plan out in the dialogue. Open for the user (see progress).
+- Reinforcement cards: translated in full (class, name, description); the Japanese bold emphasis is not
+  kept (one weight of DejaVu Sans Bold). Unit names follow the fleet screen (organize.json). Class labels
+  translate the card's own words (e.g. 無人重戦艦 "Drone Heavy Battleship", D型デストロイヤー "Type D
+  Destroyer"). Banner: "Reinforcements" + from Ganymede Base / joining from Titan / joining from the
+  Magellanic Cloud / refitted unarmed ship. To reverse: drop the engu call in tools/build.py.
+- r00 reinforcement scenes are laid out as dialogue (text after the English speaker name, wrapped at the
+  dialogue box) instead of keeping the Japanese line positions. Reverse: the scene regex in build.py.

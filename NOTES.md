@@ -275,3 +275,11 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   tools/captions.py before adding specs for the prologue.
 - Grey 4-bit palettes come in two orientations: menus 0 = see-through ... 15 white; captions / つづく /
   briefing 0 = white ... 13 black, 14 see-through. picwords.inker picks by the region's commonest index.
+- Reinforcement cards uen/engu*.vrm (128, one per joining unit, shown by dat/r00_NNN.dat): layout in
+  tools/engu.py. Page = 508 x 128 card cut into two 256 x 128 halves (rows 0..127 / 128..255 of a packed 4-bit
+  sheet); every r00 scene uses the same packets except r00_201 (three units, extra headings in engu209's tall
+  banner). Index 0 = white, 15 (or 14) see-through.
+- Most r00 files sit at the same disc place as a dat/dummy.dat entry; the catalogue files their messages
+  under "dat/dummy.dat@SECTOR" (keys dummy@SECTOR:off). Untranslated-message checks must include them.
+- Untranslated check (all catalogue messages with Japanese, after number patterns): only the dialogue-log
+  rows of the chapter files (aNN_m, filled from the scenes by logmap at build time) remain.

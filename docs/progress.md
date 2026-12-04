@@ -19,6 +19,11 @@
 - Also tonight: load-screen recap pages (13, tools/recaps.py), training manual pages (10, tools/tutopages.py,
   two checked in game), the shared "Next" button, extras menu, "To be continued", "Attack/Defense" labels,
   briefing map labels. Spelling fixes: Taran (not Talan), Yoshikazu Aihara.
+- Reinforcement cards: all 128 unit profiles shown when a ship joins the fleet, plus their banners
+  (tools/engu.py, script/pictures/engu.tsv). Checked in game: Shunran card, the three-destroyer card.
+- Found and fixed 4 untranslated reinforcement lines (hidden under another file name in the catalogue),
+  and the speaker name overlapping the text in those scenes. A full check now finds no other untranslated
+  messages except the chapter-end dialogue log (filled from the scenes at build time, as before).
 
 **Not yet seen in game** (drawn, reasonable guesses): results screen, production screen, battle main menu,
 save slot list (no memory card in the test copy), game over ("MISSION FAILED"), recap pages (need a save),
@@ -31,7 +36,8 @@ Attack/Defense labels.
 - 7 lines per battle file without a pointer.
 - Picture groups looked at with nothing to do: espa/espy, wef, rogo, doiawa, ikari, e_title (already
   English), hwep, hmapa01, memori01; trp_* place captions already have English.
-- Not yet looked at: c*, em*, hm*, se/sf/sg, henssf/henssg, meinsf/meinsg, ebs/engu/epe, hmapa02+, hmapd.
+- Also looked at, nothing to do: c*, em*, hm*, se/sf/sg, henssf/henssg, meinsf/meinsg, ebs, epe, hmapd
+  (ship/character textures and maps).
 
 **Next step**: star map (needs a way to reach it: maybe a save file made with the chapter-end save option),
 then the briefing document; then milestone 9+ per docs/PLAN.md.
