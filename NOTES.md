@@ -257,3 +257,6 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   additively over the scene (black = see-through on screen). Border texels must repeat the neighbouring
   column or a dotted seam shows. In d01_00_s (jump 290) the scene's packets use GS 0x2940/0x29C0 for the
   halves, i.e. this vrm's slots differ from the 0x1AC0 + id*0x80 rule by one slot (not needed by the tool).
+- picwords also handles plain 4-bit sheets (psm 0x14, stored line by line): omake00.vrm entry 0 (GS 0x1AC0).
+- tools/jump.py "screen:NAME" points the boot script's title entry at dat/NAME.dat (test discs only): works
+  for omake (extras); gameover closes at once (needs battle state).

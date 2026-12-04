@@ -44,6 +44,8 @@ SCREENS = {
     "factory": ("dat/factory.dat", "vrm/menyuu03.vrm"),
     "mload": ("dat/mload.dat", "vrm/menyuu04.vrm"),
     "msave": ("dat/msave.dat", "vrm/menyuu04.vrm"),
+    "omake": ("dat/omake.dat", "vrm/omake00.vrm"),
+    "gameover": ("dat/gameover.dat", "vrm/gameover.vrm"),
 }
 # the battle screen word sheet: loaded by every battle file and dat/default.dat (all their packets are patched)
 for _n in (["dat/spa01.dat", "dat/default.dat"] + ["dat/spa%02d.dat" % i for i in range(2, 14)] +
@@ -58,14 +60,28 @@ def copies(a, name):
 
 
 def sheets(d):
-    """{TBP: (texture entry, 256x256 index array)} for the packed 4-bit entries of a vrm."""
+    """{TBP: (texture entry, index array)} for the 4-bit pictures of a vrm: packed ones ("32-bit 128x64",
+    4-bit 256x256 inside, swizzled) and plain 4-bit ones (psm 0x14, stored line by line, low nibble first)."""
     tex, _ = vrm.parse(d)
     out = {}
     for t in tex:
         if t["psm"] == 0 and t["w"] == 128 and t["h"] == 64:
             vals = vrm.unswizzle4(d[t["off"]:t["off"] + t["w"] * t["h"] * 4], 256, 256)
             out[BASE + t["id"] * 0x80] = (t, np.array(vals, dtype=np.uint8).reshape(256, 256))
+        elif t["psm"] == 0x14:
+            raw = np.frombuffer(d[t["off"]:t["off"] + t["w"] * t["h"] // 2], dtype=np.uint8)
+            img = np.empty(t["w"] * t["h"], np.uint8)
+            img[0::2], img[1::2] = raw & 15, raw >> 4
+            out[BASE + t["id"] * 0x80] = (t, img.reshape(t["h"], t["w"]))
     return out
+
+
+def sheet_bytes(t, img):
+    """The bytes of a sheet from sheets() for the vrm file."""
+    if t["psm"] == 0x14:
+        f = img.reshape(-1)
+        return (f[0::2] | (f[1::2] << 4)).astype(np.uint8).tobytes()
+    return bytes(vrm.swizzle4(img.flatten().tolist(), 256, 256))
 
 
 def pieces(dat, sh):
@@ -245,18 +261,18 @@ def apply(a, only=None):
             order = [first] + [k for k in sh if k != first]
             for t in order:
                 m = busy[t]
-                for v in range(0, 256 - h + 1):
-                    for u in range(0, 256 - w + 1):
+                for v in range(0, m.shape[0] - h + 1):
+                    for u in range(0, m.shape[1] - w + 1):
                         if not m[v:v + h, u:u + w].any():
                             m[v:v + h, u:u + w] = True
                             return t, u, v, w
             best = (0,)
             for t in order:
                 m = busy[t]
-                for v in range(0, 256 - h + 1):
+                for v in range(0, m.shape[0] - h + 1):
                     col = ~m[v:v + h].any(axis=0)
                     run = 0
-                    for u in range(256):
+                    for u in range(m.shape[1]):
                         run = run + 1 if col[u] else 0
                         if run > best[0]:
                             best = (run, t, u - run + 1, v)
@@ -299,7 +315,7 @@ def apply(a, only=None):
         for sub, s, t, uv, xy in moves:
             repoint(dats[sub], s, t, uv, xy)
         for tbp, (t, img) in sh.items():
-            packed = vrm.swizzle4(img.flatten().tolist(), 256, 256)
+            packed = sheet_bytes(t, img)
             d[t["off"]:t["off"] + len(packed)] = packed
         for pl in places[1:]:           # the copies must be the same file
             assert a.read(pl).rstrip(bytes(1)) == a.read(places[0]).rstrip(bytes(1)), pl

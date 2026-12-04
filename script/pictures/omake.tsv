@@ -1,0 +1,53 @@
+# Extras menu (dat/omake.dat, vrm/omake00.vrm: entry 0 plain 4-bit = GS 0x1AC0, entry 5 = 0x1D40).
+# Movie titles
+1ac0	2,2,78,20	Title	left
+1ac0	80,2,212,20	The New Voyage	left
+1ac0	214,2,252,20	Splash	left
+1ac0	2,22,134,40	Gamilas Vanishes	left
+1ac0	136,22,250,40	Ending	left
+1ac0	2,42,154,60	Iscandar Stands Still	left
+1ac0	156,42,194,60	Choice	left
+1ac0	196,42,234,60	Memory	left
+1ac0	136,62,190,76	List	italic left
+1ac0	2,80,116,98	Opening	left
+1ac0	118,80,152,98	(Pt 2)	left
+1ac0	154,80,248,98	To the Blue Earth	left
+# 24 = 25 + 26 (アステロイドでの訓練 + (前)): written as the two parts
+1ac0	2,100,192,118	Asteroid Training	left
+1ac0	194,100,228,118	(Pt 1)	left
+1ac0	2,120,134,138	Gamilas Collapses	left
+1ac0	136,120,210,138	Thunder King	left
+1ac0	212,120,248,138	Voices	left
+1ac0	2,140,170,158	Remains of the Mother World	left
+1ac0	172,140,246,158	Rainbow Cluster	left
+1ac0	2,160,132,178	Saturn: Revival	left
+1ac0	134,160,246,178	Taran's Battle	left
+# 34 α星・父の遺産 contains 35 α星
+1ac0	2,180,40,198	Alpha	left
+1ac0	40,180,134,198	: Father's Legacy	left
+1ac0	136,180,230,198	The Last Battle	left
+1ac0	2,200,192,218	Destruction of Astal	left
+1ac0	194,200,250,218	Lunar Orbit	left
+1ac0	2,220,134,238	Rainbow Cluster Dogfight	left
+1ac0	136,220,240,250	Extras	italic
+1d40	2,2,172,20	Showdown with the Pleiades	left
+1d40	174,2,250,22;198,2,222,22	Movies	italic left
+1d40	2,22,132,40	Golba, the Automated Planet	left
+1d40	144,24,254,60	Extras	italic blur=3
+1d40	2,42,134,60	Gamilas Inner Shell	left
+1d40	2,62,68,88	Voices	italic
+1d40	70,62,136,88	Scenes	italic
+1d40	138,62,212,80	Movies
+1d40	214,62,252,80	Scenes
+# voice cast: role (right-aligned) and actor pieces
+1d40	2,90,96,108	Giichi Aihara	right
+1d40	98,90,230,108	Shinji Nomura	left
+1d40	2,110,96,128	Tasuke Tokugawa	right
+1d40	98,110,212,128	Toru Furuya	left
+1d40	214,110,252,128	Trailer	left
+1d40	2,130,114,148	Starsha	right
+1d40	116,130,248,148	Masato Ibu	left
+1d40	2,150,96,168	Dessler	right
+1d40	98,150,248,168	Miyuki Ueda	left
+1d40	2,170,76,188	Taran	right
+1d40	78,170,210,188	Koji Yada	left

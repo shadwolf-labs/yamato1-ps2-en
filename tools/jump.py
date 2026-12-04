@@ -11,7 +11,7 @@ plays it. A jump disc:
 
   python -X utf8 -I tools/jump.py list                        scene numbers and names
   python -X utf8 -I tools/jump.py OUT.iso SCENE [DISC/PATH=LOCALFILE ...]
-      SCENE = number or name (a04_09_s); extra files (e.g. from a translated build) are applied first.
+      SCENE = number or name (a04_09_s), or screen:NAME (dat/NAME.dat as the title screen); extra files (e.g. from a translated build) are applied first.
   from jump import apply; apply(archives, scene)               inside a build (tools/archive.Archives)
 """
 import os
@@ -41,6 +41,14 @@ def scenes(arch=None):
 def apply(a, scene):
     """SCENE: number, scene name, or any DATA11 sub-file name (e.g. a00_m): then table entry 0 is pointed at
     that file and played."""
+    if isinstance(scene, str) and scene.startswith("screen:"):
+        # a screen (not a scene): the boot script's title entry loads it directly, e.g. screen:gameover
+        arch, sec, cnt = a.locate("dat/%s.dat" % scene[7:])
+        sysd = bytearray(a.read("dat/system.dat"))
+        assert sysd[TITLE_REF + 8:TITLE_REF + 21] == b"dat/title.dat", "system.dat layout changed"
+        struct.pack_into("<II", sysd, TITLE_REF, (arch << 24) | cnt, sec)
+        a.replace("dat/system.dat", bytes(sysd))
+        return -1, scene
     names = scenes(a)
     sc = bytearray(a.read("dat/scena.dat"))
     if not isinstance(scene, int) and scene not in names:

@@ -98,3 +98,8 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   Japanese name (like the English title card, decision 6). Reverse: add them to a picture tool.
 - Story cards: free font DejaVu Sans Bold Oblique (Windows fonts can't be shipped); コスモクリーナーD =
   "Cosmo DNA" (CLAUDE.md); 沖田十三 = "Juzo Okita". Text in tools/cards.py TEXT.
+- Game over: 作戦失敗 = "MISSION FAILED" (capitals, like the game's own GAME OVER). The four single-letter
+  pieces (placed one by one by the game) carry MIS / SION / FAI / LED; not yet seen in game (the screen closes
+  at once when jumped to; it needs a lost battle). Reverse: delete those lines in script/pictures/gameover.tsv.
+- Extras menu: movie titles translated (e.g. 静止 "Stands Still", 決断 "Choice", 着水 "Splash"); voice
+  cast with Western name order (Masato Ibu, Miyuki Ueda...). Short slots (Splash, Choice, Memory) are squeezed.
