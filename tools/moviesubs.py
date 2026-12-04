@@ -44,11 +44,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "ps2"))
 import mipsasm  # noqa: E402
+import battlesubs  # noqa: E402
 
 SUBS = os.path.join(HERE, "..", "script", "movies.json")
 CREDITS = os.path.join(HERE, "..", "script", "credits.json")
 TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
 ENABLED = os.environ.get("YM_MOVIESUBS") != "0"     # YM_MOVIESUBS=0 builds without movie subtitles
+BATTLE = os.environ.get("YM_BATTLESUBS") != "0"     # battle radio subtitles share our block (battlesubs.py)
 
 # movie numbers (index in the path table at 0x5E8658)
 MOVIES = ["SCEN_OP", "SCEN_A", "SCEN_B", "SCEN_C", "SCEN_D", "SCEN_E", "SCEN_F", "REM_00", "REM_01", "REM_02",
@@ -841,6 +843,7 @@ def build_blob(subs):
     for code, (u, v, w, adv, xoff) in table.items():
         struct.pack_into("<5h", g8, code * 16, u, v, w, adv, xoff)
     dynsize = 32 + 32 * MAXG
+    bs = battlesubs.build() if BATTLE else None
     ext = {"NMOVIES": len(MOVIES), "MAXG": MAXG, "DYNSIZE": dynsize, "GH16": GH << 4, "GH": GH}
 
     def layout(code_len):
@@ -867,10 +870,18 @@ def build_blob(subs):
         a += st
         pos["DYN"] = a
         a += 2 * dynsize
+        if bs:
+            a = (a + 15) & ~15
+            for k, v in bs["offs"].items():
+                pos[k] = a + v
+            pos["BDATA"] = a
+            a += len(bs["blob"])
         pos["END"] = (a + 255) & ~255
         return pos
 
-    src = CODE
+    src = CODE + (battlesubs.CODE if bs else "")
+    if bs:
+        ext.update(bs["consts"])
     code, _ = mipsasm.assemble(src, ORG, dict(ext, **layout(0x1000)), ee=True)
     pos = layout(len(code))
     code, sym = mipsasm.assemble(src, ORG, dict(ext, **pos), ee=True)
@@ -886,6 +897,8 @@ def build_blob(subs):
     for buf, key in ((0, "STATIC_A"), (1, "STATIC_B")):
         p = static_packet(buf, pos["FONT"], font_qwc, rows, pos["DYN"] + buf * dynsize)
         blob[pos[key] - ORG:pos[key] - ORG + len(p)] = p
+    if bs:
+        blob[pos["BDATA"] - ORG:pos["BDATA"] - ORG + len(bs["blob"])] = bs["blob"]
     return bytes(blob), sym, pos, tex[:rows], table, lists
 
 
@@ -904,7 +917,8 @@ def patch_elf(elf, blob, sym, end):
     def put(addr, value):
         struct.pack_into("<I", e, addr - ELF_BASE, value & 0xFFFFFFFF)
 
-    for addr, (orig, label) in HOOKS.items():
+    hooks = {**HOOKS, **(battlesubs.HOOKS if BATTLE else {})}
+    for addr, (orig, label) in hooks.items():
         assert word(addr) == orig, "%x: %08x" % (addr, word(addr))
         put(addr, 0x0C000000 | (sym[label] >> 2) & 0x3FFFFFF)
     assert word(HEAP_LUI) == 0x3C040060 and word(HEAP_ADDIU) == 0x24845CC0, "heap start code"

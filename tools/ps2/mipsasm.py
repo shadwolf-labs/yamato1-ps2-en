@@ -21,6 +21,7 @@ R3 = {"addu": 0x21, "subu": 0x23, "and": 0x24, "or": 0x25, "xor": 0x26, "nor": 0
 SH = {"sll": 0x00, "srl": 0x02, "sra": 0x03}
 IMM = {"addiu": 0x09, "slti": 0x0A, "sltiu": 0x0B, "andi": 0x0C, "ori": 0x0D, "xori": 0x0E}
 MEM = {"lb": 0x20, "lh": 0x21, "lw": 0x23, "lbu": 0x24, "lhu": 0x25, "sb": 0x28, "sh": 0x29, "sw": 0x2B}
+EE_MEM = {"ld": 0x37, "sd": 0x3F, "lq": 0x1E, "sq": 0x1F}     # 64-bit and (EE only) 128-bit loads/stores
 BR2 = {"beq": 0x04, "bne": 0x05}
 BR1 = {"blez": (0x06, 0), "bgtz": (0x07, 0), "bltz": (0x01, 0), "bgez": (0x01, 1)}
 MD = {"mult": 0x18, "multu": 0x19, "div": 0x1A, "divu": 0x1B}
@@ -159,10 +160,10 @@ def assemble(src, origin, extern=None, ee=False):
             emit(IMM[op] << 26 | reg(a[1]) << 21 | reg(a[0]) << 16 | (value(a[2]) & 0xFFFF))
         elif op == "lui":
             emit(0x0F << 26 | reg(a[0]) << 16 | (value(a[1]) & 0xFFFF))
-        elif op in MEM:
+        elif op in MEM or (ee and op in EE_MEM):
             m = re.match(r"^(.*)\((.*)\)$", a[1])
             off = value(m.group(1)) if m.group(1).strip() else 0
-            emit(MEM[op] << 26 | reg(m.group(2)) << 21 | reg(a[0]) << 16 | (off & 0xFFFF))
+            emit(dict(MEM, **EE_MEM)[op] << 26 | reg(m.group(2)) << 21 | reg(a[0]) << 16 | (off & 0xFFFF))
         elif op in BR2 or op == "b":
             if op == "b":
                 op, a = "beq", ["zero", "zero", a[0]]
