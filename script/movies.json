@@ -1,0 +1,8 @@
+{
+  "_note": "Movie subtitles (tools/moviesubs.py): movie -> [[start, end, English], ...], times in seconds from the movie's first frame. Japanese transcripts: work/audio/movies/*.srt (machine transcripts, checked by ear).",
+  "REM_00": [
+    [2.2, 7.6, "In the war against the evil invaders from space,\nthe White Comet Empire,"],
+    [7.7, 15.4, "Dessler, who had fought the Yamato, thought of the strange bond formed between him and Susumu Kodai."],
+    [16.0, 22.0, "Seeking a new planet on which to build a new nation,\nhe had set out on a great voyage."]
+  ]
+}

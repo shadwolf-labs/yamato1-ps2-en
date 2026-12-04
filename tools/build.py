@@ -288,6 +288,8 @@ def build(out, jump=None, files_only=False):
     print(recaps.apply(a), "recap pages")
     import tutopages
     print(tutopages.apply(a), "training manual pages")
+    import moviesubs
+    print(moviesubs.apply(a), "movie subtitles")
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
               "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
