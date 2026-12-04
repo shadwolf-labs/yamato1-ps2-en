@@ -1,0 +1,260 @@
+0	Galiades
+1	Battleship
+2	Escort
+3	Battle Carrier
+4	Fleet Carrier
+5	Grotiz
+6	Golba
+7	Supply Fortress
+8	Heavy Fighter
+9	Fighter
+10	Bomber
+11	Interceptor
+12	Sub-Space Sub
+13	Rotating Carrier
+14	Medalusa
+15	Eater II
+16	Death Batator
+17	Great Battleship
+18	Crystal Missile
+19	Tentacles
+20	Ace Interceptor
+21	Alpha Cannon Ship
+22	Sniper Battleship
+23	Space Jammer
+24	Transport Battleship
+25	Decoy Balloon
+26	City Missile
+27	Large City Missile
+28	Cross Carrier Fighter
+29	Gas Life Form
+30	Attack Carrier
+31	Drill Missile Bomber
+32	Pleiades
+33	Bariades
+34	Giant battleship Pleiades class
+35	Dark Nebula battleship class
+36	Dark Nebula destroyer class
+37	Dark Nebula cruiser class
+38	Dark Nebula escort destroyer class
+39	Dark Nebula battle carrier class
+40	Dark Nebula large fleet carrier class
+41	Infinite Beta Cannon black battleship "Grotiz"
+42	Uralian conquest automatic planet "Golba"
+43	Dark Nebula large space supply base
+44	Dark Nebula heavy fighter
+45	Dark Nebula fighter
+46	Dark Nebula bomber
+47	Dark Nebula interceptor
+48	Comet Empire missile ship class
+49	Comet Empire fast destroyer class
+50	Comet Empire medium carrier class
+51	Comet Empire dimension submarine class
+52	Comet Empire super carrier class
+53	Fire Direct-Hit Cannon battleship "Medalusa"
+54	Eater II interceptor
+55	Death Batator attack / torpedo bomber
+56	Comet Empire large battleship class
+57	Dezarium core defense missile
+58	Dark Nebula Empire large interceptor craft
+59	Dark Nebula ace interceptor
+60	Dark Nebula Alpha Cannon test battleship class
+61	Dark Nebula sniper battleship class
+62	Space distortion jammer
+63	Dark Nebula resource transport class
+64	Training target dummy balloon
+65	Gamilas ceiling city missile
+66	Gamilas large ceiling city missile
+67	Gamilas DMF{1} carrier fighter
+68	Gamilas DMB{1} dive bomber
+69	Gamilas DMT{1} carrier attack plane
+70	Gamilas cross carrier fighter
+71	Gaseous energy-eating life form
+72	Domel Kai battle carrier class
+73	"Galiades"
+74	"Pleiades"
+75	"Bariades"
+76	New enemy found
+77	Enemy in range
+78	Next attack on us
+79	Obstacle in path
+80	Edge of battle area
+81	Damage details
+82	Emergency SOS
+83	WMG charged
+84	Torpedoes/missiles
+85	Repair Unit Alpha
+86	Repair Unit Beta
+87	Fire Control Unit
+88	Spare Barrels
+89	Spare Armor Plate
+90	Tachyon Chaff
+91	Signal Flare
+92	WMG Charger
+93	Star Shell
+94	Wave Ram Field
+95	Rally Beacon
+96	Radar Satellite
+97	Wave Cartridge Shell
+98	Extra Fuel Pod
+99	Booster Pod
+100	Anti-Ship Missile Pod
+101	Super Missile Pod
+102	ECM Pod
+103	Unit {1}
+104	Flagship
+105	"
+106	"
+107	Cancel Move
+108	To sender's unit
+109	To sender ship
+110	Wipe out enemy
+111	Ally retreats/sunk
+112	Unit wiped out
+113	New enemy picked up on radar!!
+114	Radar contact!! A new enemy!!
+115	RADAR CONTACT!! IT APPEARS TO BE A NEW ENEMY!!
+116	A NEW ENEMY HAS BEEN PICKED UP ON RADAR...
+117	This is Unit {1}. New enemy picked up on radar!!
+118	Yamamoto here! New enemy spotted!! Waiting for orders!!
+119	Sakamoto here! Caught a new enemy!! So, what do we do?
+120	Shiina here. New enemy picked up on radar. Awaiting orders.
+121	Leader!! A new enemy has been picked up on our radar!!
+122	General!! A new enemy has been picked up on our radar!!
+123	This is the Hagel. A new enemy has been picked up on our radar!!
+124	Fighter group here... New enemy picked up on radar!!
+125	This is fleet flagship Andromeda. New enemy on radar... Look out!!
+126	Kato here! New enemy spotted!! Waiting for orders!!
+127	Fighter group here, new enemy picked up on radar!!
+128	Cosmo Zero here!! New enemy on radar!!
+129	Yamato is entering firing range of the enemy!!
+130	Now entering firing range of the enemy!!
+131	NOW ENTERING FIRING RANGE OF THE ENEMY...
+132	This is Unit {1}, now entering firing range of the enemy!!
+133	Yamamoto here!! Entering firing range of the enemy!! Over!!
+134	Sakamoto here!! We're in range of the enemy!! Let us at them!!
+135	Shiina here. We have entered firing range of the enemy. Awaiting orders.
+136	Leader, our ship is entering firing range of the enemy!!
+137	Lord Talan, our ship is entering firing range of the enemy!!
+138	This is the Hagel... The enemy is coming into firing range of us!!
+139	This is Unit {1}!! Now entering firing range of the enemy!
+140	Fighter group here... Now entering firing range of the enemy!!
+141	This is fleet flagship Andromeda. Now entering firing range of the enemy.
+142	Kato here!! Now entering range of the enemy!!
+143	Cosmo Zero here!! Now entering firing range of the enemy!!
+144	Enemy attack heading for the Yamato!! ...Look out!!
+145	We are under enemy attack!!
+146	THIS IS YUKIKAZE... WE ARE UNDER ENEMY ATTACK...
+147	This is Unit {1}!! We are under enemy attack!!
+148	Yamamoto here!! Damn!! We're under enemy attack!!
+149	Sakamoto here!! We're under enemy attack!! Damn it!!
+150	Shiina here!! We are under enemy attack!!
+151	Leader!! ...Enemy attack!!
+152	Lord Talan!! Enemy attack!!
+153	This is the Hagel!! We are under enemy attack!!
+154	Fighter group here!! We are under enemy attack!!
+155	This is fleet flagship Andromeda!! We are under enemy attack!!
+156	Kato here!! We're under enemy attack!! Damn it!!
+157	Cosmo Zero here!! Enemy attack... damn!!
+158	Obstacle ahead!! ...Asteroids!!
+159	ASTEROID READING AHEAD...!!
+160	Asteroids sighted ahead!! ...Request course orders!!
+161	ASTEROID READING AHEAD... REQUEST COURSE ORDERS...
+162	This is Unit {1}!! Asteroids sighted ahead!! ...Request course orders!!
+163	Leader... Asteroids sighted ahead of our ship. ...Your orders, please.
+164	General, asteroids ahead of our ship. Your course orders...
+165	This is the Hagel. Asteroids sighted ahead. ...Request course orders!!
+166	This is Unit {1}. Asteroids sighted ahead. ...Request course orders!!
+167	Saturn's rings sighted ahead...!!
+168	Dark gas belt sighted ahead!!
+169	DARK GAS BELT READING AHEAD...!!
+170	Dark gas belt sighted ahead!! ...Request course orders!!
+171	DARK GAS BELT AHEAD... REQUEST COURSE ORDERS...
+172	This is Unit {1}!! Dark gas belt sighted ahead!! ...Request course orders!!
+173	Yamamoto here!! Dark gas belt sighted ahead!! ...Need course orders!!
+174	Sakamoto here!! There's a dark gas belt ahead!! ...What do we do?!
+175	Shiina here. Dark gas belt sighted ahead!! ...Need course orders!!
+176	Leader... A dark gas belt sighted ahead of our ship. ...Your orders, please.
+177	General, a dark gas belt ahead of our ship. Your course orders...
+178	This is the Hagel. Dark gas belt sighted ahead. ...Request course orders!!
+179	This is Unit {1}. Dark gas belt sighted ahead. ...Request course orders!!
+180	Fighter group here. Dark gas belt sighted ahead. ...Request course orders!!
+181	Admiral Hijikata!! Dark gas belt sighted ahead!! ...Request course orders!!
+182	Kato here!! Dark gas belt sighted ahead!! ...Need course orders!!
+183	Fighter group here!! Dark gas belt sighted ahead. ...Request course orders!!
+184	Cosmo Zero here!! Dark gas belt sighted ahead... What now, Captain?!
+185	Known minefield ahead!! Be careful!!
+186	There's a known minefield ahead!! Be careful!!
+187	KNOWN MINEFIELD AHEAD!! IT IS DANGEROUS TO CONTINUE...!!
+188	There's a known minefield ahead!! It's dangerous to keep going!!
+189	KNOWN MINEFIELD SIGHTED AHEAD... REQUEST COURSE ORDERS...
+190	This is Unit {1}. Known minefield sighted ahead... Request course orders!!
+191	Yamamoto here. Known minefield sighted ahead!! Need course orders!!
+192	Sakamoto here!! There's a known minefield ahead!! Don't tell me to charge in!!
+193	Shiina here. Known minefield sighted ahead... Course orders, please.
+194	Leader... There is a known minefield ahead of our ship. Your course orders.
+195	Lord Talan... There is a known minefield ahead of our ship. Your course orders.
+196	This is the Hagel. Known minefield sighted ahead of our ship... Request course orders.
+197	This is Unit {1}. Known minefield sighted ahead of our ship... Request course orders.
+198	Fighter group here. Known minefield sighted ahead... Request course orders.
+199	Admiral Hijikata...!! There's a known minefield ahead!! It's dangerous to keep going!!
+200	Kato here. Known minefield sighted ahead!! Need course orders!!
+201	Fighter group here!! Known minefield sighted ahead... ...Request course orders!!
+202	Reached the edge of the battle area... Stopping and turning!!
+203	Reached the edge of the battle area. Stopping engines and turning!!
+204	EDGE OF BATTLE AREA REACHED... TURNING...
+205	This is Unit {1}... Reached the edge of the battle area. Stopping engines and turning!!
+206	Yamamoto here!! We've come to the edge of the battle area! Turning and standing by!!
+207	Sakamoto here!! We've reached the edge of the battle area!! Turning and standing by!!
+208	Shiina here. Reached the edge of the battle area... Turning and standing by!!
+209	Leader... We are at the edge of the battle area... Stopping and turning...!!
+210	Lord Talan... We have reached the edge of the battle area. Stopping and turning...!!
+211	This is the Hagel... We have reached the edge of the battle area. Stopping and turning...!!
+212	This is Unit {1}... We have reached the edge of the battle area. Stopping and turning...!!
+213	Fighter group here... We have reached the edge of the battle area. Turning and standing by...!!
+214	The edge of the battle area, is it... Turn about!!
+215	Kato here!! Looks like we've hit the edge of the battle area!! Turning and standing by!!
+216	Fighter group here!! We have reached the edge of the battle area. Turning and standing by...!!
+217	Cosmo Zero here!! Looks like I've hit the edge of the battle area... Turning and standing by...!!
+218	Fire in the engine room!! ...Engine and tech crews, put it out, hurry!!
+219	Fire in the engine room!! Sprinklers and emergency extinguishers activated!!
+220	SERIOUS FIRE IN THE ENGINE ROOM...!! EMERGENCY EXTINGUISHERS ACTIVATED...!!
+221	...Fire in our engine room!! Fire crews are on their way!!
+222	Unit {1}, ship {2}: fire in the engine room!!
+223	The main nozzle's been hit!! It'll slow us down...!! ...Tech crew, emergency repairs!!
+224	Main nozzle damaged!! We can't keep up speed like this!!
+225	SERIOUS DAMAGE TO MAIN NOZZLE...!! SPEED FALLING...!!
+226	Main nozzle damaged!! Our speed will suffer like this...!!
+227	Leader!! ...Main nozzle damaged!! Our speed will suffer like this...!!
+228	Main nozzle damaged!! Speed falling...!!
+229	Admiral Hijikata!! Main nozzle damaged!! We can't keep up speed like this!!
+230	Unit {1}, ship {2}: main nozzle damaged!! Speed falling!!
+231	Mm... Serious damage to all weapons...!! We won't have the firepower like this...!!
+232	Serious damage to all weapons!! We won't have the firepower like this...!!
+233	SERIOUS DAMAGE TO ALL WEAPONS...!! FIREPOWER FALLING...!!
+234	All weapons have taken serious damage!! We can't keep up our firepower like this...!!
+235	Leader!! Our weapons show serious damage...!! We cannot keep up our firepower like this...!!
+236	Our weapons show serious damage...!! We cannot keep up our firepower like this...!!
+237	Admiral Hijikata!! Serious damage to all weapons!! We won't have the firepower like this...!!
+238	Unit {1}, ship {2}: serious damage to all weapons!!
+239	The outer armor plating is peeling off...!! Defense falling!!
+240	Some armor plating has come off...!! Defense is falling...!!
+241	ARMOR PLATING LOSS CONFIRMED...!! DEFENSE FALLING...!!
+242	Leader!! Some armor plating has come off...!! Defense is falling...!!
+243	Some armor plating has come off...!! Defense falling...!!
+244	Unit {1}, ship {2}: heavy armor loss!! Defense falling!!
+245	The radar's been hit!! Search ability falling!! Tech crew, anyone free, emergency repairs!!
+246	Main radar damaged!! Search ability falling...!!
+247	SERIOUS DAMAGE TO RADAR...!! SEARCH ABILITY FALLING...!!
+248	Main radar damaged...!! Search ability falling...!!
+249	Leader!! Our main radar has been hit...!! Search ability is falling...!!
+250	The main radar's been hit...!! Search ability falling...!!
+251	Admiral Hijikata!! Main radar damaged!! Search ability falling...!!
+252	Unit {1}, ship {2}: radar damaged!! Search ability falling!!
+253	This is the Yamato!! This is the Yamato!! Emergency!! Request support!!
+254	Emergency!! Emergency!! Request support!!
+255	THIS IS YUKIKAZE... EMERGENCY... EMERGENCY... REQUEST SUPPORT...
+256	This is Unit {1}...!! Emergency!! Emergency!! Request support!!
+257	Yamamoto here...!! SOS!! Need support!! We won't last like this!!
+258	Sakamoto here...!! SOS!! SOS!! Please, support us!!
+259	Shiina here...!! Emergency!! Please send support!!

@@ -1,0 +1,118 @@
+260	This is fleet flagship Dessler Gamilasia!! Request support!! Request support!! ...Protect the Leader's life!!
+261	This is the Kampfrud III!! General Talan here!! Emergency!! Request support!!
+262	This is the Hagel!! SOS!! SOS!! Request support!!
+263	Fighter group here...!! SOS!! Request support!!
+264	This is fleet flagship Andromeda!! Emergency...!! Request support!!
+265	Kato here...!! SOS!! Need support!! We won't last like this!!
+266	Fighter group here!! SOS!! Request support!!
+267	Cosmo Zero here!! SOS!! SOS!! ...Damn!!
+268	Wave-Motion Gun energy charge complete...!! Ready to fire...
+269	Diffusion Wave-Motion Gun energy charge complete...!!
+270	ALL SHIPS' WAVE-MOTION GUNS... ENERGY CHARGE COMPLETE...
+271	This is Unit {1}... All ships' Wave-Motion Guns, energy charge complete...!!
+272	Dessler Gun energy charge complete...!! Ready to fire!!
+273	Lord Talan... The Earth ships in our unit report their Wave-Motion Guns are charged!!
+274	The Earth ships in the unit have charged their Wave-Motion Guns...!!
+275	Wave-Motion Gun energy at {1}%. Ready to fire.
+277	The Yukikaze is leaving the line!!
+278	Cosmo Tiger squadron, out of the battle!!
+279	Yamamoto's flight, out of the battle!!
+280	Bomber group, out of the battle!!
+281	Sakamoto's flight, out of the battle!!
+282	Shiina's flight, out of the battle!!
+283	Cosmo Zero, out of the battle!! Recovering it now
+285	Black Tiger flight {1}, out of the battle!!
+286	Kato's flight, out of the battle!!
+288	All fighters, out of the battle!!
+289	All torpedo planes, out of the battle!!
+290	All bombers, out of the battle!!
+415	Unit {1}, ship {2}, out of the battle!!
+416	Unit {1}, ship {2}, not responding!! Falling out of line!!
+417	Unit {1}, ship {2}, not responding!!
+418	Unit {1}, ship {2}, leaving the line!!
+421	All Cosmo Tigers have been shot down!!
+422	Yamamoto's flight isn't responding!! Damn!!
+423	All bombers have been shot down!!
+424	Sakamoto's flight isn't responding!! Damn!!
+425	Shiina's flight isn't responding!! Damn it!!
+427	Black Tiger flight {1} badly damaged, recovering!!
+428	Kato's flight badly damaged... Recovering them!!
+430	All fighters badly damaged!!
+431	All torpedo planes badly damaged!!
+432	All bombers badly damaged!!
+557	Unit {1}, ship {2}, sunk!!
+558	U-Unit {1}... wiped out!!
+559	Leader...!! U-Unit {1} has... been wiped out!!
+560	Lord Talan...!! U-Unit {1} has... been wiped out!!
+561	Enemy unit destroyed!!
+562	Target reading has disappeared.
+563	The enemy unit we engaged is destroyed, wiped out!!
+564	THIS IS YUKIKAZE... THE ENEMY UNIT ENGAGED HAS BEEN DESTROYED...
+565	This is Unit {1}...!! The enemy unit we engaged is destroyed, wiped out!!
+566	Yamamoto here...!! Enemy unit destroyed, wiped out!!
+567	Sakamoto here...!! Enemy unit destroyed! Those guys are wiped out!!
+568	Shiina here...!! The enemy unit we engaged is completely destroyed... Awaiting orders.
+569	Leader, the enemy unit we engaged has been completely destroyed!!
+570	Lord Talan, the enemy unit we engaged has been completely destroyed!!
+571	This is the Hagel!! The enemy unit we engaged has been completely destroyed!!
+572	This is Unit {1}...!! The enemy unit we engaged has been completely destroyed!!
+573	Fighter group here...!! The enemy we engaged has been completely destroyed!!
+574	This is fleet flagship Andromeda!! Enemy unit destroyed... Moving to the next target!!
+575	Kato here...!! Destroyed {1} enemy units!!
+576	Fighter group here!! Destroyed {1} enemy units!!
+577	Cosmo Zero here!! The enemy unit I engaged is destroyed!!
+578	Wing\nMulti\nTandem\nSolid
+579	Wedge\nWall\nLine\nHexagon
+580	Cruise\nBattle\nDirect Attack
+581	WMG
+582	Scout
+583	Any\nEngines\nDrive\nWeapons\nArmor
+584	Mixed\nGuns\nTorpedo
+585	Resupply\nRetreat & Recall
+586	Fire
+587	Engine Power Down
+588	Weapon Damage
+589	Armor Damage
+590	Radar Damage
+591	Fire the Wave-Motion Gun?
+592	Fire the Dessler Gun?
+593	The Wave-Motion Gun can't be used in the current formation.
+594	Use the right stick to turn the camera.\nR{1} moves the camera closer, R{2} moves it away.
+595	Press {Triangle} to bring up the pursuit cursor.
+596	Press {Triangle} to bring up the light-blue rotation disc.
+597	Press {Triangle} to bring up the green route disc.
+598	Turn the disc with the D-pad, point the light-blue line\ntoward the asteroid Aida and press {Circle}.
+599	This isn't the route disc.\nPress {Triangle} to bring up the green disc.
+600	Stop the ship near the asteroids in Aida's direction.\nWait a while until you get close.
+601	Stop the Yamato.\nPress {Triangle} {1} times for the light-blue rotation disc.
+602	Press {Circle} to stop the Yamato.
+603	This isn't the rotation disc.\nPress {Triangle} to bring up the light-blue disc.
+604	Go back to just short of the asteroids and stop the Yamato.
+605	Not close enough.\nApproach the asteroids, then stop the Yamato again.
+606	Just a little short.\nGo on a bit further, then stop the Yamato again.
+607	Press {Triangle} {1} times to bring up the pursuit cursor.
+608	Turn the camera with the right stick\nand put the pursuit cursor on the decoy.
+609	Press {Circle} to start pursuing.
+610	This isn't the pursuit cursor.\nPress {Triangle} to bring up the pursuit cursor.
+611	Wait until the Yamato nears the target and stops by itself.
+612	Press {Square} to open the main menu.
+613	Choose Change Mode and press {Circle}.
+614	Choose "Battle" with Up/Down on the D-pad and press {Circle}.
+615	Choose where to aim on the target and press {Circle}.
+616	Choose the type of weapon to use and press {Circle}.
+617	Wait until all the decoys are destroyed.
+618	Choose "Direct Attack" with Up/Down on the D-pad and press {Circle}.
+619	Press {Circle} to order an attack on the targeted enemy.
+620	Turn the camera with the right stick\nand put the direct attack cursor on a decoy.
+621	Press R{1} to show the unit tree.
+622	Choose the unit to move the camera to with the right stick\nand press R{1}.
+623	Try moving the camera to another unit.
+624	First, put the camera on Sakamoto's flight.\nPress R{1} to show the unit tree.
+625	Press {Triangle} and use the route disc\nto set a course toward the sun.
+626	Close in on the target by pursuit, switch to battle mode and shoot it down.
+627	First, put the camera on Shiina's flight.\nPress R{1} to show the unit tree.
+628	Pursue the enemy that Sakamoto's flight has picked up on radar.
+629	We lost the enemy. The decoy is heading for Shiina's flight,\nso don't let it get away this time.
+630	Decoy found.\nSwitch to pursuit to close in, change to battle mode and shoot it down.
+631	Destroy all the decoys with direct attacks.
+632	Go to just short of the asteroids in Aida's direction\nand stop the Yamato.

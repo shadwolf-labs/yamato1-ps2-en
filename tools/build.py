@@ -244,9 +244,30 @@ def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, cente
         entext.LINE_Y = old
 
 
+NUM = re.compile("[０-９]+")      # full-width digits
+
+
+def expand_patterns(cat, en):
+    """English with {1}, {2}... stands for every message whose Japanese differs only in its numbers
+    (第１部隊２番艦... = "Unit 1, ship 2..."): {N} = the Nth number of that message's Japanese."""
+    ja = {m["key"]: m["ja"] for f in cat["files"].values() for m in f["messages"]}
+    pats = {NUM.sub("#", ja[k]): v for k, v in en.items() if "{1}" in v and k in ja}
+    n = 0
+    for k, t in ja.items():
+        p = NUM.sub("#", t)
+        if p in pats and (k not in en or "{1}" in en[k]):
+            v = pats[p]
+            for i, d in enumerate(NUM.findall(t), 1):
+                v = v.replace("{%d}" % i, str(int(d.translate({c: 0x30 + c - 0xFF10 for c in range(0xFF10, 0xFF1A)}))))
+            en[k] = v
+            n += 1
+    return n
+
+
 def build(out, jump=None, files_only=False):
     cat = json.load(open(CAT, encoding="utf-8"))
     en = load_en()
+    print("%d messages filled from number patterns" % expand_patterns(cat, en))
     a = Archives()
     font = open(os.path.join(ROOT, "work", "fonto00_en.fnt"), "rb").read()
     a.replace("vrm/fonto00.fnt", font)
@@ -259,10 +280,8 @@ def build(out, jump=None, files_only=False):
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
     changed = 0
     for name, f in cat["files"].items():
-        if re.match(r"dat/sp[ad]\d\d\.dat", name):
-            # battle containers: ~6.7 MB each; English would grow them by MBs. Held back until a memory
-            # check shows how the game loads them (docs/DECISIONS.md)
-            continue
+        # battle containers (spa/spd, ~6.6 MB each) are loaded whole into the heap, which had 13.5 MB free
+        # in the training battle (NOTES.md "Battle files in memory"): English is appended like elsewhere
         scene = re.match(r"dat/[ad]\d\d_", name) is not None
         entext.SPACES = name in PACKED
         new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
