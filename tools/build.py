@@ -273,8 +273,10 @@ def build(out, jump=None, files_only=False):
     a.replace("vrm/fonto00.fnt", font)
     import title
     import captions
+    import picwords
     title.apply(a)
     captions.apply(a)
+    print(picwords.apply(a), "picture words drawn (script/pictures)")
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
               "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
