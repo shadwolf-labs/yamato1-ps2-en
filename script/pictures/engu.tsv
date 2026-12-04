@@ -1,0 +1,8 @@
+# Reinforcement cards (tools/engu.py): file, class (small), name (large), body (wrapped automatically).
+# Ship names as on the fleet screen (script/en/organize.json).
+engu001	EDF Fleet Flagship	Shunran	First ship of the Andromeda Kai (Shunran) class, rebuilt from the hull laid down as the second Andromeda-class ship. Two uprated Wave-Motion Engines give it tremendous firepower, above all its bow Diffusion Wave-Motion Gun.
+engu002	Drone Assault Destroyer	Yukikaze Kai	The destroyer Yukikaze, which crashed on Titan and was abandoned, brought back to life with a new Wave-Motion Engine and improvements throughout. It keeps the original's superb agility and has been given top-class ability for a small ship.
+engu025	Fleet Flagship-Class Battleship	Nemesis	The third Andromeda-class ship, of which only the main frame had been built. It matches the former fleet flagship Andromeda, with heavy firepower such as its bow Diffusion Wave-Motion Gun and many guns. Even with the Shunran completed, it is still among the strongest ships.
+engu057	Command Battleship-Class Warship	Kampfrud III	A large heavy warship with great firepower, designed as a fleet flagship. Its attack power is far beyond the Destroyer class, and its superb radar covers a wide area.
+engu066	Super-Mass Capture Ship	Hagel	A special ship that builds and carries micro black holes, built on a twin-hull transport Destroyer-class design. Unarmed at first, so its firepower is poor, but because of what it does its hull strength and defense are as high as a heavy battleship's.
+engu100	Battleship	Yamashiro	An early-production EDF battleship, one of the ships that survived the war with the White Comet Empire. Not refitted since the White Comet war. Armed with a bow Diffusion Wave-Motion Gun.

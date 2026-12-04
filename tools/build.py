@@ -282,6 +282,8 @@ def build(out, jump=None, files_only=False):
     print(banners.apply(a), "mission banners")
     import cards
     print(cards.apply(a), "story cards")
+    import engu
+    print(engu.apply(a), "reinforcement cards")
     import recaps
     print(recaps.apply(a), "recap pages")
     import tutopages
