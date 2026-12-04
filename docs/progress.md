@@ -29,8 +29,8 @@
   base may not be a message address, and small tables must sit next to their messages.
 
 **Still Japanese**
-- About 31 rare lines per battle file (Admiral Hijikata variants, some damage reports) and the training
-  battle's tutorial help lines: no pointer found yet.
+- 7 lines per battle file: no pointer found yet. (The training tutorial and the damage reports were
+  found later in the night: tables pointing at empty messages; tutorial line checked in captures/bt/k3.png.)
 - Pictures: tutorial pages, battle banners, fleet-screen tabs, save/load headers, memory-card buttons (M8).
 
 **Needs the user** (nothing blocking)
@@ -38,7 +38,8 @@
   test_ui2.iso (about 11 GB). I now reuse test_all.iso / test_j.iso instead of making new ones.
 - Review when convenient: captures/ng/s2.png and w2.png (fleet screen), captures/bt/h2.png (battle options).
 
-**Next step** - tutorial/remaining battle lines (find how the game points at them), then M8 pictures.
+**Next step** - M8 pictures (tutorial pages, banners, fleet-screen tabs, save/load headers), on-screen
+  checks of more battles (memory in heavier stages).
 
 ## 2026-12-04 (night) - Milestone 6: title screen
 

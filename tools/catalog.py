@@ -90,6 +90,9 @@ def speakers(d, msgs):
                 sp.append(k)
 
 
+EMPTY = {"key": None}        # stands for an empty message in table runs
+
+
 def relative_tables(sub, msgs):
     """Messages whose table holds offsets from the start of a block inside the file (e.g. title.dat's
     options menu: table word + 0x1C60 = message). Found from two neighbouring table words whose difference
@@ -121,6 +124,10 @@ def relative_tables(sub, msgs):
     # runs may pass through messages that already have a pointer: a chance absolute match can sit in
     # the middle of a relative table (sbattle.dat: 0x9930 is both a message and a table word)
     by_off = {int(m["off"], 16): m for m in msgs}
+    # a table entry may point at an empty message (only the end mark, FFFFFFFF + 12 zero bytes; the
+    # catalogue doesn't list those): a run passes over it but nothing is assigned to it
+    tgt = {4 * i: EMPTY for i in range(n - 3) if W[i] == 0xFFFFFFFF and not (W[i + 1] | W[i + 2] | W[i + 3])}
+    tgt.update(by_off)
     # small tables the votes miss (battle files: the options menu copy, 6 words, base 0x225420): a run of
     # words ending right before the message it points at first. Such a table must lie near its messages
     local = set()
@@ -130,7 +137,7 @@ def relative_tables(sub, msgs):
             if not 0 < b < o or b in bases or b in by_off:
                 continue        # a base is the start of a block, never a message (word 0 = chance)
             k = 0
-            while i + k < n and (W[i + k] + b) & 0xFFFFFFFF in by_off and not (k and W[i + k] == W[i + k - 1]):
+            while i + k < n and (W[i + k] + b) & 0xFFFFFFFF in tgt and not (k and W[i + k] == W[i + k - 1]):
                 k += 1
             if k >= 2 and 0 <= o - 4 * (i + k) <= 0x20:
                 bases.append(b)
@@ -140,13 +147,13 @@ def relative_tables(sub, msgs):
     try:
         import numpy as np
         Wa = np.frombuffer(sub, dtype="<u4", count=n).astype(np.int64)
-        offs = np.array(sorted(by_off), dtype=np.int64)
+        offs = np.array(sorted(tgt), dtype=np.int64)
     except ImportError:
         np = None
     best = {}       # table word index -> (run length, base, message)
 
     def score(run, base):
-        if len({id(mm) for _, mm in run}) < 3:
+        if len({id(mm) for _, mm in run if mm is not EMPTY}) < 3:
             return
         # a real table sits beside its messages; a copy of the same layout elsewhere in the file lines up
         # as well, but points far away
@@ -154,7 +161,7 @@ def relative_tables(sub, msgs):
         if base in local and dist > 0x40000:
             return
         for j, mm in run:
-            if (len(run), -dist) > best.get(j, (0, 0))[:2]:
+            if mm is not EMPTY and (len(run), -dist) > best.get(j, (0, 0))[:2]:
                 best[j] = (len(run), -dist, base, mm)
 
     for base in bases:
@@ -170,7 +177,7 @@ def relative_tables(sub, msgs):
                 score(run, base)
                 run = []
             prev = i
-            m = by_off.get((W[i] + base) & 0xFFFFFFFF) if i < n else None
+            m = tgt.get((W[i] + base) & 0xFFFFFFFF) if i < n else None
             if m is not None and not (run and W[i] == W[i - 1]):   # repeated words (colours...) aren't a table
                 run.append((i, m))
                 continue

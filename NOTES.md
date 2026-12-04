@@ -217,9 +217,10 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   original 6.7 MB -> 13.5 MB free; with English 9.73 MB -> 10.5 MB free (captures/bt/battle*.ee).
 - Battle files spaNN/spdNN: same ~2,200 messages each; tables relative to block starts: 0x2490D0,
   0x1A3CE0, 0x3E94E0 (spa01), plus small tables right before their messages: options menu copy (6 words at
-  0x233770, base 0x225420) and a 186-word set (base 0x4860E0). ~31 lines per file still unexplained: words
-  in the 0x2490D0 tables point near them but not at the catalogued start. The tutorial line on screen is
-  held at runtime in 0x201AD4 (absolute address); its source not found yet.
+  0x233770, base 0x225420), a 186-word set (base 0x4860E0), the training tutorial (41 words at 0x4A0F2C,
+  base 0x4A0990 = start of the tutorial script). Table entries can point at EMPTY messages (end mark only,
+  16 bytes), which the catalogue doesn't list: runs pass over them (catalog.EMPTY). 7 lines per battle
+  file still have no pointer. At runtime the help line shown is held at 0x201AD4 (absolute address).
 - Fleet screen (dat/organize.dat): the class-name panel ignores record x and packs letters by width, so
   spaces need a record (glyph 0 is blank: entext.SPACES, build.PACKED). Stat values sit at fixed x after
   each label (labels get ~3-4 Japanese letters). Map info draws letters larger.
