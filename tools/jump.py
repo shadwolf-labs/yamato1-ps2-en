@@ -39,12 +39,22 @@ def scenes(arch=None):
 
 
 def apply(a, scene):
+    """SCENE: number, scene name, or any DATA11 sub-file name (e.g. a00_m): then table entry 0 is pointed at
+    that file and played."""
     names = scenes(a)
-    idx = scene if isinstance(scene, int) else names.index(scene)
+    sc = bytearray(a.read("dat/scena.dat"))
+    if not isinstance(scene, int) and scene not in names:
+        arch, sec, cnt = a.locate("dat/%s.dat" % scene)
+        o = struct.unpack_from("<I", sc, 0x60)[0]
+        struct.pack_into("<II", sc, o, (arch << 24) | cnt, sec)
+        a.replace("dat/scena.dat", bytes(sc))
+        names[0] = scene + " (in entry 0)"
+        scene = 0
     sysd = bytearray(a.read("dat/system.dat"))
     assert sysd[TITLE_REF + 8:TITLE_REF + 21] == b"dat/title.dat", "system.dat layout changed"
     struct.pack_into("<II", sysd, TITLE_REF, SCENA[2], SCENA[1])
     sc = bytearray(a.read("dat/scena.dat"))
+    idx = scene if isinstance(scene, int) else names.index(scene)
     assert sc[4:8] == bytes.fromhex("0b008b00"), "scena.dat layout changed"
     struct.pack_into("<i", sc, 8, idx)
     a.replace("dat/system.dat", bytes(sysd))

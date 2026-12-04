@@ -14,10 +14,35 @@ Words wrap; "\\n" forces a new line.
 """
 import json
 import os
+import re
 import struct
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import glyphmap  # noqa: E402
+
 FONT = json.load(open(os.path.join(HERE, "enfont.json"), encoding="utf-8"))
+# Anything else (button icons written {Circle} {Cross} {L} ..., or any character of the game's own font)
+# uses the game's own full-width glyph.
+GAME = {}
+for _i, _t in enumerate(glyphmap.load()):
+    if _t and not _t.startswith("{?") and _t != "{box}":
+        GAME.setdefault(_t, _i)
+TOKEN = re.compile(r"\{[A-Za-z0-9]+\}|.", re.S)
+
+
+def tokens(text):
+    return TOKEN.findall(text)
+
+
+def info(tok):
+    """(glyph or None, width in pixels) of one character or {icon}."""
+    if tok in FONT:
+        return FONT[tok]["glyph"], FONT[tok]["width"]
+    if tok in GAME:
+        return GAME[tok], 18
+    return FONT["?"]["glyph"], FONT["?"]["width"]
 CONST = (0x21411A40, 0x20070806, 6, 0)
 UNIT = 16
 LINE_Y = 0x90
@@ -27,7 +52,7 @@ MAX_X = 0x120 * 19
 
 
 def width(text):
-    return sum(FONT.get(c, FONT["?"])["width"] for c in text)
+    return sum(info(t)[1] for t in tokens(text))
 
 
 def wrap(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X):
@@ -47,17 +72,23 @@ def wrap(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X):
     return lines
 
 
-def records(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X, y0=0):
+def records(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X, y0=0, squeeze=None, scale=1.0):
+    """SQUEEZE = right edge: a line wider than that is narrowed to fit (letters drawn narrower: the record's
+    screen width is smaller than its texture width). SCALE narrows every line by that factor."""
     out = bytearray()
     for n, (x, line) in enumerate(wrap(text, first_x, indent, max_x)):
         y = y0 + n * LINE_Y
         first = True
-        for c in line:
-            t = FONT.get(c, FONT["?"])
-            w = t["width"] * UNIT
-            if t["glyph"] is not None:
+        f = scale
+        if squeeze is not None and x + width(line) * UNIT * f > squeeze:
+            f = (squeeze - x) / (width(line) * UNIT)
+        for tok in tokens(line):
+            glyph, px = info(tok)
+            tw = px * UNIT
+            w = int(tw * f)
+            if glyph is not None:
                 flags = 0x10 if (first and n) else 0
-                out += struct.pack("<20I", flags, t["glyph"] * 180, 0, 0, w, 0x120, 0, 0, *CONST,
+                out += struct.pack("<20I", flags, glyph * 180, 0, 0, min(tw, 0x120), 0x120, 0, 0, *CONST,
                                    x, y, 0, 1, x + w, y + LINE_Y, 0, 1)
                 first = False
             x += w

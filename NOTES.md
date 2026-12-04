@@ -163,3 +163,18 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - Checked: test disc with the font + Dessler's first line in English (appended, file grown 71 -> 74 sectors and
   moved): the line shows in the box, wraps over 3 lines, Japanese lines before/after unchanged
   (captures/m3/m3_line.png).
+
+## Build and dialogue log (milestone 5, 2026-12-04)
+- tools/catalog.py -> work/catalog.json: every font-letter message by sub-file (names used by several
+  sub-files, e.g. dat/dummy.dat, are written name@sector), its layout, its offset-table word, its key (first
+  place its Japanese text appears) and, in story scenes, its speaker (script: 0B 00 82 00 line, 0B 00 87 00
+  name; table address in "28 02 vv 00 table"). 2,717 of 2,905 scene lines have a known speaker.
+- The dialogue box holds 5 lines (checked with a 5-line English line). Dialogue rows wrap at 0x120*19.
+- Chapter files aNN_m / dNN_m: chapter-end menu ("演出の全スキップが選択されました", 次に移る, 全セリフを読む,
+  艦隊編成に移る) and the dialogue log: each scene line again, cut into one-row pieces (x 0x120, up to 0x2400),
+  after a name piece without colon. tools/logmap.py links pieces to scene lines (1,569 of ~1,780; a00: all).
+  The build pours each speaker block's English into its pieces and narrows a block evenly (down to 75%) when
+  it has too few pieces (record screen width < texture width = narrower letters, checked readable).
+- tools/jump.py can open a chapter file too (scena entry 0 pointed at it): a00_m shows the chapter-end menu.
+- English text may use the game's own glyphs: {Circle} {Cross} {L} ... and any character of the font.
+- Picture text still Japanese in the prologue: the character name captions (通信長 相原 義一 ...).

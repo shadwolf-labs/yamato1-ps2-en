@@ -69,9 +69,55 @@ def plan(m, name_x, en):
     return first, indent, max_x, y0, step
 
 
-def translate_file(data, msgs, en, report):
+def log_rows(logmap, msgs, en):
+    """English for the dialogue-log pieces of a chapter file (tools/logmap.py). The log shows a speaker's
+    lines as one-row pieces; each scene line's English is wrapped to the log's row width and the rows of all
+    lines of one speaker block are poured into that block's pieces in order (spare pieces at the end left
+    empty; if a block has too few pieces, its last piece takes the rest, narrowed to fit). Names lose the
+    colon. Returns {piece offset: text}."""
+    if not logmap:
+        return {}
+    by_off = {m["off"]: m for m in msgs}
+    width = max(l[1] for m in msgs for l in m["lines"])
+    out = {}
+    for off, key in logmap["names"].items():
+        if key in en:
+            out[off] = (en[key].rstrip(":"), 1.0)
+    group_of = {}
+    for offs, key in logmap["rows"]:
+        for o in offs:
+            group_of[o] = (tuple(offs), key)
+    blocks, cur = [], []
+    for m in msgs:          # file order = display order; a name piece starts a new block
+        if m["off"] in logmap["names"]:
+            blocks.append(cur)
+            cur = []
+        elif m["off"] in group_of and group_of[m["off"]] not in cur:
+            cur.append(group_of[m["off"]])
+    blocks.append(cur)
+    for block in blocks:
+        if not block or not all(k in en for _, k in block):
+            continue
+        pieces = [o for offs, _ in block for o in offs]
+        x0 = by_off[pieces[0]]["lines"][0][0]
+        for f in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75):   # too few pieces: narrow the whole block evenly
+            rows = []
+            for _, key in block:
+                rows += [t for _, t in entext.wrap(en[key].replace("\n", " "), x0, x0, x0 + (width - x0) / f)]
+            if len(rows) <= len(pieces):
+                break
+        if len(rows) > len(pieces):
+            rows[len(pieces) - 1:] = [" ".join(rows[len(pieces) - 1:])]
+        rows += [""] * (len(pieces) - len(rows))
+        for off, t in zip(pieces, rows):
+            out[off] = (t, f)
+    return out
+
+
+def translate_file(data, msgs, en, report, logmap=None):
     """Append English for translated messages of one sub-file; returns new bytes or None if unchanged."""
-    todo = [m for m in msgs if m["key"] in en]
+    inst = log_rows(logmap, msgs, en)
+    todo = [m for m in msgs if m["key"] in en or m["off"] in inst]
     if not todo:
         return None
     # dialogue start positions: Japanese name width -> English name width (widest English name of that width)
@@ -87,11 +133,19 @@ def translate_file(data, msgs, en, report):
         if m["ptr"] is None:
             report["no pointer"].append("%s(%s)" % (m["key"], m["off"]))
             continue
-        first, indent, max_x, y0, step = plan(m, name_x, en)
-        rec = records(en[m["key"]], first, indent, max_x, y0, step)
-        nlines = len(entext.wrap(en[m["key"]], first, indent, max_x))
-        if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
-            report["too many lines"].append("%s (%d)" % (m["key"], nlines))
+        if m["off"] in inst:    # a dialogue-log row: one line, as placed
+            x0, y0 = m["lines"][0][0], m["lines"][0][2]
+            right = max(l[1] for mm in msgs for l in mm["lines"])
+            text, f = inst[m["off"]]
+            rec = records(text, x0, x0, 1 << 20, y0, entext.LINE_Y, squeeze=right, scale=f)
+            if (entext.width(text) * entext.UNIT * f + x0 > right) or f < 0.85:
+                report["log row narrowed a lot"].append("%s(%s)" % (m["key"], m["off"]))
+        else:
+            first, indent, max_x, y0, step = plan(m, name_x, en)
+            rec = records(en[m["key"]], first, indent, max_x, y0, step)
+            nlines = len(entext.wrap(en[m["key"]], first, indent, max_x))
+            if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
+                report["too many lines"].append("%s (%d)" % (m["key"], nlines))
         if rec not in placed:
             placed[rec] = end
             data[end:end + len(rec)] = rec
@@ -100,11 +154,11 @@ def translate_file(data, msgs, en, report):
     return bytes(data)
 
 
-def records(text, first, indent, max_x, y0, step):
+def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0):
     old = entext.LINE_Y
     entext.LINE_Y = step
     try:
-        return entext.records(text, first, indent, max_x, y0)
+        return entext.records(text, first, indent, max_x, y0, squeeze, scale)
     finally:
         entext.LINE_Y = old
 
@@ -115,10 +169,11 @@ def build(out, jump=None, files_only=False):
     a = Archives()
     font = open(os.path.join(ROOT, "work", "fonto00_en.fnt"), "rb").read()
     a.replace("vrm/fonto00.fnt", font)
-    report = {"no pointer": [], "too many lines": []}
+    report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": []}
+    logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
     changed = 0
     for name, f in cat["files"].items():
-        new = translate_file(a.read(name), f["messages"], en, report)
+        new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name))
         if new is not None:
             a.replace(name, new)
             changed += 1

@@ -2,7 +2,6 @@
  "_scene": "Prologue (a00): Dessler's fleet leaves for Gamilas; on Earth the crew leave hospital, Operation Thunder King is briefed, the Hill of Heroes, the new recruits board and the Yamato sets out.",
  "a00_00_s:4afd0": "Skip All",
  "a00_00_s:4b170": "Skip",
-
  "a00_02_h:8d70": "Dessler:",
  "a00_02_h:8f10": "Soldiers:",
  "a00_02_h:90b0": "Men... It has been more than two years since we left the great planet Gamilas.",
@@ -15,7 +14,6 @@
  "a00_02_h:e210": "I thank you for all your hardships so far, and I expect even greater loyalty from you!!",
  "a00_02_h:ea90": "Hurrah!!",
  "a00_02_h:ec30": "Set course for Gamilas!!",
-
  "a00_04_h:16310": "Aihara:",
  "a00_04_h:16410": "Nambu:",
  "a00_04_h:16510": "Ota:",
@@ -65,7 +63,6 @@
  "a00_04_h:27f80": "So another fight is about to begin...",
  "a00_04_h:28490": "Hmmm...",
  "a00_04_h:28720": "(Kodai...)",
-
  "a00_05_h:ac10": "Official:",
  "a00_05_h:ae10": "Sanada:",
  "a00_05_h:b010": "Op. Thunder King:",
@@ -90,7 +87,6 @@
  "a00_05_h:16130": "Punishes, huh...",
  "a00_05_h:16370": "Oh, the meeting's finally over!!",
  "a00_05_h:16830": "Come on, the Chief Engineer and Kato and the others are waiting!! Let's go... to the Hill of Heroes!!",
-
  "a00_06_h:dae0": "Tokugawa:",
  "a00_06_h:dd90": "Dad... I graduated from the Academy...",
  "a00_06_h:e2f0": "And you are?",
@@ -107,10 +103,8 @@
  "a00_06_h:130d0": "We will never forget you...",
  "a00_06_h:13860": "We swear to go on protecting forever this peace that we won through your precious sacrifice.",
  "a00_06_h:147c0": "...To the spirits of the warriors of the Space Battleship Yamato... A moment of silence.",
-
  "a00_07_h:5d20": "(Teresa...)",
  "a00_07_h:5f60": "...The moment of silence is over. Salute!!",
-
  "a00_09_h:b390": "Yamazaki:",
  "a00_09_h:b590": "Yamamoto:",
  "a00_09_h:b740": "Wow... They've fixed her up beautifully.",
@@ -141,10 +135,8 @@
  "a00_09_h:13b70": "Don't worry. I'm all right.",
  "a00_09_h:13fe0": "Getting on the Yamato and fighting on like this is the best way to honor the ones who died.",
  "a00_09_h:14c20": "Oops, the new recruits will be here soon... I'd better go. Well then, time to whip them into shape as leader of the Cosmo Tiger squadron!!",
-
  "a00_10_h:2140": "I see... The new crew will be here soon, eh?",
  "a00_10_h:29c0": "It reminds me of Kodai and the others back then...",
-
  "a00_11_h:cdc0": "Kitano:",
  "a00_11_h:d2c0": "Kitano & Tokugawa:",
  "a00_11_h:d4b0": "Oh, here they come already.",
@@ -171,7 +163,6 @@
  "a00_11_h:16b60": "Then I'd better drill him hard before he gets promoted out of my reach.",
  "a00_11_h:177a0": "Don't overdo it, Shima.",
  "a00_11_h:17ad0": "Ha ha, just kidding.",
-
  "a00_12_h:9a60": "Sakamoto:",
  "a00_12_h:9b60": "Shiina:",
  "a00_12_h:9c60": "Recruits:",
@@ -196,7 +187,6 @@
  "a00_12_h:11b30": "Yes.",
  "a00_12_h:11c30": "We'll see how long that spirit lasts.",
  "a00_12_h:12230": "All right, everyone to your posts!! I'm going to drill you hard!!",
-
  "a00_13_h:5d30": "Kitano, ready.",
  "a00_13_h:60b0": "Tasuke Tokugawa and the engine crew, ready!!",
  "a00_13_h:65c0": "Good... New crewmen, listen well. The Yamato departs immediately.",
@@ -205,7 +195,6 @@
  "a00_13_h:8850": "As I think you all know, the remnant fleet of the White Comet Empire is gathering in the Saturn sphere, and Planet 11 has become a major enemy supply base.",
  "a00_13_h:9c10": "So until we reach Jupiter, training will be just like real combat. It's to make fine space warriors of you, as soon as we possibly can.",
  "a00_13_h:ac60": "Prepare to launch!! All hands, to your posts!!",
-
  "a00_14_h:8620": "Launching right away... and straight into combat... It's going to be a tough voyage.",
  "a00_14_h:8f40": "What are you saying, Navigator?",
  "a00_14_h:93b0": "It was the same for you when you were first assigned to the Yamato.",
@@ -220,5 +209,11 @@
  "a00_14_h:cec0": "...Kitano, relax.",
  "a00_14_h:d1f0": "Y... yes, sir?",
  "a00_14_h:d3e0": "Loosen up your shoulders.",
- "a00_14_h:d710": "Y-yes, sir!! A-auxiliary engine pressure rising!! Thirty seconds to start-up!!"
+ "a00_14_h:d710": "Y-yes, sir!! A-auxiliary engine pressure rising!! Thirty seconds to start-up!!",
+ "a00_m:b350": "You chose to skip all scenes.",
+ "a00_m:b860": "Go to Fleet Organization",
+ "a00_m:baa0": "Read All Dialogue",
+ "a00_m:bce0": "{Circle} Select",
+ "a00_m:be30": "{Circle} Exit",
+ "a00_m:bf80": "Next"
 }
