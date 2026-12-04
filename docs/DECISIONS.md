@@ -58,3 +58,14 @@ Reverse: drop `captions.apply(a)` from tools/build.py, or edit PICTURES in tools
 ## 2026-12-04 Place-name cards (uen/area_*.vrm) left as they are for now
 They already carry the game's own English line under the Japanese (e.g. "Jupiter IV 'Callisto' Orbit").
 Replacing the Japanese line too is possible later; noted in progress.md for the user.
+
+## 2026-12-04 Battle message containers (dat/spaNN, spdNN) held back
+Each is ~6.7 MB and holds the same ~2,200 battle messages; their tables hold offsets from three blocks
+inside the file (found by tools/catalog.relative_tables). English text is appended at the end of the
+sub-file, which would add several MB per file: it only works if the game loads the whole file and has the
+memory for it. Until a memory check shows how these files are loaded, tools/build.py skips them (battle
+text stays Japanese). Reverse: delete the `dat/sp[ad]` skip in build().
+
+## 2026-12-04 Teresa, General Domel (Japanese names)
+The user chose Japanese names, so テレサ = Teresa and ドメル = Domel (not the dub's Trelaina / Lysis).
+Reverse: replace the names in script/en and docs/GLOSSARY.md.

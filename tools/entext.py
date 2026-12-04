@@ -72,16 +72,22 @@ def wrap(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X):
     return lines
 
 
-def records(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X, y0=0, squeeze=None, scale=1.0):
+def records(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X, y0=0, squeeze=None, scale=1.0, center=None):
     """SQUEEZE = right edge: a line wider than that is narrowed to fit (letters drawn narrower: the record's
-    screen width is smaller than its texture width). SCALE narrows every line by that factor."""
+    screen width is smaller than its texture width). SCALE narrows every line by that factor.
+    CENTER = (left, right): every line is wrapped to that width and centred in it (menus whose Japanese
+    lines are centred)."""
     out = bytearray()
+    if center:
+        first_x, indent, max_x = center[0], center[0], center[1]
     for n, (x, line) in enumerate(wrap(text, first_x, indent, max_x)):
         y = y0 + n * LINE_Y
         first = True
         f = scale
         if squeeze is not None and x + width(line) * UNIT * f > squeeze:
             f = (squeeze - x) / (width(line) * UNIT)
+        if center:
+            x = center[0] + (center[1] - center[0] - int(width(line) * UNIT * f)) // 2
         for tok in tokens(line):
             glyph, px = info(tok)
             tw = px * UNIT

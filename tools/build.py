@@ -144,8 +144,17 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
                 report["log row narrowed a lot"].append("%s(%s)" % (m["key"], m["off"]))
         else:
             first, indent, max_x, y0, step = plan(m, name_x, en, scene)
-            rec = records(en[m["key"]], first, indent, max_x, y0, step)
-            wrapped = entext.wrap(en[m["key"]], first, indent, max_x)
+            center = None if scene else centred(m["lines"])
+            if center:
+                first, indent, max_x = center[0], center[0], center[1]
+            parts = en[m["key"]].split("\n")
+            if not scene and not center and len(parts) == len(m["lines"]) > 1:
+                # hand-broken menu text, one English line per Japanese line: each starts where its
+                # Japanese line did (quiz answers, lists), narrowed if wider than the message
+                rec, wrapped = per_line(parts, m["lines"], max_x, y0, step)
+            else:
+                rec = records(en[m["key"]], first, indent, max_x, y0, step, center=center)
+                wrapped = entext.wrap(en[m["key"]], first, indent, max_x)
             nlines = len(wrapped)
             if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
                 report["too many lines"].append("%s (%d)" % (m["key"], nlines))
@@ -164,11 +173,33 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
     return bytes(data)
 
 
-def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0):
+def per_line(parts, lines, max_x, y0, step):
+    out, wrapped = b"", []
+    for i, (t, l) in enumerate(zip(parts, lines)):
+        r = bytearray(records(t, l[0], l[0], 1 << 20, y0 + i * step, step, squeeze=max_x)[:-16])
+        if i and r:
+            struct.pack_into("<I", r, 0, struct.unpack_from("<I", r, 0)[0] | 0x10)   # new line mark
+        out += r
+        wrapped.append((l[0], t))
+    return out + struct.pack("<I", 0xFFFFFFFF) + bytes(12), wrapped
+
+
+def centred(lines):
+    """(left, right) if the Japanese lines of a menu message are centred on one point (not all starting at
+    the same x), else None."""
+    if len(lines) < 2 or len({l[0] for l in lines}) == 1:
+        return None
+    mids = [(l[0] + l[1]) / 2 for l in lines]
+    if max(mids) - min(mids) > 0x120:
+        return None
+    return min(l[0] for l in lines), max(l[1] for l in lines)
+
+
+def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
     old = entext.LINE_Y
     entext.LINE_Y = step
     try:
-        return entext.records(text, first, indent, max_x, y0, squeeze, scale)
+        return entext.records(text, first, indent, max_x, y0, squeeze, scale, center)
     finally:
         entext.LINE_Y = old
 
