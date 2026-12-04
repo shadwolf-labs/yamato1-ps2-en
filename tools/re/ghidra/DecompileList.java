@@ -17,7 +17,12 @@ public class DecompileList extends GhidraScript {
         DecompInterface di = new DecompInterface();
         di.openProgram(currentProgram);
         for (int i = 1; i < args.length; i++) {
-            Function f = getFunctionAt(toAddr(Long.parseLong(args[i].replace("0x", ""), 16)));
+            ghidra.program.model.address.Address a = toAddr(Long.parseLong(args[i].replace("0x", ""), 16));
+            Function f = getFunctionAt(a);
+            if (f == null) {  // reached only through a pointer table: make the function first
+                disassemble(a);
+                f = createFunction(a, null);
+            }
             if (f == null) {
                 println("no function at " + args[i]);
                 continue;

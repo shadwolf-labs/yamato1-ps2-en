@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""
+Scene jumps for reviews (test discs only, never the release).
+
+The game has a developers' scene player, DATA00 dat/scena.dat: it sets script variable 0x8B to 0, then loads
+entry [0x8B] of its table of 430 scenes (+0x60 offsets -> 28-byte entries "(11<<24|count), sector, name") and
+plays it. A jump disc:
+  - points the title screen's entry in the boot script (dat/system.dat +0x190, "dat/title.dat") at
+    scena.dat, so after the opening movie (Start skips it) the game goes straight to the scene;
+  - sets scena.dat's starting value (+0x08) to the scene's number.
+
+  python -X utf8 -I tools/jump.py list                        scene numbers and names
+  python -X utf8 -I tools/jump.py OUT.iso SCENE [DISC/PATH=LOCALFILE ...]
+      SCENE = number or name (a04_09_s); extra files (e.g. from a translated build) are applied first.
+  from jump import apply; apply(archives, scene)               inside a build (tools/archive.Archives)
+"""
+import os
+import struct
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "ps2"))
+from archive import Archives, ROOT  # noqa: E402
+
+SCENA = (0, 1203, 11)        # archive, sector, count of dat/scena.dat
+TITLE_REF = 0x190            # in dat/system.dat: "count, sector, dat/title.dat"
+
+
+def scenes(arch=None):
+    a = arch or Archives()
+    sc = a.read("dat/scena.dat")
+    first = struct.unpack_from("<I", sc, 0x60)[0]
+    out = []
+    for i in range((first - 0x60) // 4):
+        o = struct.unpack_from("<I", sc, 0x60 + 4 * i)[0]
+        out.append(sc[o + 8:o + 28].split(b"\0")[0].decode()[4:-4])
+    return out
+
+
+def apply(a, scene):
+    names = scenes(a)
+    idx = scene if isinstance(scene, int) else names.index(scene)
+    sysd = bytearray(a.read("dat/system.dat"))
+    assert sysd[TITLE_REF + 8:TITLE_REF + 21] == b"dat/title.dat", "system.dat layout changed"
+    struct.pack_into("<II", sysd, TITLE_REF, SCENA[2], SCENA[1])
+    sc = bytearray(a.read("dat/scena.dat"))
+    assert sc[4:8] == bytes.fromhex("0b008b00"), "scena.dat layout changed"
+    struct.pack_into("<i", sc, 8, idx)
+    a.replace("dat/system.dat", bytes(sysd))
+    a.replace("dat/scena.dat", bytes(sc))
+    return idx, names[idx]
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    if argv[0] == "list":
+        for i, n in enumerate(scenes()):
+            print(i, n)
+        return 0
+    import isopatch
+    out, scene = argv[0], argv[1]
+    a = Archives()
+    extra = {}
+    for arg in argv[2:]:
+        p, _, local = arg.partition("=")
+        extra[p] = local
+    for p, local in extra.items():     # a translated build's archives replace the originals
+        tag = os.path.basename(p).split(".")[0]
+        a.data[tag] = bytearray(open(local, "rb").read())
+        a.dirty.add(tag)
+    idx, name = apply(a, int(scene) if scene.isdigit() else scene)
+    files = a.save(os.path.join(os.path.dirname(os.path.abspath(out)), "jump_files"))
+    files.update({p: l for p, l in extra.items() if p not in files})
+    reps = {p: open(l, "rb").read() for p, l in files.items()}
+    isopatch.build(os.path.join(ROOT, "Uchuu Senkan Yamato Iscandar he no Tsuioku.iso"), out, reps)
+    print("jump to scene %d (%s) -> %s" % (idx, name, out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -118,7 +118,26 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   out black at 1313x833: cause unknown; if a state misbehaves, make a fresh one.
 - Timing of a scripted run varies by a few seconds between runs.
 
-## Scene dispatcher (lead for review jumps, 2026-12-03)
+## Script language and scene jumps (milestone 4, 2026-12-04)
+- Scripts: 4-byte-aligned instructions, byte 0 = opcode, handler table at $192400 (48 entries), called by
+  $15AEE8 with (thread, instruction, local variables at $297220 + thread * $100). Byte 1 = sub-op. A signed
+  byte argument < 0 means "variable N" (0x80 | N). Known: 0B 00 vv 00 imm = var = imm (0B 0B..: globals at
+  $2A7420); 0C = compare and jump (0C 00 vv cc imm target); 05 00 = goto, 05 01 = call, 05 02 = return;
+  10 00 vv 00 off = load the file whose entry is at script+off into slot var; 10 01 vv ii table = same from a
+  table indexed by var ii; 1E 01 vv 00 mode = run the loaded script in slot var. Handlers decompiled with
+  tools/re/ghidra_decompile.bat into out/ghidra/fn.
+- Boot script DATA00 dat/system.dat (sector 0, referenced by the program): calls the memory-card check
+  (mstart.dat), logo, opening movie, then the title (entry at +0x190 = title.dat).
+- DATA00 dat/scena.dat = developers' scene player: var 0x8B = 0 (+0x04, value at +0x08), then plays entry
+  [0x8B] of its 470-entry table (+0x60). Every story scene file except the 18 chapter files (_m) is in it.
+- A hidden developers' menu exists (unreferenced DATA00 sector 1142: space battle / melee / cutscenes / model
+  viewer, half-width katakana). Not needed.
+- tools/jump.py: test disc whose title entry points at scena.dat with the chosen scene number. Checked:
+  scenes 2 (a00_02_h, Dessler) and 100 (a04_09_s, Talan) open right after the opening movie (Start skips it);
+  the scene repeats when it ends. Pointing mstart.dat instead gave a black screen (the card check is needed).
+- docs/scenes.md has the jump number of every scene.
+
+## Scene dispatcher (first notes, 2026-12-03; superseded above)
 - DATA00 dat/scena.dat (sector 1203, 11 sectors, used size 0x5030) is a script that loads and runs one scene:
   it sets/tests script variable 0x8B, then `10 01 8A 8B <table>` picks an entry from the offset table at +0x60
   (430 offsets -> 28-byte entries `(11 << 24 | count), sector, name`, from +0x7B8): 0 = a00_00_s, 2 = a00_02_h,
