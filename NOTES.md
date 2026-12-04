@@ -117,3 +117,12 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   (also mid-speech) gave only black screenshots when loaded right after boot, and one run's screenshots came
   out black at 1313x833: cause unknown; if a state misbehaves, make a fresh one.
 - Timing of a scripted run varies by a few seconds between runs.
+
+## Scene dispatcher (lead for review jumps, 2026-12-03)
+- DATA00 dat/scena.dat (sector 1203, 11 sectors, used size 0x5030) is a script that loads and runs one scene:
+  it sets/tests script variable 0x8B, then `10 01 8A 8B <table>` picks an entry from the offset table at +0x60
+  (430 offsets -> 28-byte entries `(11 << 24 | count), sector, name`, from +0x7B8): 0 = a00_00_s, 2 = a00_02_h,
+  100 = a04_09_s, 200 = a10_07_s, 300 = d02_04_f, 400 = r00_162 ... and `1E 01 8A 00 0E` loads and runs it.
+  Same command style as the PS1 chapter controllers (`10 00 9E 00 ENTRY`, `1D 02 9E 00`, `0E 00 00 00 MODE`).
+- Plan for jumps: find where script variables live in memory (PINE), then set the scene number before scena.dat
+  reads it (a memory poke: no disc change), or patch the default on test discs only.
