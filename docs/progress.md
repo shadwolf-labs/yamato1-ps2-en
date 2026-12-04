@@ -1,5 +1,36 @@
 # Progress
 
+## 2026-12-04 (later in the night) - words in pictures (milestone 8)
+
+**Finished**
+- Picture words, drawn by tools/picwords.py from script/pictures/*.tsv: fleet screen, results screen,
+  production screen, save/load screens, battle menus and status windows, extras menu, game over.
+- Mission-order banners for all 17 battles (tools/banners.py).
+- Story narration cards: all 20 transcribed, translated and redrawn (tools/cards.py).
+- Checked in PCSX2: fleet screen tabs and labels, load screen, battle options, route/rotate/pursue discs,
+  a mission banner, a story card (captures/m8/ssheet.png, s5z.png), extras menu + voice cast + movie
+  list (captures/m8/osheet.png, osheet2.png).
+
+**Learned**
+- A story card's two halves need their border pixels copied from the neighbour, or a dotted seam shows.
+- The game drops ~7 px where a banner line is cut in two: the English is cut at a word space.
+- tools/jump.py screen:NAME opens any menu screen directly (works for extras, not for game over).
+
+**Not yet seen in game** (drawn, reasonable guesses): results screen, production screen, battle main menu,
+save slot list (no memory card in the test copy), game over ("MISSION FAILED").
+
+**Still Japanese**
+- Tutorial manual pages (tuto00-09, colour pictures), story recap pictures (arasua00-09), and a few
+  picture groups not yet checked (hm*, se/sf/sg, engu, ebs, epe, trp, c*).
+- 7 lines per battle file without a pointer.
+
+**Next step**: recap pictures (arasua), then tutorial pages, then the unchecked picture groups.
+
+**Needs the user** (nothing blocking)
+- Disk space ran out tonight (C: was full). I deleted only the three jump discs I'd made in the last hour
+  (test_o/test_g/test_j, rebuilt in a minute when needed). The older test discs test_a01.iso, test_cap.iso,
+  test_ui2.iso (~11 GB) can go if you agree. C: now has ~11 GB free.
+
 ## 2026-12-04 (overnight) - whole story, menus, fleet screen and battle text in English
 
 **Finished**
