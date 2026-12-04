@@ -51,7 +51,31 @@ Ichiba", 持田 郁也 "Ikuya Mochida", 田中 唯己郎 "Iyoshiro Tanaka", 吉�
 "Etsuki Sawada", 金 昊秀 "Kim Ho-su", 末長 敦亮 "Atsusuke Suenaga", 佐藤 雅将 "Masayuki Sato", スタジオ九魔
 "Studio Kuma", カムカムキャット "Kamukamu Cat", (株)亀 "Kame Co.". Fixes go in script/credits.json.
 
-**Next step**: back to the plan (milestone 11: in-game voice check; 12: whole-game checks).
+## 2026-12-04 (morning) - voice check (milestone 11), first part
+
+**Finished**
+- Found how the game plays voices (script command 0x63) and listed every clip each scene and battle uses
+  (NOTES.md "Voice clips"). Story and chapter scenes: every voice belongs to a dialogue line, so it is
+  shown as text (now English). Nothing to add there.
+- Battle "comm report voices" (2,215 clips, 74 kinds of event, one clip per commander): reports such as
+  "new enemy on radar", "in firing range", damage and "ship lost" are also battle-log messages (text). But
+  the spoken orders (formation changes, turns, "engines full ahead", "charge the Wave-Motion Gun",
+  "attack!") have no text anywhere in the game: they need subtitles.
+- All battle clips transcribed (work/audio/ecat/*.srt) and grouped by event (work/audio/ecat/events.txt).
+- Tools: run.py can now take a screenshot each time a voice starts (watch step); jump.py can start an
+  unnamed script.
+
+**Plan for battle subtitles (not built yet)**: when a battle voice starts, build an English message, load
+its letters into the game's letter cache and show it in the help line at the bottom of the battle screen;
+put the help line back when the voice ends. Hooks: the voice-start calls and the end of each frame.
+
+**Didn't work / blocked**: testing needs a real battle with radio reports. The training battle has none, the
+chapter jump loops back to its menu, and the hidden developers' menu (DATA00 sector 1142) started the new-
+game prologue instead. Next idea: find the script variable that picks the battle and set it on the jump
+disc, or play past the training.
+
+**For you (no decision needed yet)**: the battle radio voices can be turned off in the battle Options
+("Comm Report Voices"); subtitles would follow that switch.
 
 ## 2026-12-04 (later in the night) - words in pictures (milestone 8)
 

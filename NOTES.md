@@ -319,3 +319,28 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   0/0/480 before the bar boxes). MAXG raised to 640 (the roll shows up to ~500 letters).
 - A text piece must stay under ~384 px when it starts at x 640: letters past screen x 1023 wrap to the left
   (x is masked to 11 bits); credit_items splits longer pieces.
+
+## Voice clips: who plays them (milestone 11, 2026-12-04)
+- 25 voice files (file table numbers 25-49: F00 E00-E03 A00-A13 D00-D03 N00 R00), 5,166 clips (split with
+  tools/voice_split.py into work/audio/vall). A clip starts on a sector boundary: start sector =
+  ceil(split offset / 2048) (the splitter's offsets end at the previous clip's last frame).
+- Script command 0x63 (handler $160A98): 63 00 file idx | table offset  -> starts clip table[idx] =
+  (sector, sector count) of the file via $1609C8 (refuses when a voice is playing, DAT_005f8dc8 != 0, or the
+  clip is under 4 sectors: the 3-sector entries are silent placeholders). 63 03 file idx j | 0 | offset = the
+  same from a table of tables. Bytes < 0 are script variables.
+- Story scenes: each scene has one clip table; variable 0x1C (the clip number) goes up by one per voiced line
+  and 0x1D holds the file, so every story voice belongs to a dialogue line (text on screen). Checked by
+  table: all story files' clips are listed in scene tables except a few dozen leftovers (mostly where a scene's
+  table entries start inside a split clip). work/voicescan.py.
+- Battle voices ("comm report voices", switchable in the battle Options): E00-E03, 2,215 clips, played by
+  dat/sbattle.dat with 63 03: base = file +0xEA0, offsets at +0xFCC (74 events), each event a list of
+  (sector, count), one per speaker slot (32 for most events). work/btable.py resolves every entry to a clip.
+  Only ~1 in 10 has a matching battle message (damage reports, ship lost); the rest (formation orders,
+  turns, "enemy sunk!", weapon use, development finished) have no text anywhere in the game.
+- Help line in the training battle: a message object at $2019A0 whose message pointer is $201AD4 (+0x134).
+  Pointing it at another message shows that message at once, but its letters must first be loaded into the
+  144-cell letter cache ($148250 per record: refcount + upload packet into the frame's packet list;
+  $1484F8 releases). Message objects come from a pool ($1481E8), so the address may differ in other battles.
+- Main loops (frame end): $104440, $1045A4, $15B6FC are `jal FlushCache` right after the frame's END tag
+  is written (delay slot) - a place to run per-frame code that may still append packets.
+- Training battle: no comm report voices (only tutorial dialogue from A01, shown as text).
