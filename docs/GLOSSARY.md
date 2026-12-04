@@ -86,3 +86,32 @@ How one character addresses another follows the Japanese and is not made uniform
 "Dr. Sado"; 艦長 → "Captain"; 兄さん → "brother"; デスラー総統 → "Leader Dessler". Where Japanese uses a
 name in place of "you", the English may say "you". The Japanese script has no nicknames for the crew; any
 added later in a fix should be kept only if the Japanese has them.
+
+## Names new in this game (PS2 game 1)
+| Japanese | English |
+|---|---|
+| タラン / デーダー / メルダーズ | Taran / Deder / Meldarz |
+| 聖総統 | the Holy Leader |
+| 総統 (Dessler) | Leader |
+| スターシア / 古代守 | Starsha / Mamoru Kodai |
+| 大山歳郎 (トチロー) | Toshiro Oyama ("Tochiro") |
+| 徳川太助 | Tasuke Tokugawa (new engineer; "Tokugawa" in dialogue) |
+| 山崎 | Yamazaki (Chief Engineer) |
+| 山南 | Commander Yamanami |
+| 北野 | Kitano |
+| 長官 | the Commander (EDF) |
+| クーギス / ルーギス | Kugis / Rugis (Dark Nebula brothers at Betelgeuse) |
+| 新人機関員 | Rookie Engineer |
+| ガミラス兵 / 残党兵 / 残党士官 | Gamilas Soldier / Remnant Soldier / Remnant Officer |
+| ハーゲル | Hagel (super-mass capture ship) |
+| ゆきかぜ・改 | Yukikaze Kai |
+| 超ワープ実験デバイス (HWVED) | hyper-warp experimental device |
+| 雷王作戦 | Operation Thunder King |
+| 遊星爆弾 | planet bomb |
+| イスカンダリウム / ガミラシウム | Iscandarium / Gamilasium |
+| サンザー / マゼラン | Sanzar / Magellanic Cloud |
+| サファイア戦線 / ルビー戦線 | Sapphire Front / Ruby Front |
+| 七色星団 / オリオンα星 | Rainbow Star Cluster / Alpha Orionis (Betelgeuse) |
+| 技師長 | Science Officer (Sanada) |
+| テレサ / ドメル | Teresa / General Domel (Japanese names, per the user's choice) |
+| 山本 / 坂本 / 椎名 | Yamamoto / Sakamoto / Shiina (Cosmo Tiger pilots) |

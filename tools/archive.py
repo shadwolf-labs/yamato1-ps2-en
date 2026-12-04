@@ -85,14 +85,21 @@ class Archives:
         buf += padded
         buf[sec * SECTOR:(sec + cnt) * SECTOR] = bytes(cnt * SECTOR)
         self.dirty.add(tag)
+        # references to other files held inside this one moved with it
+        lo, hi, shift = sec * SECTOR, (sec + cnt) * SECTOR, (new_sec - sec) * SECTOR
+        for k, holders in self.refs.items():
+            for i, (holder, off) in enumerate(holders):
+                if holder == tag and lo <= off < hi:
+                    holders[i] = (holder, off + shift)
         for key in [k for k in self.refs if k[:3] == (arch, sec, cnt)]:   # every name for this span
-            for holder, off in self.refs.pop(key):
+            holders = self.refs.pop(key)
+            for holder, off in holders:
                 hb = self.blob(holder)
                 w0, s0 = struct.unpack_from("<II", hb, off)
                 assert (w0, s0) == ((arch << 24) | cnt, sec), (holder, hex(off))
                 struct.pack_into("<II", hb, off, (arch << 24) | need, new_sec)
                 self.dirty.add(holder)
-            self.refs[(arch, new_sec, need, key[3])] = []
+            self.refs[(arch, new_sec, need, key[3])] = holders    # kept: the file may move again
             spans = self.by_name[key[3]]
             spans.discard((arch, sec, cnt))
             spans.add((arch, new_sec, need))

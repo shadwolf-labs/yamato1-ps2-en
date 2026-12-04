@@ -90,6 +90,67 @@ def speakers(d, msgs):
                 sp.append(k)
 
 
+def relative_tables(sub, msgs):
+    """Messages whose table holds offsets from the start of a block inside the file (e.g. title.dat's
+    options menu: table word + 0x1C60 = message). Found from two neighbouring table words whose difference
+    equals the distance between two messages without a pointer; the best-supported bases are then tried
+    on the whole file: a run of 3+ consecutive words that all land on messages is a table. Where bases
+    compete for a word, the longer run wins, then the one whose messages lie nearer the table.
+    Sets m["ptr"] (first table word) and m["ptrs"] = [[hex word offset, hex base], ...]."""
+    missing = sorted((int(m["off"], 16), m) for m in msgs if m["ptr"] is None)
+    if len(missing) < 2:
+        return
+    n = len(sub) // 4
+    W = struct.unpack_from("<%dI" % n, sub, 0)
+    diffs = collections.defaultdict(list)
+    for i in range(n - 1):
+        d = (W[i + 1] - W[i]) & 0xFFFFFFFF
+        if 0 < d < 0x100000:
+            diffs[d].append(i)
+    bases = collections.Counter()
+    for (o1, _), (o2, _) in zip(missing, missing[1:]):
+        cand = diffs.get(o2 - o1, ())
+        if len(cand) > 256:     # a spacing seen everywhere (record sizes etc.) says nothing
+            continue
+        for i in cand:
+            base = o1 - W[i]
+            if 0 < base < o1:
+                bases[base] += 1
+    # a real table: at least three messages agree; chance matches in big files give thousands of weak bases
+    bases = [b for b, k in bases.most_common(16) if k >= 2]
+    if not bases:
+        return
+    by_off = {o: m for o, m in missing}
+    best = {}       # table word index -> (run length, base, message)
+    for base in bases:
+        # a table: a run of at least 3 consecutive words, each one (word + base) a message without a pointer
+        run = []
+        for i in range(n + 1):
+            m = by_off.get((W[i] + base) & 0xFFFFFFFF) if i < n else None
+            if m is not None and not (run and W[i] == W[i - 1]):   # repeated words (colours...) aren't a table
+                run.append((i, m))
+                continue
+            if len({id(mm) for _, mm in run}) >= 3:
+                # a real table sits beside its messages; a copy of the same layout elsewhere in the file
+                # lines up as well, but points far away
+                dist = sum(abs(W[j] + base - 4 * j) for j, _ in run) // len(run)
+                for j, mm in run:
+                    if (len(run), -dist) > best.get(j, (0, 0))[:2]:
+                        best[j] = (len(run), -dist, base, mm)
+            run = [(i, m)] if m is not None else []
+    # evenly spaced messages also line up under a base shifted by the spacing, over a shorter run: the
+    # longest run decides each word
+    won = collections.Counter(v[2] for v in best.values())
+    for j in sorted(best):
+        k, _, base, mm = best[j]
+        if won[base] < 5:       # a base left with a few words after the real tables took theirs: chance
+            continue
+        mm.setdefault("ptrs", []).append(["%x" % (j * 4), "%x" % base])
+    for _, m in missing:
+        if m.get("ptrs"):
+            m["ptr"] = m["ptrs"][0][0]
+
+
 def main():
     spans = load_spans()
     places = collections.Counter(n for a in spans for s, c, n in set(spans[a]))
@@ -132,8 +193,10 @@ def main():
                 hits = [p for p in hits if {struct.unpack_from("<I", sub, p + d)[0] for d in (-4, 4)} & offs]
             if len(hits) == 1:
                 m["ptr"] = "%x" % hits[0]
-            else:
-                bad[name] += 1
+        relative_tables(sub, f["messages"])
+        bad[name] += sum(1 for m in f["messages"] if m["ptr"] is None)
+        if not bad[name]:
+            del bad[name]
         speakers(sub, f["messages"])
     out = os.path.join(ROOT, "work", "catalog.json")
     json.dump({"files": files, "keys": keys}, open(out, "w", encoding="utf-8"), ensure_ascii=False)

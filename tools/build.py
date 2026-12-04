@@ -21,6 +21,7 @@ of the Japanese lines and the dialogue box (MAX_X).
 import glob
 import json
 import os
+import re
 import struct
 import sys
 
@@ -51,8 +52,9 @@ def is_name(m):
     return m["ja"].endswith("：") and len(m["lines"]) == 1 and m["lines"][0][0] == 0
 
 
-def plan(m, name_x, en):
-    """(first_x, indent, max_x, y0, line_step) for a message."""
+def plan(m, name_x, en, scene=True):
+    """(first_x, indent, max_x, y0, line_step) for a message. Story scenes wrap at the dialogue box; other
+    screens (menus, save/load...) at the widest Japanese line of the message."""
     lines = m["lines"]
     j0, y0 = lines[0][0], lines[0][2]
     step = (lines[1][2] - lines[0][2]) if len(lines) > 1 else entext.LINE_Y
@@ -65,7 +67,7 @@ def plan(m, name_x, en):
         indent = lines[1][0]
     else:
         indent = entext.INDENT if j0 > 0 else 0
-    max_x = max(max(l[1] for l in lines), entext.MAX_X)
+    max_x = max(max(l[1] for l in lines), entext.MAX_X if scene else 0)
     return first, indent, max_x, y0, step
 
 
@@ -114,7 +116,7 @@ def log_rows(logmap, msgs, en):
     return out
 
 
-def translate_file(data, msgs, en, report, logmap=None):
+def translate_file(data, msgs, en, report, logmap=None, scene=True):
     """Append English for translated messages of one sub-file; returns new bytes or None if unchanged."""
     inst = log_rows(logmap, msgs, en)
     todo = [m for m in msgs if m["key"] in en or m["off"] in inst]
@@ -141,16 +143,24 @@ def translate_file(data, msgs, en, report, logmap=None):
             if (entext.width(text) * entext.UNIT * f + x0 > right) or f < 0.85:
                 report["log row narrowed a lot"].append("%s(%s)" % (m["key"], m["off"]))
         else:
-            first, indent, max_x, y0, step = plan(m, name_x, en)
+            first, indent, max_x, y0, step = plan(m, name_x, en, scene)
             rec = records(en[m["key"]], first, indent, max_x, y0, step)
-            nlines = len(entext.wrap(en[m["key"]], first, indent, max_x))
+            wrapped = entext.wrap(en[m["key"]], first, indent, max_x)
+            nlines = len(wrapped)
             if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
                 report["too many lines"].append("%s (%d)" % (m["key"], nlines))
+            if not scene and (nlines > len(m["lines"]) or
+                              max(x + entext.width(t) * entext.UNIT for x, t in wrapped) > max_x):
+                report["menu text wider/longer than the Japanese"].append(m["key"])
         if rec not in placed:
             placed[rec] = end
             data[end:end + len(rec)] = rec
             end += len(rec)
-        struct.pack_into("<I", data, int(m["ptr"], 16), placed[rec])
+        if m.get("ptrs"):       # offsets from a block inside the file (tools/catalog.relative_tables)
+            for p, base in m["ptrs"]:
+                struct.pack_into("<I", data, int(p, 16), placed[rec] - int(base, 16))
+        else:
+            struct.pack_into("<I", data, int(m["ptr"], 16), placed[rec])
     return bytes(data)
 
 
@@ -173,11 +183,17 @@ def build(out, jump=None, files_only=False):
     import captions
     title.apply(a)
     captions.apply(a)
-    report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": []}
+    report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
+              "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
     changed = 0
     for name, f in cat["files"].items():
-        new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name))
+        if re.match(r"dat/sp[ad]\d\d\.dat", name):
+            # battle containers: ~6.7 MB each; English would grow them by MBs. Held back until a memory
+            # check shows how the game loads them (docs/DECISIONS.md)
+            continue
+        scene = re.match(r"dat/[ad]\d\d_", name) is not None
+        new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
         if new is not None:
             a.replace(name, new)
             changed += 1

@@ -17,3 +17,5 @@ devtools/
 __pycache__/
 *.pyc
 out/
+*_files/
+*.DAT
