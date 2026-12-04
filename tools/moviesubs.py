@@ -59,9 +59,11 @@ GH = 30             # glyph cell height in the font texture
 ADV_EXTRA = 0       # extra spacing between letters
 LINE = 24           # line step on screen
 BOTTOM = 404        # top of the last line's cell (frame buffer rows; the TV shows 16..463)
+BOTTOM_LB = 432     # same for 640 x 360 movies (picture rows 60..419): the bottom black bar
+BAR = (420, 464)    # rows of that bar cleared every frame (the movie never redraws it)
 WRAP = 576          # widest line
 CENTRE = 320
-MAXG = 200          # letters per subtitle
+MAXG = 400          # sprites (letters and boxes) per frame
 
 GAME_END = 0x605CC0 # end of the game's data (.bss end) = old heap start
 ORG = 0x605D00      # our block: the start-up code's clearing loop also writes the 16 bytes at GAME_END
@@ -131,10 +133,18 @@ def build_font():
         tex[v:v + GH, u:u + w] = img
         table[code] = (u, v, w, adv, xoff)
         u += w + 1
+    if u + 4 > FONT_W:
+        u, v = 0, v + GH
+    tex[v:v + 4, u:u + 4] = 4                  # solid black (index 4: black, opaque) for boxes
+    table[BOX_CODE] = (u + 1, v + 1, 0, 0, 0)
     return tex, table, v + GH
 
 
 # ---------------------------------------------------------------------------------------------- the text
+BIAS = 1024         # x coordinates are stored + BIAS (XYOFFSET_1 = BIAS): letters may scroll off the left
+BOX_CODE = 127      # glyph entry of a solid black block (black boxes)
+
+
 def seconds(t):
     if isinstance(t, (int, float)):
         return float(t)
@@ -156,42 +166,69 @@ def width(line, table):
     return sum(table[ord(c)][3] for c in line)
 
 
-def wrap(text, table):
+def wrap(text, table, limit=WRAP, max_lines=2):
     lines = []
     for para in clean(text).split("\n"):
         cur = ""
         for word in para.split():
             t = (cur + " " + word).strip()
-            if cur and width(t, table) > WRAP:
+            if cur and width(t, table) > limit:
                 lines.append(cur)
                 cur = word
             else:
                 cur = t
         lines.append(cur)
-    if len(lines) > 2:
-        raise SystemExit("moviesubs: more than 2 lines: %r" % text)
+    if len(lines) > max_lines:
+        raise SystemExit("moviesubs: more than %d lines: %r" % (max_lines, text))
     return lines
 
 
-def records(subs, table):
-    """One movie's list -> bytes: per subtitle u16 start, end, size, nlines; per line u16 x, y, n, chars
-    (padded to even); ends with start 0xFFFF."""
-    out = bytearray()
-    last = -1
-    for start, end, text in sorted(subs, key=lambda s: seconds(s[0])):
-        f0, f1 = int(round(seconds(start) * FPS)), int(round(seconds(end) * FPS))
-        assert f0 >= last and f1 > f0, (start, end, text)
-        last = f1
-        lines = wrap(text, table)
+def movie_height(name):
+    """640 x 480 movies fill the frame; 640 x 360 ones are drawn at rows 60..419 (black bars never redrawn)."""
+    path = os.path.join(HERE, "..", "work", "disc", "MOVIE", name + ".PSS")
+    d = open(path, "rb").read(1 << 16)
+    i = d.find(b"\x00\x00\x01\xb3")
+    return ((d[i + 5] & 15) << 8) | d[i + 6]
+
+
+def layout(item, table, letterbox):
+    """One subtitle -> (start frame, end frame, scroll, [("box", x0, y0, x1, y1) | ("text", x, y, line)])."""
+    start, end, text = item[:3]
+    opt = item[3] if len(item) > 3 else {}
+    f0, f1 = int(round(seconds(start) * FPS)), int(round(seconds(end) * FPS))
+    assert f1 > f0, item
+    parts = []
+    if "box" in opt:
+        parts.append(("box",) + tuple(opt["box"]))
+    lines = wrap(text, table, opt.get("wrap", WRAP), opt.get("lines", 2))
+    step = opt.get("line", LINE)
+    bottom = opt.get("y", BOTTOM_LB if letterbox else BOTTOM)
+    y = bottom - step * (len(lines) - 1)
+    for line in lines:
+        w = width(line, table)
+        x = opt["x"] if opt.get("align") == "left" else opt.get("x", CENTRE) - w // 2
+        parts.append(("text", x, y, line))
+        y += step
+    return f0, f1, opt.get("scroll", 0), parts
+
+
+def records(subs, table, letterbox):
+    """One movie's list -> bytes. Header (6 x u16): flags (1 = clear the bottom bar every frame), bar box
+    x0, y0, x1, y1, 0. Then per subtitle (6 x u16) start, end, size, parts, scroll (1/16 px per frame), 0, and
+    its parts: box = x0, y0, 0x8000, x1, y1; text = x, y, letters, letters (padded to even). x are + BIAS.
+    Ends with start 0xFFFF. Subtitles may overlap in time (all due ones are drawn)."""
+    out = bytearray(struct.pack("<6H", 1 if letterbox else 0, BIAS, BAR[0], BIAS + 640, BAR[1], 0))
+    items = sorted((layout(it, table, letterbox) for it in subs), key=lambda r: r[0])
+    for f0, f1, scroll, parts in items:
         body = bytearray()
-        y = BOTTOM - LINE * (len(lines) - 1)
-        for line in lines:
-            x = CENTRE - width(line, table) // 2
-            chars = line.encode("ascii")
-            body += struct.pack("<3H", x, y, len(chars)) + chars + (b"\0" if len(chars) % 2 else b"")
-            y += LINE
-        out += struct.pack("<4H", f0, f1, 8 + len(body), len(lines)) + body
-    return bytes(out + struct.pack("<4H", 0xFFFF, 0xFFFF, 8, 0))
+        for p in parts:
+            if p[0] == "box":
+                body += struct.pack("<5H", p[1] + BIAS, p[2], 0x8000, p[3] + BIAS, p[4])
+            else:
+                chars = p[3].encode("ascii")
+                body += struct.pack("<3H", p[1] + BIAS, p[2], len(chars)) + chars + (b"\0" if len(chars) % 2 else b"")
+        out += struct.pack("<6H", f0, f1, 12 + len(body), len(parts), int(round(scroll * 16)), 0) + body
+    return bytes(out + struct.pack("<6H", 0xFFFF, 0xFFFF, 12, 0, 0, 0))
 
 
 def load():
@@ -199,6 +236,49 @@ def load():
         return {}
     data = json.load(open(SUBS, encoding="utf-8"))
     return {k: v for k, v in data.items() if not k.startswith("_") and v}
+
+
+def simulate(rec, frame, table, tex, img):
+    """Draw what SUB_KICK draws for `frame` from one movie's record bytes into img (480 x 640 x 3 float)."""
+    pal = palette()
+    al_t = np.array([p[1] for p in pal])
+    lu_t = np.array([p[0] for p in pal]) * 255
+    flags, bx0, by0, bx1, by1, _ = struct.unpack_from("<6H", rec, 0)
+
+    def box(x0, y0, x1, y1):
+        x0, x1 = max(0, x0 - BIAS), min(640, x1 - BIAS)
+        img[max(0, y0):min(480, y1), x0:x1] = 0
+
+    if flags:
+        box(bx0, by0, bx1, by1)
+    p = 12
+    while True:
+        f0, f1, size, n, scroll, _ = struct.unpack_from("<6H", rec, p)
+        if f0 == 0xFFFF or frame < f0:
+            break
+        if frame < f1:
+            shift = ((frame - f0) * scroll) >> 4
+            q = p + 12
+            for _ in range(n):
+                x, y, k = struct.unpack_from("<3H", rec, q)
+                if k & 0x8000:
+                    x1, y1 = struct.unpack_from("<2H", rec, q + 6)
+                    box(x, y, x1, y1)
+                    q += 10
+                    continue
+                pen = x - shift
+                for c in rec[q + 6:q + 6 + k]:
+                    u, v, w, adv, xoff = table[c]
+                    sx = (pen + xoff) - BIAS
+                    if w and -w < sx < 640:
+                        g = tex[v:v + GH, u:u + w]
+                        a, l = al_t[g][..., None], lu_t[g][..., None]
+                        lo, hi = max(0, -sx), min(w, 640 - sx)
+                        reg = img[y:y + GH, sx + lo:sx + hi]
+                        reg[:] = reg * (1 - a[:, lo:hi]) + l[:, lo:hi] * a[:, lo:hi]
+                    pen += adv
+                q += 6 + k + (k & 1)
+        p += size
 
 
 # ---------------------------------------------------------------------------------------------- GS packets
@@ -235,7 +315,7 @@ def static_packet(buf, font_addr, font_qwc, font_rows, dyn_addr):
             | (clut_cbp(buf) << 37) | (0 << 51) | (0 << 55) | (0 << 56) | (1 << 61))
     env = [(0x4C, fbp | (10 << 16)),               # FRAME_1: FBP, FBW 10 (640), CT32, no mask
            (0x4E, (1 << 32)),                      # ZBUF_1: ZMSK
-           (0x18, 0),                              # XYOFFSET_1
+           (0x18, BIAS << 4),                      # XYOFFSET_1: x - BIAS
            (0x40, 639 << 16 | (479 << 48)),        # SCISSOR_1 0..639, 0..479
            (0x47, (1 << 16) | (1 << 17)),          # TEST_1: ZTE, ZTST always
            (0x42, 0x44),                           # ALPHA_1: (Cs - Cd) * As + Cd
@@ -257,12 +337,14 @@ def static_packet(buf, font_addr, font_qwc, font_rows, dyn_addr):
 
 # ---------------------------------------------------------------------------------------------- code
 CODE = r"""
+# STATE: 0 frame, 4 record pointer, 8/12 END tag of packet A/B (uncached), 16 scroll shift, 20 a0, 24 flags,
+# 28..35 bar box (u16 x0 y0 x1 y1), 36 ra, 40..56 s0..s4
 SUB_INIT:
     la    t0, STATE
     sw    zero, 0(t0)            # frame counter
-    sw    zero, 4(t0)            # subtitle list (none)
-    sw    zero, 8(t0)            # END tag address, packet A
-    sw    zero, 12(t0)           # END tag address, packet B
+    sw    zero, 4(t0)            # records (none)
+    sw    zero, 8(t0)
+    sw    zero, 12(t0)
     lui   t1, 0x60
     lw    t1, -0x7108(t1)        # DAT_005f8ef8: movie number
     sltiu t2, t1, NMOVIES
@@ -271,6 +353,19 @@ SUB_INIT:
     la    t2, TABLE
     addu  t2, t2, t1
     lw    t2, 0(t2)
+    beq   t2, zero, init_done
+    nop
+    lhu   t1, 0(t2)              # header: flags, bar box
+    sw    t1, 24(t0)
+    lhu   t1, 2(t2)
+    sh    t1, 28(t0)
+    lhu   t1, 4(t2)
+    sh    t1, 30(t0)
+    lhu   t1, 6(t2)
+    sh    t1, 32(t0)
+    lhu   t1, 8(t2)
+    sh    t1, 34(t0)
+    addiu t2, t2, 12
     sw    t2, 4(t0)
 init_done:
     j     0x162d18
@@ -279,18 +374,24 @@ init_done:
 SUB_KICK:                        # a0 = packet (passed on to 0x161ef8)
     la    t0, STATE
     sw    a0, 20(t0)
-    lw    t1, 0(t0)              # this frame's number
-    addiu t2, t1, 1
-    sw    t2, 0(t0)
-    lw    t3, 4(t0)              # subtitle list
-    beq   t3, zero, kick_go
+    sw    ra, 36(t0)
+    sw    s0, 40(t0)
+    sw    s1, 44(t0)
+    sw    s2, 48(t0)
+    sw    s3, 52(t0)
+    sw    s4, 56(t0)
+    lw    s0, 0(t0)              # s0 = this frame's number
+    addiu t1, s0, 1
+    sw    t1, 0(t0)
+    lw    s1, 4(t0)              # s1 = records
+    beq   s1, zero, out
     nop
     lui   t4, 0x60
     lw    t4, -0x70f8(t4)        # DAT_005f8f08: packet A
-    li    t5, 0
+    addiu t5, zero, 0
     beq   a0, t4, have_buf
     nop
-    li    t5, 1
+    addiu t5, zero, 1
 have_buf:                        # t5 = buffer (0 A, 1 B)
     sll   t6, t5, 2
     addu  t6, t6, t0
@@ -315,7 +416,7 @@ walk:
     addiu v1, zero, 4
     beq   v0, v1, w_ref
     nop
-    b     kick_go                # unexpected tag: leave the packet alone
+    b     out                    # unexpected tag: leave the packet alone
     nop
 w_cnt:
     andi  v0, t9, 0xffff
@@ -323,138 +424,211 @@ w_cnt:
     addu  t7, t7, v0
 w_ref:
     addiu t8, t8, -1
-    beq   t8, zero, kick_go
+    beq   t8, zero, out
     nop
     b     walk
     addiu t7, t7, 16
 found:
     sw    t7, 8(t6)
 have_tag:                        # t7 = END/NEXT tag of the movie packet (uncached)
-find:                            # skip subtitles already over (list pointer moves on)
-    lhu   v0, 0(t3)              # start
-    li    v1, 0xffff
-    beq   v0, v1, none
-    lhu   v1, 2(t3)              # end
-    sltu  v1, t1, v1
-    bne   v1, zero, cand
-    nop
-    lhu   v1, 4(t3)
-    addu  t3, t3, v1
-    b     find
-    sw    t3, 4(t0)
-cand:
-    sltu  v1, t1, v0             # before its start: nothing yet
-    bne   v1, zero, none
-    nop
-    # build the letters: dyn = DYN + buffer * DYNSIZE, uncached
-    la    t8, DYN
-    li    v1, DYNSIZE
+    la    s2, DYN                # s2 = our sprite packet for this buffer (uncached)
     beq   t5, zero, dyn_a
     nop
-    addu  t8, t8, v1
+    li    v1, DYNSIZE
+    addu  s2, s2, v1
 dyn_a:
     lui   v1, 0x2000
-    or    t8, t8, v1
-    addiu t9, t8, 32             # write pointer
-    li    t4, 0                  # letters
-    lhu   t6, 6(t3)              # lines
-    addiu t3, t3, 8
-line:
-    beq   t6, zero, lines_done
+    or    s2, s2, v1
+    addiu s3, s2, 32             # s3 = write pointer
+    addiu s4, zero, 0            # s4 = sprites
+    lw    v0, 24(t0)
+    beq   v0, zero, adv
     nop
-    lhu   a1, 0(t3)              # pen x
-    lhu   a2, 2(t3)              # y
-    lhu   a3, 4(t3)              # letters in the line
+    lhu   a1, 28(t0)             # clear the bottom bar
+    lhu   a2, 30(t0)
+    lhu   t8, 32(t0)
+    jal   emit_box
+    lhu   t9, 34(t0)
+adv:                             # move the record pointer past subtitles that are over
+    lhu   v0, 0(s1)
+    li    v1, 0xffff
+    beq   v0, v1, draw
+    lhu   v1, 2(s1)
+    sltu  v1, s0, v1
+    bne   v1, zero, draw
+    nop
+    lhu   v1, 4(s1)
+    addu  s1, s1, v1
+    b     adv
+    sw    s1, 4(t0)
+draw:                            # every subtitle from there that has started and not ended
+rec:
+    lhu   v0, 0(s1)
+    li    v1, 0xffff
+    beq   v0, v1, built
+    sltu  v1, s0, v0
+    bne   v1, zero, built        # sorted by start: the rest start later
+    nop
+    lhu   v1, 2(s1)
+    sltu  v1, s0, v1
+    beq   v1, zero, rec_next
+    nop
+    subu  v1, s0, v0             # scroll shift = (frame - start) * scroll / 16
+    lhu   t2, 8(s1)
+    mult  v1, t2
+    mflo  v1
+    sra   v1, v1, 4
+    sw    v1, 16(t0)
+    lhu   t6, 6(s1)              # parts
+    addiu t3, s1, 12
+part:
+    beq   t6, zero, rec_next
+    nop
+    lhu   a1, 0(t3)
+    lhu   a2, 2(t3)
+    lhu   a3, 4(t3)
+    andi  v0, a3, 0x8000
+    beq   v0, zero, text
+    nop
+    lhu   t8, 6(t3)              # box
+    jal   emit_box
+    lhu   t9, 8(t3)
+    addiu t3, t3, 10
+    b     part
+    addiu t6, t6, -1
+text:
+    lw    v0, 16(t0)
+    subu  a1, a1, v0
     addiu t3, t3, 6
-    addu  v0, t3, a3             # next line: after the letters, even
-    addiu v0, v0, 1
-    srl   v0, v0, 1
-    sll   v0, v0, 1
-    sw    v0, 16(t0)             # (scratch)
 chr:
-    beq   a3, zero, line_end
+    beq   a3, zero, part_end
     nop
     lbu   v0, 0(t3)
     addiu t3, t3, 1
+    jal   emit_glyph
     addiu a3, a3, -1
-    sll   v0, v0, 4              # glyph entry: u, v, w, advance, x offset (16 bytes)
-    la    v1, GLYPHS
-    addu  v0, v0, v1
-    lhu   t2, 4(v0)              # w
-    beq   t2, zero, chr_adv
-    nop
-    sltiu v1, t4, MAXG
-    beq   v1, zero, chr_adv
-    nop
-    lhu   v1, 0(v0)              # u
-    sll   v1, v1, 4
-    lhu   t5, 2(v0)              # v
-    sll   t5, t5, 20
-    or    v1, v1, t5
-    sw    v1, 0(t9)              # UV (u, v)
-    sw    zero, 4(t9)
-    lh    t1, 8(v0)              # x offset
-    addu  t1, t1, a1
-    sll   t1, t1, 4
-    sll   t5, a2, 20
-    or    t1, t1, t5
-    sw    t1, 8(t9)              # XYZ2 (x, y)
-    sw    zero, 12(t9)
-    sll   t5, t2, 4              # w (pixels, 12.4)
-    lui   a0, GH16               # (a0 is put back from 20(t0) before the kick)
-    addu  t5, t5, a0
-    addu  v1, v1, t5
-    sw    v1, 16(t9)             # UV (u + w, v + GH)
-    sw    zero, 20(t9)
-    addu  t1, t1, t5
-    sw    t1, 24(t9)             # XYZ2 (x + w, y + GH)
-    sw    zero, 28(t9)
-    addiu t9, t9, 32
-    addiu t4, t4, 1
-chr_adv:
-    lhu   v1, 6(v0)              # advance
     b     chr
-    addu  a1, a1, v1
-line_end:
-    lw    t3, 16(t0)
-    b     line
-    addiu t6, t6, -1
-lines_done:
-    beq   t4, zero, none
     nop
-    sll   v0, t4, 1              # END tag: qwc = 1 + 2 * letters
+part_end:
+    andi  v0, t3, 1
+    addu  t3, t3, v0
+    b     part
+    addiu t6, t6, -1
+rec_next:
+    lhu   v1, 4(s1)
+    b     rec
+    addu  s1, s1, v1
+built:
+    beq   s4, zero, none
+    nop
+    sll   v0, s4, 1              # END tag: qwc = 1 + 2 * sprites
     addiu v0, v0, 1
     lui   v1, 0x7000
     or    v0, v0, v1
-    sw    v0, 0(t8)
-    sw    zero, 4(t8)
+    sw    v0, 0(s2)
+    sw    zero, 4(s2)
     li    v0, 0x8000             # GIF tag: REGLIST, 4 regs (UV XYZ2 UV XYZ2), EOP
-    or    v0, v0, t4
-    sw    v0, 16(t8)
+    or    v0, v0, s4
+    sw    v0, 16(s2)
     li    v0, 0x44000000
-    sw    v0, 20(t8)
+    sw    v0, 20(s2)
     li    v0, 0x5353
-    sw    v0, 24(t8)
-    sw    zero, 28(t8)
-    # link: movie END tag -> NEXT to the static packet of this buffer
-    la    v0, STATIC_A
-    lw    t5, 8(t0)
-    beq   t5, t7, link
+    sw    v0, 24(s2)
+    sw    zero, 28(s2)
+    la    v0, STATIC_A           # movie END tag -> NEXT to the static packet of this buffer
+    beq   t5, zero, link
     nop
     la    v0, STATIC_B
 link:
     lui   v1, 0x2000
-    sw    v1, 0(t7)              # NEXT, qwc 0
+    sw    v1, 0(t7)
+    b     out
     sw    v0, 4(t7)
-    b     kick_go
-    nop
-none:                            # no subtitle: plain END tag
+none:                            # nothing to draw: plain END tag
     lui   v1, 0x7000
     sw    v1, 0(t7)
     sw    zero, 4(t7)
-kick_go:
+out:
     lw    a0, 20(t0)             # the packet, as it came
+    lw    ra, 36(t0)
+    lw    s0, 40(t0)
+    lw    s1, 44(t0)
+    lw    s2, 48(t0)
+    lw    s3, 52(t0)
     j     0x161ef8
+    lw    s4, 56(t0)
+
+emit_glyph:                      # v0 = letter, a1 = pen x (+BIAS), a2 = y; uses v1 t1 t2 t4; a1 += advance
+    sll   v0, v0, 4              # glyph entry: u, v, w, advance, x offset (16 bytes)
+    la    v1, GLYPHS
+    addu  v0, v0, v1
+    lhu   t2, 4(v0)              # w
+    beq   t2, zero, g_adv
+    sltiu v1, s4, MAXG
+    beq   v1, zero, g_adv
+    nop
+    lhu   v1, 0(v0)              # UV (u, v)
+    sll   v1, v1, 4
+    lhu   t1, 2(v0)
+    sll   t1, t1, 20
+    or    v1, v1, t1
+    sw    v1, 0(s3)
+    sw    zero, 4(s3)
+    lh    t1, 8(v0)              # XYZ2 (pen + x offset, y)
+    addu  t1, t1, a1
+    andi  t1, t1, 0x7ff          # off the left: wraps far right, outside the scissor
+    sll   t1, t1, 4
+    sll   t4, a2, 20
+    or    t1, t1, t4
+    sw    t1, 8(s3)
+    sw    zero, 12(s3)
+    sll   t4, t2, 4              # (w, GH) in 12.4
+    lui   t2, GH16
+    addu  t4, t4, t2
+    addu  v1, v1, t4
+    sw    v1, 16(s3)             # UV (u + w, v + GH)
+    sw    zero, 20(s3)
+    addu  t1, t1, t4
+    sw    t1, 24(s3)             # XYZ2 (x + w, y + GH)
+    sw    zero, 28(s3)
+    addiu s3, s3, 32
+    addiu s4, s4, 1
+g_adv:
+    lhu   v1, 6(v0)
+    jr    ra
+    addu  a1, a1, v1
+
+emit_box:                        # a1, a2 = x0 (+BIAS), y0; t8, t9 = x1 (+BIAS), y1; uses v0 v1 t2 t4
+    sltiu v1, s4, MAXG
+    beq   v1, zero, b_done
+    nop
+    la    v0, BOXGLYPH
+    lhu   v1, 0(v0)              # UV: one texel of the solid black block
+    sll   v1, v1, 4
+    lhu   t2, 2(v0)
+    sll   t2, t2, 20
+    or    v1, v1, t2
+    sw    v1, 0(s3)
+    sw    zero, 4(s3)
+    lui   t4, 0x10
+    addiu t4, t4, 0x10
+    addu  v1, v1, t4
+    sw    v1, 16(s3)
+    sw    zero, 20(s3)
+    sll   t2, a1, 4
+    sll   t4, a2, 20
+    or    t2, t2, t4
+    sw    t2, 8(s3)
+    sw    zero, 12(s3)
+    sll   t2, t8, 4
+    sll   t4, t9, 20
+    or    t2, t2, t4
+    sw    t2, 24(s3)
+    sw    zero, 28(s3)
+    addiu s3, s3, 32
+    addiu s4, s4, 1
+b_done:
+    jr    ra
     nop
 """
 
@@ -464,7 +638,7 @@ def build_blob(subs):
     rows = (rows + 7) // 8 * 8
     font_bytes = (tex[:rows, 0::2] | (tex[:rows, 1::2] << 4)).astype(np.uint8).tobytes()
     font_qwc = len(font_bytes) // 16
-    lists = {MOVIES.index(k): records(v, table) for k, v in subs.items()}
+    lists = {MOVIES.index(k): records(v, table, movie_height(k) == 360) for k, v in subs.items()}
     g8 = bytearray(128 * 16)
     for code, (u, v, w, adv, xoff) in table.items():
         struct.pack_into("<5h", g8, code * 16, u, v, w, adv, xoff)
@@ -474,11 +648,12 @@ def build_blob(subs):
     def layout(code_len):
         a = (ORG + code_len + 15) & ~15
         pos = {"STATE": a}
-        a += 32
+        a += 64
         pos["TABLE"] = a
         a += 4 * len(MOVIES)
         a = (a + 15) & ~15
         pos["GLYPHS"] = a
+        pos["BOXGLYPH"] = a + 16 * BOX_CODE
         a += len(g8)
         for n in sorted(lists):
             pos["L%d" % n] = a
@@ -513,7 +688,7 @@ def build_blob(subs):
     for buf, key in ((0, "STATIC_A"), (1, "STATIC_B")):
         p = static_packet(buf, pos["FONT"], font_qwc, rows, pos["DYN"] + buf * dynsize)
         blob[pos[key] - ORG:pos[key] - ORG + len(p)] = p
-    return bytes(blob), sym, pos, tex[:rows], table
+    return bytes(blob), sym, pos, tex[:rows], table, lists
 
 
 def patch_elf(elf, blob, sym, end):
@@ -550,41 +725,32 @@ def apply(a, preview=None):
     subs = load()
     if not ENABLED or not subs:
         return 0
-    blob, sym, pos, tex, table = build_blob(subs)
+    blob, sym, pos, tex, table, lists = build_blob(subs)
     elf = a.blob("ELF")
     new = patch_elf(bytes(elf), blob, sym, pos["END"])
     elf[:] = new
     a.dirty.add("ELF")
     if preview:
         os.makedirs(preview, exist_ok=True)
-        save_preview(subs, tex, table, preview)
+        save_preview(lists, tex, table, preview)
     return sum(len(v) for v in subs.values())
 
 
-def save_preview(subs, tex, table, outdir):
-    """Each subtitle drawn as the game would (from the font texture), on grey."""
+def save_preview(lists, tex, table, outdir):
+    """Each subtitle as the game draws it (simulate() on the record bytes), on grey: one frame per subtitle
+    start (+ 1 s for scrolling ones)."""
     from PIL import Image
-    pal = palette()
-    for name, items in subs.items():
-        frames = []
-        for start, end, text in items:
+    for n, rec in lists.items():
+        frames, p = [], 12
+        while True:
+            f0, f1, size, _, scroll, _ = struct.unpack_from("<6H", rec, p)
+            if f0 == 0xFFFF:
+                break
             img = np.full((480, 640, 3), 90, np.float32)
-            lines = wrap(text, table)
-            y = BOTTOM - LINE * (len(lines) - 1)
-            for line in lines:
-                x = CENTRE - width(line, table) // 2
-                for c in line:
-                    u, v, w, adv, xoff = table[ord(c)]
-                    if w:
-                        g = tex[v:v + GH, u:u + w]
-                        al = np.array([p[1] for p in pal])[g][..., None]
-                        lu = np.array([p[0] for p in pal])[g][..., None] * 255
-                        reg = img[y:y + GH, x + xoff:x + xoff + w]
-                        reg[:] = reg * (1 - al) + lu * al
-                    x += adv
-                y += LINE
+            simulate(rec, f0 + (30 if scroll else 0), table, tex, img)
             frames.append(img[16:464])
-        Image.fromarray(np.vstack(frames).astype(np.uint8)).save(os.path.join(outdir, name + ".png"))
+            p += size
+        Image.fromarray(np.vstack(frames).astype(np.uint8)).save(os.path.join(outdir, MOVIES[n] + ".png"))
 
 
 def main(argv):
@@ -592,7 +758,7 @@ def main(argv):
     prev = argv[argv.index("--preview") + 1] if "--preview" in argv else None
     a = Archives()
     n = apply(a, prev)
-    blob, sym, pos, tex, table = build_blob(load())
+    blob, sym, pos, tex, table, lists = build_blob(load())
     print(n, "movie subtitles; block %x-%x (%d bytes), heap now starts at %x" % (ORG, pos["END"], pos["END"] - ORG,
                                                                               pos["END"]))
     print("  code: SUB_INIT %x SUB_KICK %x; font %d rows" % (sym["SUB_INIT"], sym["SUB_KICK"], tex.shape[0]))

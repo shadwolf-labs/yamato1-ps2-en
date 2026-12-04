@@ -1,8 +1,51 @@
 {
-  "_note": "Movie subtitles (tools/moviesubs.py): movie -> [[start, end, English], ...], times in seconds from the movie's first frame. Japanese transcripts: work/audio/movies/*.srt (machine transcripts, checked by ear).",
+  "_note": "Movie subtitles (tools/moviesubs.py): movie -> [[start, end, English, {options}], ...], times in seconds from the movie's first frame. Japanese: machine transcripts in work/audio/v3/*.srt (large-v3, music removed), not yet checked by ear. Options: box [x0,y0,x1,y1] (black box, frame-buffer rows), y (top of the last line), x/align, scroll (px per frame), wrap, lines, line.",
   "REM_00": [
     [2.2, 7.6, "In the war against the evil invaders from space,\nthe White Comet Empire,"],
     [7.7, 15.4, "Dessler, who had fought the Yamato, thought of the strange bond formed between him and Susumu Kodai."],
     [16.0, 22.0, "Seeking a new planet on which to build a new nation,\nhe had set out on a great voyage."]
+  ],
+  "REM_02": [
+    [4.4, 6.6, "Starsha... goodbye..."],
+    [10.3, 12.4, "I love you, Mamoru!"],
+    [13.4, 15.6, "Starsha! Brother!"],
+    [18.2, 20.4, "Susumu, forgive me!"],
+    [28.2, 30.0, "Brother!"],
+    [30.0, 33.0, "Take care!\nYou keep going too!"]
+  ],
+  "REM_03": [
+    [7.1, 10.2, "Yamato, if you are still alive, hear me."],
+    [10.4, 14.1, "We have lost. But Yamato, you must not die!"],
+    [14.7, 17.9, "Live... live, and fight to the very end!"],
+    [18.5, 21.7, "The fate of the Earth rests on your shoulders!"],
+    [22.1, 23.4, "Kodai!"],
+    [24.9, 28.0, "Mr. Hijikata!!"]
+  ],
+  "REM_06": [
+    [0.0, 3.3, "Now, then. For the next move."],
+    [4.1, 11.6, "But what Dessler had unleashed there was a terrifying gas creature that devours all energy."],
+    [17.5, 19.2, "Wh-what is this?!"],
+    [19.6, 20.6, "Look!"],
+    [26.9, 30.3, "A gas life-form that grows by feeding on the energy of matter."],
+    [30.4, 34.6, "And what awaited the cornered Yamato was a trap:"],
+    [34.6, 39.4, "the blazing hell of the star Alpha,\nringed by a mighty barrier."],
+    [39.7, 44.4, "Well, Hiss? Don't you think the Yamato\nwould make the perfect prey for this thing?"]
+  ],
+  "SCEN_A": [
+    [0.5, 5.2, "All ship systems normal. Energy normal.\nAuxiliary engine, connect power."],
+    [5.6, 7.9, "Auxiliary engine, connect power."],
+    [8.2, 10.7, "Switch on. Dead slow ahead, 0.5."],
+    [10.8, 12.9, "Dead slow ahead, 0.5."],
+    [13.6, 15.8, "Good, keep it up, Kitano."],
+    [16.0, 18.8, "Yes, sir! Energy into the Wave-Motion Engine."],
+    [19.5, 25.2, "Energy into the Wave-Motion Engine.\nCylinder shutoff valve, open."],
+    [26.1, 29.0, "Hey, what are you dawdling for?\nOpen the shutoff valve!"],
+    [29.0, 31.4, "Y-yes, sir! Shutoff valve open."],
+    [31.5, 37.8, "Right. Wave-Motion Engine energy at 120%.\nFlywheel start."],
+    [38.3, 42.0, "F-flywheel start. Ten seconds to\nWave-Motion Engine ignition."],
+    [42.2, 52.0, "Nine, eight, seven, six, five, four, three, two, one...\nYamato, launch!"],
+    [101.2, 103.6, "Are you watching, everyone?"],
+    [106.2, 108.4, "Are you watching, Mr. Okita?"],
+    [110.6, 114.2, "The Yamato sets out on a new voyage."]
   ]
 }
