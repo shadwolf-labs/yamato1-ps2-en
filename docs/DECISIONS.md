@@ -103,3 +103,6 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   at once when jumped to; it needs a lost battle). Reverse: delete those lines in script/pictures/gameover.tsv.
 - Extras menu: movie titles translated (e.g. 静止 "Stands Still", 決断 "Choice", 着水 "Splash"); voice
   cast with Western name order (Masato Ibu, Miyuki Ueda...). Short slots (Splash, Choice, Memory) are squeezed.
+- Recap pages: text redrawn in DejaVu Sans Bold Oblique over the rebuilt emblem, new palette per page.
+  Not yet seen in game (needs a save file). Reverse: remove the recaps hook in tools/build.py.
+- タラン is "Taran" everywhere (glossary); the battle text had "Talan" in 8 lines, fixed.

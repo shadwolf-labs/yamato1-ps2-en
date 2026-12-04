@@ -260,3 +260,6 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - picwords also handles plain 4-bit sheets (psm 0x14, stored line by line): omake00.vrm entry 0 (GS 0x1AC0).
 - tools/jump.py "screen:NAME" points the boot script's title entry at dat/NAME.dat (test discs only): works
   for omake (extras); gameover closes at once (needs battle state).
+- Recap pages vrm/arasua00-12.vrm (load screen "story so far", tools/recaps.py): 640x448 page of six 8-bit
+  tiles, two of them 8-bit 256x256 stored as 32-bit 128x128 (vrm.swz8_index, the usual 8-bit swizzle).
+  Palette alpha bytes 0x80 = opaque. The anchor emblem is identical on all pages (clean copy rebuilt).

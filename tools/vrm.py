@@ -75,6 +75,31 @@ def swizzle4(values, width, height):
     return bytes(out)
 
 
+def swz8_index(x, y, width):
+    """Byte index of 8-bit pixel (x, y) in a WIDTH-wide 8-bit picture uploaded to the GS as a 32-bit
+    (PSMCT32) picture of WIDTH/2 x HEIGHT/2 and read back as PSMT8: the usual "8-bit swizzle"
+    (checked on vrm/arasua00.vrm entries 0 and 2, 128x128 -> 256x256)."""
+    block = (y & ~0xF) * width + (x & ~0xF) * 2
+    swap = (((y + 2) >> 2) & 1) * 4
+    pos_y = (((y & ~3) >> 1) + (y & 1)) & 7
+    column = pos_y * width * 2 + ((x + swap) & 7) * 4
+    return block + column + ((y >> 1) & 1) + ((x >> 2) & 2)
+
+
+def unswizzle8(src, width, height):
+    """-> bytes, row by row."""
+    return bytes(src[swz8_index(x, y, width)] for y in range(height) for x in range(width))
+
+
+def swizzle8(values, width, height):
+    """Inverse of unswizzle8."""
+    out = bytearray(width * height)
+    for y in range(height):
+        for x in range(width):
+            out[swz8_index(x, y, width)] = values[y * width + x]
+    return bytes(out)
+
+
 def unswizzle(pal):
     """PS2 256-colour CLUT: blocks of 8 colours with entries 8-15 and 16-23 swapped in every 32."""
     out = list(pal)
