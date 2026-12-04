@@ -252,3 +252,8 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   the Japanese width.
 - Results screen special bonus ヤマト魂/ガミラス魂 = whole words + single letters (animated) + blurred glow
   copies (picwords option blur=R).
+- Story narration cards uen/story00-19.vrm (tools/cards.py): two packed 4-bit halves drawn side by side
+  (texels 1..255 each, x 65-573, y 109-363), white text on black (index 0 brightest, 14 black), drawn
+  additively over the scene (black = see-through on screen). Border texels must repeat the neighbouring
+  column or a dotted seam shows. In d01_00_s (jump 290) the scene's packets use GS 0x2940/0x29C0 for the
+  halves, i.e. this vrm's slots differ from the 0x1AC0 + id*0x80 rule by one slot (not needed by the tool).

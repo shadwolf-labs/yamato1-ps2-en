@@ -94,3 +94,7 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   syllables (YA MA TO, GA MI LA S). Reverse: script/pictures/result.tsv.
 - Formation suffix pieces 隊形 / 陣形 left blank (names read "Wing", "Line" ...). Reverse: organize.tsv.
 - Mission banners follow the map-info objectives' wording; cut at a word space (tools/banners.py TEXT).
+- Place cards uen/area_*.vrm kept as they are: each already has the game's own English line under the
+  Japanese name (like the English title card, decision 6). Reverse: add them to a picture tool.
+- Story cards: free font DejaVu Sans Bold Oblique (Windows fonts can't be shipped); コスモクリーナーD =
+  "Cosmo DNA" (CLAUDE.md); 沖田十三 = "Juzo Okita". Text in tools/cards.py TEXT.
