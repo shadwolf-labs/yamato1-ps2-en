@@ -17,6 +17,9 @@ Steps (run in order):
   peek:ADDR:LEN     print memory (hex)
   poke:ADDR:VAL     write a 32-bit word
   ff:on / ff:off    fast-forward (unlimited speed) on/off
+  watch:ADDR:S:NAME for S seconds, whenever the 32-bit word at ADDR changes to a new non-zero value,
+                    print it (and the word after it) and take a screenshot 0.6 s later (NAME_NNN.png);
+                    e.g. watch:5f8ee8:120:v = each voice clip started (its sector, then its file)
 --state SLOT loads a save state first. Default image: the original disc (opened read-only).
 """
 import os
@@ -43,6 +46,7 @@ def run(out, steps, image=ORIGINAL, state=None):
     os.makedirs(out, exist_ok=True)
     p = pcsx2_ctl.Pcsx2(image)
     t0 = time.time()
+    watched = {}
     try:
         p.wait_ready()
         if state is not None:
@@ -80,6 +84,20 @@ def run(out, steps, image=ORIGINAL, state=None):
             elif kind == "poke":
                 a, v = arg.split(":")
                 p.pine.write32(int(a, 16), int(v, 16))
+            elif kind == "watch":
+                a, s, name = arg.split(":")
+                a, end = int(a, 16), time.time() + float(s)
+                last, n = watched.get((a, name), (None, 0))   # carries over between watch steps
+                while time.time() < end:
+                    v, f = p.pine.read32(a), p.pine.read32(a + 4)
+                    if v != last and v:
+                        time.sleep(0.6)
+                        p.shot(os.path.join(out, f"{name}_{n:03d}.png"))
+                        print(f"[{time.time() - t0:6.1f}s] {name}_{n:03d} value {v:#x} next {f:#x}", flush=True)
+                        n += 1
+                    last = v
+                    time.sleep(0.05)
+                watched[(a, name)] = (last, n)
             elif kind == "ff":
                 p.key("O")
             else:
