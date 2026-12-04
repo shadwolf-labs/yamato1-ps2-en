@@ -22,3 +22,19 @@ Reverse: change TTF/SIZE in tools/enfont.py and rebuild.
 A translated message is written after the file's last data and the file's offset table repointed; the
 Japanese records stay in place unused. Simplest and safe (nothing else moves); costs some heap space.
 Reverse: rewrite files compactly instead (milestone 5 build can do this if memory gets tight).
+
+## 2026-12-04 A grown archive stays in place; later files on the disc shift
+tools/ps2/isopatch.py grows a file in place and shifts the files after it when they are smaller (DATA11 is
+followed only by DATA20), instead of moving the whole 758 MB archive to the end. Disc with the prologue:
+3.69 GB instead of 4.45 GB; checked with tools/ps2/isocheck.py and in PCSX2. Reverse: the old "move to end"
+branch is still used when the later files are bigger.
+
+## 2026-12-04 Grown sub-files are appended at the end of their archive (not repacked)
+Each translated scene file that grows moves to the end of DATA11 (old copy zeroed). Costs at most the size
+of all text files (~87 MB DATA11, ~110 MB DATA01) on a disc with ~1 GB free; nothing else in the archive
+moves, which keeps the risk low. Reverse: a compacting repack in tools/archive.py if space gets short.
+
+## 2026-12-04 Dialogue starts after the English speaker name
+The speaker of each line is read from the scene script (variable 0x82 = line, 0x87 = name), so the line
+starts right after "Kodai:" etc. (5 px gap); unknown speakers fall back to the widest English name of the
+same Japanese width.

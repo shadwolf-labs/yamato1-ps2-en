@@ -7,8 +7,9 @@ PS2 DVDs carry two directories for the same files: ISO9660 (what the PS2 uses) a
 other readers). For each replaced file:
   - if the new data fits in the sectors the file already has, it is written there (rest of the last
     sector zero-filled) and only the size changes;
-  - otherwise it goes after the current end of the image (sector-aligned) and its position changes;
-    its old sectors are zero-filled.
+  - otherwise, if the files after it on the disc are smaller than it, it grows in place and those files
+    are shifted up (typical: a big archive near the end of the disc); else it goes after the current end of
+    the image and its old sectors are zero-filled. A UDF anchor in the last sector moves to the new end.
 Both directories are updated (ISO9660 record: position + size, both byte orders; UDF File Entry:
 information length + extent, with the descriptor checksum/CRC recomputed), and the volume size fields
 (ISO9660 PVD, UDF partition descriptors and integrity descriptor) cover the new end.
@@ -135,46 +136,91 @@ class Image:
         return pstart, out
 
 
+def _file_table(img, iso, udf):
+    """[(lba, size, key)] for every file, from the ISO9660 records."""
+    out = []
+    for key, (dsec, doff) in iso.items():
+        d = img.read(dsec)
+        out.append((struct.unpack_from("<I", d, doff + 2)[0], struct.unpack_from("<I", d, doff + 10)[0], key))
+    return sorted(out)
+
+
+def _set_place(img, iso, udf, pstart, key, lba, size):
+    dsec, doff = iso[key]
+    d = img.read(dsec)
+    struct.pack_into("<I", d, doff + 2, lba)
+    struct.pack_into(">I", d, doff + 6, lba)
+    struct.pack_into("<I", d, doff + 10, size)
+    struct.pack_into(">I", d, doff + 14, size)
+    img.write(dsec, d)
+    if key in udf:
+        fs = udf[key]
+        fe = img.read(fs)
+        struct.pack_into("<Q", fe, 56, size)
+        l_ea = struct.unpack_from("<I", fe, 168)[0]
+        ln = struct.unpack_from("<I", fe, 176 + l_ea)[0]
+        struct.pack_into("<II", fe, 176 + l_ea, (ln & 0xC0000000) | size, lba - pstart)
+        fix_tag(fe, 0)
+        img.write(fs, fe)
+
+
 def build(original, out, replacements, blank_old=True):
+    """A replaced file that fits is written in place. One that grows stays where it is and the files after it
+    on the disc are shifted up to make room, if they are smaller than it (a big archive near the end of the
+    disc); otherwise it goes to the end of the image and its old sectors are zeroed. A UDF anchor in the
+    last sector is kept in the (new) last sector."""
     shutil.copyfile(original, out)
     img = Image(out)
-    end = img.sectors()
+    first_end = img.sectors()
     iso = img.iso_records()
     pstart, udf = img.udf()
-    for path, data in replacements.items():
+    avdp_tail = None
+    tail = img.read(first_end - 1)
+    if struct.unpack_from("<H", tail, 0)[0] == 2:     # UDF anchor in the last sector: keep one at the end
+        avdp_tail = tail
+    files_end = max(lba + (size + SECTOR - 1) // SECTOR for lba, size, _ in _file_table(img, iso, udf))
+    end = max(files_end, first_end - (1 if avdp_tail else 0))
+    start = {k: l for l, _, k in _file_table(img, iso, udf)}
+    order = sorted(replacements, key=lambda p: -start["/" + p.strip("/").upper()])
+    for path in order:   # last on the disc first, so shifting never moves a file still to be written
+        data = replacements[path]
         key = "/" + path.strip("/").upper()
-        dsec, doff = iso[key]
-        d = img.read(dsec)
-        lba, size = struct.unpack_from("<I", d, doff + 2)[0], struct.unpack_from("<I", d, doff + 10)[0]
+        table = _file_table(img, iso, udf)
+        lba, size = next((l, z) for l, z, k in table if k == key)
         have = (size + SECTOR - 1) // SECTOR
         need = (len(data) + SECTOR - 1) // SECTOR
+        note = ""
         if need <= have:
-            new_lba = lba
             img.write(lba, data + bytes(have * SECTOR - len(data)))
+            new_lba = lba
         else:
-            new_lba = end
-            img.write(end, data + bytes(need * SECTOR - len(data)))
-            end += need
-            if blank_old:  # zero the old copy, so nothing can still read it by sector number
-                for s in range(lba, lba + have, 4096):
-                    img.write(s, bytes(min(4096, lba + have - s) * SECTOR))
-        struct.pack_into("<I", d, doff + 2, new_lba)
-        struct.pack_into(">I", d, doff + 6, new_lba)
-        struct.pack_into("<I", d, doff + 10, len(data))
-        struct.pack_into(">I", d, doff + 14, len(data))
-        img.write(dsec, d)
-        if key in udf:
-            fs = udf[key]
-            fe = img.read(fs)
-            struct.pack_into("<Q", fe, 56, len(data))
-            l_ea = struct.unpack_from("<I", fe, 168)[0]
-            ln = struct.unpack_from("<I", fe, 176 + l_ea)[0]
-            struct.pack_into("<II", fe, 176 + l_ea, (ln & 0xC0000000) | len(data), new_lba - pstart)
-            fix_tag(fe, 0)
-            img.write(fs, fe)
-        print("%-24s %10d bytes  sector %d%s" % (path, len(data), new_lba, "" if new_lba == lba else " (moved)"))
-    total = img.sectors()
-    if total > struct.unpack_from("<I", img.read(16), 80)[0]:
+            after = [(l, z, k) for l, z, k in table if l > lba]
+            moved = sum((z + SECTOR - 1) // SECTOR for l, z, k in after)
+            if moved <= have:   # shifting the later files costs less than moving this one
+                delta = need - have
+                for l, z, k in sorted(after, reverse=True):
+                    _move(img, l, l + delta, (z + SECTOR - 1) // SECTOR)
+                    _set_place(img, iso, udf, pstart, k, l + delta, z)
+                end += delta
+                img.write(lba, data + bytes(need * SECTOR - len(data)))
+                new_lba = lba
+                note = " (grown in place, %d later file(s) shifted)" % len(after)
+            else:
+                new_lba = end
+                img.write(end, data + bytes(need * SECTOR - len(data)))
+                end += need
+                if blank_old:  # zero the old copy, so nothing can still read it by sector number
+                    for s in range(lba, lba + have, 4096):
+                        img.write(s, bytes(min(4096, lba + have - s) * SECTOR))
+                note = " (moved)"
+        _set_place(img, iso, udf, pstart, key, new_lba, len(data))
+        print("%-24s %10d bytes  sector %d%s" % (path, len(data), new_lba, note))
+    total = max(end + (1 if avdp_tail else 0), first_end)
+    if total > first_end:
+        if avdp_tail is not None:
+            struct.pack_into("<I", avdp_tail, 12, total - 1)     # tag location = its own sector
+            fix_tag(avdp_tail, 0)
+            img.write(total - 1, avdp_tail)
         pvd = img.read(16)
         struct.pack_into("<I", pvd, 80, total)
         struct.pack_into(">I", pvd, 84, total)
@@ -194,6 +240,16 @@ def build(original, out, replacements, blank_old=True):
                 img.write(s, b)
     img.f.close()
     return total
+
+
+def _move(img, src, dst, count):
+    """Copy COUNT sectors from SRC to DST (DST > SRC: copy from the end backwards)."""
+    step = 4096
+    s = count
+    while s > 0:
+        n = min(step, s)
+        s -= n
+        img.write(dst + s, img.read(src + s, n))
 
 
 def main(argv):
