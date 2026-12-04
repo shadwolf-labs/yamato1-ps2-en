@@ -35,8 +35,23 @@ the words didn't make sense: REM_01 (Saito/Sanada/Teresa flashback: whole movie)
 (2:03-2:12). No speech found in REM_04, 05, 07, 08, 09, 15, 16 (music only); SCEN_OP is the theme song
 (not subtitled, as you asked).
 
-**Next step**: the opening's staff credits (SCEN_OP, scrolling along the bottom) and the ending's credits
-roll (SCEN_F, 3 minutes of cast and staff); names need their correct readings.
+**Staff credits (later the same morning)**
+- Opening (SCEN_OP): the Japanese staff crawl scrolls left along the bottom of the picture; the English now
+  scrolls in the black bar under it at the same speed (each block at most ~1 s behind its Japanese).
+- Ending (SCEN_F): the 3-minute cast and staff roll is replaced by an English roll (a black box hides the
+  Japanese; the background is black there), same speed, stopping where the Japanese stops.
+- Both checked in PCSX2 (captures/m9c/), and Extras works afterwards. Text: script/credits.json.
+- The drawer can now scroll text and boxes upwards, cut off cleanly at the picture's edges.
+
+**Needs checking (you, or anyone who reads Japanese names)**: the voice cast and the well-known staff
+(Leiji Matsumoto, Kazutaka Miyatake, Keisuke Masunaga, Yasunori Honda, Shin Unozawa...) are certain, but
+Japanese names often have several readings and most staff names are my best guess from the kanji. Least
+sure: 啓帀 宏之 "Hiroyuki Keishi" (second kanji unclear), 三垣 敦史 "Atsushi Mitsugaki", 市場 隆丈 "Takahiro
+Ichiba", 持田 郁也 "Ikuya Mochida", 田中 唯己郎 "Iyoshiro Tanaka", 吉野 満純 "Mitsuzumi Yoshino", 澤田 悦己
+"Etsuki Sawada", 金 昊秀 "Kim Ho-su", 末長 敦亮 "Atsusuke Suenaga", 佐藤 雅将 "Masayuki Sato", スタジオ九魔
+"Studio Kuma", カムカムキャット "Kamukamu Cat", (株)亀 "Kame Co.". Fixes go in script/credits.json.
+
+**Next step**: back to the plan (milestone 11: in-game voice check; 12: whole-game checks).
 
 ## 2026-12-04 (later in the night) - words in pictures (milestone 8)
 

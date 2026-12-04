@@ -139,3 +139,7 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   option over the Japanese in script/movies.json (the code supports it).
 - The ending's credits roll (SCEN_F) gets the same treatment as the opening's credits, though decision 5
   only named the opening and the trailer (the ending's roll was missed in the first survey).
+- Credits: the opening's English uses shorter role names where the Japanese block is narrow (e.g. "Mecha
+  Design" for リメイクデザイン／メカニック, "Music" for 編曲／オリジナルBGM作曲／演奏, no company in brackets); the
+  ending roll has the full forms. The first cast line reads "Kodai, Oyama, Mi-kun" (one line, like the
+  Japanese). To change: script/credits.json.

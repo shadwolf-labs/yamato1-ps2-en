@@ -307,3 +307,15 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   under "dat/dummy.dat@SECTOR" (keys dummy@SECTOR:off). Untranslated-message checks must include them.
 - Untranslated check (all catalogue messages with Japanese, after number patterns): only the dialogue-log
   rows of the chapter files (aNN_m, filled from the scenes by logmap at build time) remain.
+
+### Staff credits in the movies
+- SCEN_OP: the Japanese crawl scrolls left at 4.367 px per frame (262 px per 60 frames) in picture rows ~345-415;
+  stitched: work/frames/op_strip_*.png (x in the strip = screen x + 4.367 * (file index), file index = frame + 1).
+- SCEN_F: the roll starts ~220 s, scrolls up at exactly 1.5 px per frame (45 px per second), stops at frame
+  ~12676 (422.5 s) with 制作 BEC at picture row 144 and 製作 Bandai 52 rows below it (fading in); the movie
+  ends at ~12790. Stitched: work/frames/froll_*.png (strip row r = picture row + 1.5 * (frame - 6600)).
+- Record word 5 (was 0) = upward scroll (1/16 px per frame). A record that scrolls up has its text and
+  boxes shifted and clipped to rows 60..419 (STATE 68 = shift, 72/76 = clip rows; the kick resets them to
+  0/0/480 before the bar boxes). MAXG raised to 640 (the roll shows up to ~500 letters).
+- A text piece must stay under ~384 px when it starts at x 640: letters past screen x 1023 wrap to the left
+  (x is masked to 11 bits); credit_items splits longer pieces.
