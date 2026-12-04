@@ -109,3 +109,9 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
 - Training manual pages: text re-laid out in two columns (the Japanese key-term underlines are dropped);
   button symbols kept as △ ○ □. Mode/target names as in the battle menus (Engines / Drive / Weapons / Armor,
   Guns / Torpedo / Mixed). Reverse: remove the tutopages hook in tools/build.py.
+- 攻撃力 / 防御 effect labels (vrm/eboxa.vrm, uen/doiefe.vrm) = "ATTACK" / "DEFENSE", kept in their own
+  boxes because the game's code (not a drawing list) places them. Not yet seen in game.
+- つづく = "To be continued..." (checked in game).
+- Location captions uen/trp_*.vrm kept: like the area cards, they already carry the game's own English line.
+- Star map (dat/smap_a.dat, vrm/chizu00.vrm 0x1FC0 words) left for later: the screen can't be opened on its
+  own for checking, and several words share pieces (大マゼラン+星+雲, 銀河+系).

@@ -48,6 +48,8 @@ SCREENS = {
     "gameover": ("dat/gameover.dat", "vrm/gameover.vrm"),
     "smap": ("dat/smap_a.dat", "vrm/chizu00.vrm"),
     "tuzuku": ("dat/a01_52_h.dat", "uen/tuzuku00.vrm"),
+    "eboxa": ("dat/spa01.dat", "vrm/eboxa.vrm"),
+    "doiefe": ("dat/a02_00_s.dat", "uen/doiefe.vrm"),
 }
 # the battle screen word sheet: loaded by every battle file and dat/default.dat (all their packets are patched)
 for _n in (["dat/spa01.dat", "dat/default.dat"] + ["dat/spa%02d.dat" % i for i in range(2, 14)] +
