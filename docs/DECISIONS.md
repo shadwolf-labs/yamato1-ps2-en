@@ -84,3 +84,13 @@ texts spell out "Wave-Motion Gun"), 雷撃性能 = "Torpedo", 敵部隊数/敵�
 ## 2026-12-04 Robot and AI voices in capitals
 Battle lines written in katakana by the game (Analyzer, the Yukikaze's computer) are in CAPITALS, as the
 Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.py.
+
+## 2026-12-04 (overnight) Picture words
+- Fleet tab 隊列 = "Rows" (matches the stats label already in organize.json; "Formation" does not fit the
+  44 px tab). Battle main menu 隊列変更 = "Formation" (room). Reverse: script/pictures/organize.tsv.
+- 第 N 部隊 in the battle unit list: 第 = "#", 部隊 = "Unit" ("#1 Unit"); the number sits between the two
+  pieces and 第 is only 16 px. Reverse: script/pictures/battle.tsv.
+- ヤマト魂 / ガミラス魂 = "YAMATO SOUL" / "GAMILAS SOUL" (the usual rendering of 大和魂); single letters as
+  syllables (YA MA TO, GA MI LA S). Reverse: script/pictures/result.tsv.
+- Formation suffix pieces 隊形 / 陣形 left blank (names read "Wing", "Line" ...). Reverse: organize.tsv.
+- Mission banners follow the map-info objectives' wording; cut at a word space (tools/banners.py TEXT).

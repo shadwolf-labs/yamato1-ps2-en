@@ -277,6 +277,8 @@ def build(out, jump=None, files_only=False):
     title.apply(a)
     captions.apply(a)
     print(picwords.apply(a), "picture words drawn (script/pictures)")
+    import banners
+    print(banners.apply(a), "mission banners")
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
               "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))

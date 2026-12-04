@@ -231,3 +231,24 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - Route to the first battle from power-on (run.py): ff:on wait:12 ff:off, Start, Start, Circle (New Game),
   Start + Circle (skip all), Cross (leave save), Circle, Circle, Start + Circle (skip chapter 1) -> fleet
   preview "Next" -> Circle -> Circle (use this fleet) -> save screen -> Cross ... -> battle intro.
+
+## Words in pictures (milestone 8, 2026-12-04) - tools/picwords.py, tools/banners.py, tools/vrmsheet.py
+- Menu screens load one .vrm each (load list inside the screen's sub-file: entries (0x01000000|sectors,
+  sector, name)): organize.dat -> menyuu01, result.dat -> menyuu02, factory.dat -> menyuu03,
+  mload/msave.dat -> menyuu04, every battle file (spa01-13, spd00-03, spx00-01) + default.dat -> menyuu00
+  (on the disc twice: DATA01 sector 806 for default.dat, DATA02 sector 0 for the battles; same bytes).
+- A vrm entry with id N is loaded at GS address 0x1AC0 + N*0x80 (title, fleet, battle screens agree).
+  Word sheets are the "32-bit 128x64" entries (4-bit 256x256 inside). Battle sheet = menyuu00 entry 3
+  (0x1C40); 0x1B40 has 通信報告, 0x1CC0 the options window heading.
+- Pieces are ready-made packets in the screen sub-files (tools/sprites.py). picwords.py draws the English
+  into the same rectangle (nothing moves); pieces drawn side by side with gaps (修 理, 攻 撃 範 囲) are
+  joined: English in free sheet space (no pixels, no packet uses it in any file of the group), first
+  packet stretched over the span, the others made zero-width. The battle sheets are nearly full: joined
+  words may be narrower than the span (centred).
+- Mission banners vrm/seyoa01-13, seyod00-03: one 4-bit 256x110 picture each, plain (not swizzled); line
+  cut in two (rows 2-19 up to x 254, rows 28-45 from x 2); the game drops ~7 px at the cut (a space
+  vanished), so banners.py cuts the English at a word space with 5 blank columns each side. The first
+  part's start varies with the line length; how the game knows is not found, so the English stays inside
+  the Japanese width.
+- Results screen special bonus ヤマト魂/ガミラス魂 = whole words + single letters (animated) + blurred glow
+  copies (picwords option blur=R).
