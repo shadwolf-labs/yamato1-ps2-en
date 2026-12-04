@@ -74,6 +74,15 @@ def _windows_of(pid):
     return sorted(found, reverse=True)
 
 
+def _game_window(pid):
+    """The window showing the game: the largest visible one that is not PCSX2's main (game list) window,
+    whose title starts with "PCSX2". The main window can appear first and be larger (1313x833 seen), so
+    picking simply the largest gave black screenshots."""
+    wins = _windows_of(pid)
+    game = [w for w in wins if w[0] > 0 and not w[2].startswith("PCSX2")]
+    return (game or [w for w in wins if w[0] > 0] or [(0, None, "")])[0][1]
+
+
 def write_png(path, w, h, rgb):
     rows = b"".join(b"\0" + rgb[y * w * 3:(y + 1) * w * 3] for y in range(h))
 
@@ -107,10 +116,7 @@ class Pcsx2:
                     self.pine = pine.Pine(self.port, timeout=2)
                 except OSError:
                     self.pine = None
-            if self.hwnd is None:
-                wins = hidden_desktop.on_desktop(lambda: _windows_of(self.proc.pid))
-                if wins and wins[0][0] > 0:
-                    self.hwnd = wins[0][1]
+            self.hwnd = hidden_desktop.on_desktop(lambda: _game_window(self.proc.pid)) or self.hwnd
             if self.pine and self.hwnd:
                 try:  # the game has booted once PINE can name it
                     if self.pine.status() == "running" and self.pine.game_id():
@@ -168,6 +174,7 @@ class Pcsx2:
     # ---------------------------------------------------------- pictures
     def shot(self, path):
         """Save a PNG of PCSX2's own window only."""
+        self.hwnd = hidden_desktop.on_desktop(lambda: _game_window(self.proc.pid)) or self.hwnd
         hwnd = self.hwnd
 
         def grab():

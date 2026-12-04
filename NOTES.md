@@ -126,3 +126,21 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   Same command style as the PS1 chapter controllers (`10 00 9E 00 ENTRY`, `1D 02 9E 00`, `0E 00 00 00 MODE`).
 - Plan for jumps: find where script variables live in memory (PINE), then set the scene number before scena.dat
   reads it (a memory poke: no disc change), or patch the default on test discs only.
+
+## English text (milestone 3, 2026-12-04)
+- Record fields checked by poking a live message: w4 = texture width read from the glyph cell (1/16 px, 0x120 =
+  18 px), x0..x1 = width on screen; the cache's u for a cell is cell x + 1 px (runtime w6 = 0xB50 for cell 9),
+  so glyph pixels are read from column 1 of the 20-px cell.
+- Lines in the dialogue box: line 1 starts after the speaker name (x 0x5A0 for a 5-cell name), next lines at
+  0x120, y steps 0x90; text appears letter by letter (one record at a time).
+- English letters: tools/enfont.py draws ! to ~ from DejaVu Sans Bold 14 px into 94 unused font cells
+  (1571-1637, 1520-1532, 1551-1553, 1063-1070; 170 cells are never used by any message) -> tools/enfont.json
+  (cell, width). tools/entext.py makes records (word wrap, one record per letter, spaces = no record) and
+  appends a message at the end of its scene file, repointing the file's offset-table word.
+- Scene files are loaded into the game's heap (block header "C0 DE 75 00" right after the file in memory), sized
+  by the reference's sector count, so a grown file just takes a bigger block (heap room: check in milestone 12).
+- PCSX2 screenshots: the main (game list) window can appear before the game window and is bigger; picking the
+  largest window gave black 1313x833 shots. pcsx2_ctl now picks the window whose title doesn't start "PCSX2".
+- Checked: test disc with the font + Dessler's first line in English (appended, file grown 71 -> 74 sectors and
+  moved): the line shows in the box, wraps over 3 lines, Japanese lines before/after unchanged
+  (captures/m3/m3_line.png).

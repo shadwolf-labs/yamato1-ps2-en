@@ -12,3 +12,13 @@ docs/PLAN.md ("Decisions made").
 | 2026-12-03 | Kanji in the glyph table identified automatically, then the ~620 most used checked by eye (34 fixed); rare kanji may still be wrong | 1,270 kanji by hand would take hours; errors show up during translation | tools/glyph_fixes.tsv |
 | 2026-12-03 | Script spreadsheet / Japanese dumps stay out of git (work/) | they contain the game's text (same rule as the PS1 project) | .gitignore |
 | 2026-12-03 | Overnight work continued into milestones 1-2 (disc rebuild, data map) but no English written into the game | the brief says not to translate or patch yet; these milestones change nothing in the game | n/a |
+
+## 2026-12-04 English letter font: DejaVu Sans Bold 14 px
+Proportional letters (user decision 3) drawn from DejaVu Sans Bold (free licence, same family as the PS1
+project's fonts) at 14 px, 1 px extra spacing, space 5 px; it matches the weight of the game's Japanese.
+Reverse: change TTF/SIZE in tools/enfont.py and rebuild.
+
+## 2026-12-04 English messages are appended at the end of their file
+A translated message is written after the file's last data and the file's offset table repointed; the
+Japanese records stay in place unused. Simplest and safe (nothing else moves); costs some heap space.
+Reverse: rewrite files compactly instead (milestone 5 build can do this if memory gets tight).
