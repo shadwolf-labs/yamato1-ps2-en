@@ -20,12 +20,12 @@ import sys
 
 
 def parse(d):
-    """N entries, each a texture (first byte 0x1B, 20 bytes) or a palette (0x1C, 12 bytes)."""
+    """Entries from offset 4, each a texture (first byte 0x1B, 20 bytes) or a palette (0x1C, 12 bytes),
+    until an end entry (0x1A)."""
     assert d[:4] == b"VM01"
-    n = struct.unpack_from("<I", d, 4)[0]
     tex, pals = [], []
     p = 4
-    for _ in range(n):
+    while d[p] != 0x1A:
         if d[p] == 0x1B:
             _t, psm, ident, w, h, _z, bw, bh, off = struct.unpack_from("<BBHHHIHHI", d, p)
             tex.append({"psm": psm, "id": ident, "w": w, "h": h, "off": off, "entry": p})

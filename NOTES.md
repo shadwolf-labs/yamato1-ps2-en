@@ -201,3 +201,12 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - Copyright line (y 395-413): (c) 1ac0 (192,236) x2, 東北新社 1bc0 (94,236), BANDAI 1bc0 (2,200), 2004
   1bc0 (102,200). We merge BANDAI+2004 into one piece (original pixels), move the line up 8 px and use the
   freed packet for "Translation by shadwolf-labs" at y 408-422.
+
+## Crew captions (milestone 8, 2026-12-04) - tools/captions.py
+- Prologue crew introductions (通信長 相原 義一 ...) are 4-bit pictures uen/opt_a00a/b/d.vrm (256x252, three
+  captions each: caption k = rows 42k..42k+40 then its rest at rows 128+42k..; palette: index 0 white ..
+  13 dark, 14/15 see-through; in opt_a00d 14 is opaque black) and uen/opt_a00c.vrm texture 1 (216x52, Shima).
+  Drawn by packets in dat/a00_04_h.dat and a00_05_h.dat at GS 0x3540 (0x35C0 for opt_a00c); one packet set
+  per picture loaded there, same rows. vrm files end their entry list with 0x1A (no count; vrm.parse fixed).
+- Other text pictures found: uen/area_*.vrm (place cards, Japanese + the game's own English line),
+  uen/e_title.vrm (the game's English card, kept: decision 6).

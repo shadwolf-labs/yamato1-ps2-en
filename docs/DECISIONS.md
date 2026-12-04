@@ -47,3 +47,14 @@ same Japanese width.
   pixels themselves are untouched (BANDAI and 2004 share one piece now). "宇宙戦艦" and the ヤマト logo stay
   (decision 1 changes only the title line).
 - Reverse: drop `title.apply(a)` from tools/build.py (or change TEXT / MENU / CREDIT in tools/title.py).
+
+## 2026-12-04 Crew captions in English, one line: small title, large name
+"Comms Chief  Yoshikazu Aihara" etc. (DejaVu Sans Bold Oblique, white, right edge at x 410, smaller letters
+for the longest ones). Titles from the glossary: Comms Chief, Deputy Combat Chief, Deputy Navigation Chief,
+Ship's Doctor, Multi-Purpose Analysis Robot, Radar Chief / Life Group Chief, Navigation Chief, Science
+Officer, Combat Chief / Acting Captain; 佐渡酒造 = Sakezo Sado.
+Reverse: drop `captions.apply(a)` from tools/build.py, or edit PICTURES in tools/captions.py.
+
+## 2026-12-04 Place-name cards (uen/area_*.vrm) left as they are for now
+They already carry the game's own English line under the Japanese (e.g. "Jupiter IV 'Callisto' Orbit").
+Replacing the Japanese line too is possible later; noted in progress.md for the user.
