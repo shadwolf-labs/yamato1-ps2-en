@@ -75,5 +75,15 @@ can reuse them (same engine family expected: check when we get there).
 8. **GitHub repository name** (needed only at release): e.g. `shadwolf-labs/yamato1-ps2-en` (the PS1 one is
    `yamato1-psx1-en`).
 
-## Decisions made
-- (none yet)
+## Decisions made (user, 2026-12-04)
+1. Title line: "Reminiscences of Iscandar".
+2. Movie subtitles drawn in-game during playback (not re-encoded).
+3. Proportional English letters (one record per letter).
+4. Japanese names as before; 暗黒星団帝国 = "Dark Nebula Empire"; new names listed in docs/GLOSSARY.md.
+5. Burned-in movie text (SCEN_OP credits, SCEN_Y01 titles): English captions on a black box, drawn in-game over
+   the movie like the subtitles (no re-encoding). (Recommended; user asked how it is done, answer given.)
+6. The game's own English title card stays as the developers wrote it.
+7. No real PS2: testing is PCSX2 only. Compensate: stick to how the game already does things (its own text
+   records, font cache, file loading), keep memory and timing margins, and test with PCSX2's most accurate
+   settings where they matter.
+8. Repository: shadwolf-labs/yamato1-ps2-en (publish only when the user says so).
