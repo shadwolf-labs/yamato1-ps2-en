@@ -1,5 +1,31 @@
 # Progress
 
+## 2026-12-04 - Milestones 3, 4, 5 (first English, scene jumps, script tools + prologue)
+
+**Finished**
+- M3: English letters (DejaVu Sans Bold 14 px, proportional) in 94 unused font cells; first line in English.
+- M4: scene jumps through the developers' scene player: tools/jump.py; jump numbers in docs/scenes.md.
+- M5: tools/catalog.py, tools/build.py (all English -> test disc, --jump), tools/scene_text.py, tools/logmap.py;
+  prologue (a00) translated in script/en/a00.json: Dessler's speech, the hospital, the briefing, the Hill of
+  Heroes, the recruits, departure, plus the chapter-end menu and the dialogue log. Checked in PCSX2.
+- Disc rebuild now grows DATA11 in place (3.69 GB test disc instead of 4.45 GB); tools/ps2/isocheck.py.
+- 15 misread kanji fixed in the glyph table (航/散/標/防/話/罰/親/任/幸/忘/軽/秀/経/派/模).
+
+**Learned**
+- Speakers are in the scene scripts (var 0x82 = line, 0x87 = name); the box holds 5 lines.
+- The chapter files carry the dialogue log as one-row pieces; record screen width can be smaller than the
+  texture width, which narrows letters cleanly (used to fit long log blocks).
+
+**Didn't work**
+- Black screenshots: PCSX2's main window was being captured; fixed (pick the game window).
+- Pointing the boot script's memory-card check at the scene player: black screen (the check is needed).
+- Battle message files (spaNN/spdNN) are containers with messages shared by several inner scripts: not yet
+  handled (milestone 8).
+
+**Needs the user** - nothing new. Review of the prologue can start whenever you like (2 scenes per viewing).
+
+**Next step** - M6 title screen (picture), then menus/pictures (M8) and chapter translations (M7, for review).
+
 ## 2026-12-03 - Setup, investigation, milestones 1-2 (no translation, nothing changed in the game)
 
 **Finished**
