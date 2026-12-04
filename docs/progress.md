@@ -74,6 +74,19 @@ chapter jump loops back to its menu, and the hidden developers' menu (DATA00 sec
 game prologue instead. Next idea: find the script variable that picks the battle and set it on the jump
 disc, or play past the training.
 
+**Built and tested (later the same morning)**: tools/battlesubs.py, part of the same added program block as
+the movie subtitles. A test line ("Test: battle radio subtitle...") appears in the help line when a voice
+starts, and the help line's own text comes back afterwards (screenshots captures/m11; letter cache counts
+identical before and after). Checked in the training battle, at the fleet screen and in a real battle
+(stage 3, reached with a new test-disc jump, jump.py stage:N). In the real battle the radio REPORTS
+("New enemy picked up on radar!!") open a Comm Report window with the text, so they need no subtitle.
+Decision (docs/DECISIONS.md): subtitles only for orders and chatter (events 0-20 and 39-73, ~885 clips).
+Now: single-clip transcripts of those clips (Whisper), then English for each.
+- Also fixed: the battle help line showed "SELECTボタン" (the game's "button" label after the SELECT icon).
+- Disk: C: was full. At your request I deleted the old test discs (test_a01, test_cap, test_ui2, test_all,
+  test_v: ~18 GB), old memory dumps and joined audio. Now ~22 GB free. From now on I delete test discs as
+  soon as they're no longer needed and reuse test_j.iso.
+
 **For you (no decision needed yet)**: the battle radio voices can be turned off in the battle Options
 ("Comm Report Voices"); subtitles would follow that switch.
 
