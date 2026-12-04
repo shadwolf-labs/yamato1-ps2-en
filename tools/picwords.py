@@ -195,6 +195,18 @@ def draw(text, w, h, opts):
     return area
 
 
+def inker(regions):
+    """How a sheet region stores ink -> (function ink 0..1 -> indices, background index). Most sheets: 0 =
+    see-through, ink rising to the region's highest index. Some (crew captions, つづく): 0 = white ... 13 =
+    near black, 14 = see-through; there full ink is 0."""
+    px = np.concatenate([r.ravel() for r in regions])
+    bg = int(np.bincount(px, minlength=16).argmax())
+    if bg >= 14:
+        return (lambda c: np.where(c < 0.08, bg, np.rint((1 - c) * 13)).astype(np.uint8)), bg
+    top = int(px.max()) or 15
+    return (lambda c: np.rint(c * top).astype(np.uint8)), 0
+
+
 def repoint(dat, s, tbp, uv, xy):
     """Rewrite packet S of DAT (bytearray): picture TBP, rectangle UV, screen rectangle XY."""
     lo = struct.unpack_from("<I", dat, s["off"])[0]
@@ -241,11 +253,12 @@ def apply(a, only=None):
         for tbp, rects, text, opts in specs:
             img = sh[tbp][1]
             top = max(int(img[r[1]:r[3], r[0]:r[2]].max()) for r in rects) or 15
+            ink, bg = inker([img[r[1]:r[3], r[0]:r[2]] for r in rects])
             for u0, v0, u1, v1 in rects:
-                img[v0:v1, u0:u1] = 0
+                img[v0:v1, u0:u1] = bg
             if len(rects) == 1:
                 u0, v0, u1, v1 = rects[0]
-                img[v0:v1, u0:u1] = np.rint(draw(text, u1 - u0, v1 - v0, opts) * top).astype(np.uint8)
+                img[v0:v1, u0:u1] = ink(draw(text, u1 - u0, v1 - v0, opts))
             else:
                 joins.append((tbp, rects, text, opts, top))
             n += 1
@@ -361,8 +374,8 @@ def apply_shared(a):
                 img = sh[tbp][1]
                 if not (img[v0:v1, u0:u1] == want[(tbp, rects[0])]).all():
                     continue
-                top = int(img[v0:v1, u0:u1].max()) or 15
-                img[v0:v1, u0:u1] = np.rint(draw(text, u1 - u0, v1 - v0, opts) * top).astype(np.uint8)
+                ink, _ = inker([img[v0:v1, u0:u1]])
+                img[v0:v1, u0:u1] = ink(draw(text, u1 - u0, v1 - v0, opts))
                 hit = True
             if hit:
                 for t, img in sh.values():
