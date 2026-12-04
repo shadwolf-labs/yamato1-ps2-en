@@ -82,6 +82,16 @@ identical before and after). Checked in the training battle, at the fleet screen
 ("New enemy picked up on radar!!") open a Comm Report window with the text, so they need no subtitle.
 Decision (docs/DECISIONS.md): subtitles only for orders and chatter (events 0-20 and 39-73, ~885 clips).
 Now: single-clip transcripts of those clips (Whisper), then English for each.
+- **Done (afternoon)**: English for all 881 order/chatter clips (script/battlevoices.tsv, made by
+  work/bv_en.py from single-clip Whisper transcripts in work/audio/bv_ja.tsv), using the battle menus'
+  terms (Wing/Multi/Tandem/Solid/Wedge/Wall/Line/Hexagon formation, cruise/battle mode, item names).
+  Checked in PCSX2 on the stage-3 test disc: choosing Cruise mode shows "Yamato, switching to cruise mode."
+  in the help line and the help line returns afterwards; at the fleet screen the officer's suggestion shows
+  for the whole clip (the screen sets its own help text meanwhile: the subtitle now stays on top and the
+  screen's text comes back after). Letter cache checked balanced after both.
+- Fixed: item 消火ユニット was "Fire Control Unit" (that means gun aiming); now "Extinguisher Unit".
+- For you, later: the Japanese transcripts are machine-made; lines worth checking by ear are listed in
+  work/audio/bv_ja.tsv (e.g. event 39/68/72 cries, a few garbled ones I translated from context or skipped).
 - Also fixed: the battle help line showed "SELECTボタン" (the game's "button" label after the SELECT icon).
 - Disk: C: was full. At your request I deleted the old test discs (test_a01, test_cap, test_ui2, test_all,
   test_v: ~18 GB), old memory dumps and joined audio. Now ~22 GB free. From now on I delete test discs as
