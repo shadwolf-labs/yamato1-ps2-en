@@ -1,0 +1,21 @@
+# Star map (dat/smap_a.dat, vrm/chizu00.vrm sheet 0x1FC0). Words built from shared pieces (星, 系, 回想...) are
+# joined ("near": the pieces touch; each word has a shadow copy in another palette). Not yet seen in game:
+# checked on an offline drawing of the screen's packets (work/smapview.py).
+1fc0	126,0,180,14	Gamilas
+1fc0	182,0,238,14	Sanzar
+1fc0	0,38,28,52	Earth
+1fc0	94,38,122,52	Sun
+1fc0	124,38,208,52	Iscandar
+1fc0	0,0,82,14;84,0,124,14	Asteroid Belt	near
+1fc0	30,38,44,52;46,38,60,52	Mars	near w=34
+1fc0	78,38,92,52;46,38,60,52	Jupiter	near w=46
+1fc0	62,38,76,52;46,38,60,52	Saturn	near w=42
+1fc0	0,16,44,36;46,16,68,36	Solar System	near italic w=84
+1fc0	70,16,114,36;46,16,68,36	Milky Way	near italic w=80
+1fc0	116,16,218,36;46,16,68,36	Sanzar System	near italic
+1fc0	116,16,194,36;196,16,218,36;46,16,68,36	Sanzar System	near italic
+1fc0	0,54,104,74;196,16,218,36;106,54,128,74	Magellanic Cloud	near italic
+1fc0	130,54,168,72;220,16,228,20;210,38,218,50	Memory-1	near italic
+1fc0	130,54,168,72;220,16,228,20;240,2,256,14	Memory-2	near italic
+1fc0	130,54,168,72;220,16,228,20;220,38,236,50	Memory-3	near italic
+1fc0	130,54,168,72;220,16,228,20;238,38,254,50	Memory-4	near italic

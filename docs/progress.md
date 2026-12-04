@@ -27,11 +27,9 @@
 
 **Not yet seen in game** (drawn, reasonable guesses): results screen, production screen, battle main menu,
 save slot list (no memory card in the test copy), game over ("MISSION FAILED"), recap pages (need a save),
-Attack/Defense labels.
+Attack/Defense labels, star map (drawn in English and checked on an offline drawing of the screen only).
 
 **Still Japanese**
-- Star map words (dat/smap_a.dat, vrm/chizu00.vrm): words share pieces and the screen can't be opened on its
-  own for checking; needs the chapter flow (a save would help).
 - Operation Thunder King document page in the prologue briefing (uen/raioh01.vrm): long text picture.
 - 7 lines per battle file without a pointer.
 - Picture groups looked at with nothing to do: espa/espy, wef, rogo, doiawa, ikari, e_title (already
@@ -39,8 +37,7 @@ Attack/Defense labels.
 - Also looked at, nothing to do: c*, em*, hm*, se/sf/sg, henssf/henssg, meinsf/meinsg, ebs, epe, hmapd
   (ship/character textures and maps).
 
-**Next step**: star map (needs a way to reach it: maybe a save file made with the chapter-end save option),
-then the briefing document; then milestone 9+ per docs/PLAN.md.
+**Next step**: milestone 9+ per docs/PLAN.md; the briefing document page if wanted.
 
 **Needs the user** (nothing blocking)
 - Disk space ran out tonight (C: was full). I deleted only the three jump discs I'd made in the last hour

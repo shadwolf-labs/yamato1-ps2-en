@@ -301,26 +301,50 @@ def apply(a, only=None):
             busy[t][v:v + h, u:u + run] = True
             return t, u, v, run
 
-        def span_of(tbp, rects, text):
+        used = set()
+
+        def span_of(tbp, rects, text, opts):
+            """Packets of the first piece and their partners. Default: partners on the same line with the
+            same palette, the nearest to the right. "near": partners that touch the previous piece (gap
+            -4..12 px, up to 10 px higher or lower; same palette preferred: a shadow copy may use another),
+            each packet used once; a first piece without partners there is another word's, and is skipped."""
+            near = "near" in opts
             spans = []
             for sub in S:
-                firsts = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == rects[0]]
+                firsts = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == rects[0] and s["off"] not in used]
                 for f in firsts:
                     last, hidden = f, []
                     for r in rects[1:]:
-                        cands = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == r and
-                                 s["tex0hi"] == f["tex0hi"] and s["xy"][1] == f["xy"][1] and s["xy"][0] > last["xy"][0]]
+                        if near:
+                            cands = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == r and s["off"] not in used
+                                     and s["off"] not in {h["off"] for h in hidden}
+                                     and -4 <= s["xy"][0] - last["xy"][2] <= 12 and abs(s["xy"][1] - last["xy"][1]) <= 10]
+                            cands.sort(key=lambda s: (s["tex0hi"] != f["tex0hi"], abs(s["xy"][1] - last["xy"][1]),
+                                                      abs(s["xy"][0] - last["xy"][2])))
+                        else:
+                            cands = [s for s in S[sub] if s["tbp"] == tbp and uvkey(s) == r and
+                                     s["tex0hi"] == f["tex0hi"] and s["xy"][1] == f["xy"][1] and s["xy"][0] > last["xy"][0]]
+                            cands.sort(key=lambda s: s["xy"][0])
                         if not cands:
-                            raise SystemExit("picwords: no partner for %s piece %s in %s" % (text, r, sub))
-                        last = min(cands, key=lambda s: s["xy"][0])
+                            break
+                        last = cands[0]
                         hidden.append(last)
+                    if len(hidden) < len(rects) - 1:
+                        if near:
+                            continue
+                        raise SystemExit("picwords: no partner for %s piece %s in %s" % (text, rects[len(hidden) + 1], sub))
+                    if near:
+                        used.update([f["off"]] + [h["off"] for h in hidden])
                     spans.append((sub, f, last, hidden))
+            if not spans:
+                raise SystemExit("picwords: no packets for %s" % text)
             return spans
-        joins = [(tbp, rects, text, opts, top, span_of(tbp, rects, text)) for tbp, rects, text, opts, top in joins]
+        joins = [(tbp, rects, text, opts, top, span_of(tbp, rects, text, opts)) for tbp, rects, text, opts, top in joins]
         joins.sort(key=lambda j: -max(l["xy"][2] - f["xy"][0] for _, f, l, _ in j[5]))
         for tbp, rects, text, opts, top, spans in joins:
             h = rects[0][3] - rects[0][1]
             full = int(max(l["xy"][2] - f["xy"][0] for _, f, l, _ in spans))
+            full = next((int(o[2:]) for o in opts if o.startswith("w=")), full)    # "w=N": N px wide on screen
             t, u, v, w = place(full, h, tbp)
             sh[t][1][v:v + h, u:u + w] = np.rint(draw(text, w, h, opts) * top).astype(np.uint8)
             shift = 0 if "left" in opts else (full - w) // 2
