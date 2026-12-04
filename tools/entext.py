@@ -49,6 +49,9 @@ LINE_Y = 0x90
 FIRST_X = 0x5A0       # after "Name:" (5 Japanese cells)
 INDENT = 0x120
 MAX_X = 0x120 * 19
+# Some menus (the fleet screen's class name) ignore record x and pack letters by their widths: there a space
+# must be a letter too. True = spaces become records of the game's glyph 0 (a blank cell).
+SPACES = False
 
 
 def width(text):
@@ -90,6 +93,8 @@ def records(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X, y0=0, squeeze=Non
             x = center[0] + (center[1] - center[0] - int(width(line) * UNIT * f)) // 2
         for tok in tokens(line):
             glyph, px = info(tok)
+            if glyph is None and SPACES:
+                glyph = 0
             tw = px * UNIT
             w = int(tw * f)
             if glyph is not None:

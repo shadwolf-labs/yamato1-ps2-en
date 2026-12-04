@@ -148,19 +148,22 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
             if center:
                 first, indent, max_x = center[0], center[0], center[1]
             parts = en[m["key"]].split("\n")
-            if not scene and not center and len(parts) == len(m["lines"]) > 1:
+            if not scene and not center and len(parts) == len(m["lines"]):
                 # hand-broken menu text, one English line per Japanese line: each starts where its
                 # Japanese line did (quiz answers, lists), narrowed if wider than the message
-                rec, wrapped = per_line(parts, m["lines"], max_x, y0, step)
+                segs = line_segments(data, int(m["off"], 16)) if "\t" in en[m["key"]] else None
+                rec, over = per_line(parts, m["lines"], max_x, step, segs=segs)
+                if over:
+                    report["menu text wider/longer than the Japanese"].append(m["key"])
             else:
                 rec = records(en[m["key"]], first, indent, max_x, y0, step, center=center)
                 wrapped = entext.wrap(en[m["key"]], first, indent, max_x)
-            nlines = len(wrapped)
-            if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
-                report["too many lines"].append("%s (%d)" % (m["key"], nlines))
-            if not scene and (nlines > len(m["lines"]) or
-                              max(x + entext.width(t) * entext.UNIT for x, t in wrapped) > max_x):
-                report["menu text wider/longer than the Japanese"].append(m["key"])
+                nlines = len(wrapped)
+                if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
+                    report["too many lines"].append("%s (%d)" % (m["key"], nlines))
+                if not scene and (nlines > len(m["lines"]) or
+                                  max(x + entext.width(t) * entext.UNIT for x, t in wrapped) > max_x):
+                    report["menu text wider/longer than the Japanese"].append(m["key"])
         if rec not in placed:
             placed[rec] = end
             data[end:end + len(rec)] = rec
@@ -173,15 +176,49 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
     return bytes(data)
 
 
-def per_line(parts, lines, max_x, y0, step):
-    out, wrapped = b"", []
+def line_segments(data, off):
+    """Start x of each run of letters on each line of a Japanese message (a gap wider than a letter
+    starts a new run: two columns on one line), lines in order of y."""
+    rows = {}
+    p = off
+    while struct.unpack_from("<I", data, p)[0] != 0xFFFFFFFF:
+        w = struct.unpack_from("<20I", data, p)
+        rows.setdefault(w[13], []).append((w[12], w[16]))
+        p += 80
+    out = []
+    for y in sorted(rows):
+        xs = sorted(rows[y])
+        starts = [xs[0][0]]
+        for (a0, a1), (b0, b1) in zip(xs, xs[1:]):
+            if b0 - a1 > 0x120:
+                starts.append(b0)
+        out.append(starts)
+    return out
+
+
+def per_line(parts, lines, max_x, step, min_scale=0.85, segs=None):
+    """One English line per Japanese line, each where its Japanese line was; a line wider than the
+    message is drawn narrower (down to MIN_SCALE, then it runs over). A tab in a line splits it into
+    pieces placed at the Japanese line's runs (SEGS, from line_segments). Returns (records, ran over)."""
+    out, over = b"", False
     for i, (t, l) in enumerate(zip(parts, lines)):
-        r = bytearray(records(t, l[0], l[0], 1 << 20, y0 + i * step, step, squeeze=max_x)[:-16])
-        if i and r:
-            struct.pack_into("<I", r, 0, struct.unpack_from("<I", r, 0)[0] | 0x10)   # new line mark
-        out += r
-        wrapped.append((l[0], t))
-    return out + struct.pack("<I", 0xFFFFFFFF) + bytes(12), wrapped
+        pieces = t.split("\t")
+        xs = segs[i] if segs and len(segs[i]) == len(pieces) else [l[0]] * len(pieces)
+        if len(pieces) > 1 and xs[1:] == xs[:1] * (len(pieces) - 1):
+            pieces, xs = [" ".join(pieces)], [l[0]]
+        first = True
+        for k, (piece, x) in enumerate(zip(pieces, xs)):
+            right = xs[k + 1] - 0x90 if k + 1 < len(xs) else max_x
+            w = entext.width(piece) * entext.UNIT
+            f = 1.0 if x + w <= right or not w else max(min_scale, (right - x) / w)
+            over |= x + w * f > right + 1
+            r = bytearray(records(piece, x, x, 1 << 20, l[2], step, scale=f)[:-16])
+            if i and first and r:
+                struct.pack_into("<I", r, 0, struct.unpack_from("<I", r, 0)[0] | 0x10)   # new line mark
+            if r:
+                first = False
+            out += r
+    return out + struct.pack("<I", 0xFFFFFFFF) + bytes(12), over
 
 
 def centred(lines):
@@ -193,6 +230,9 @@ def centred(lines):
     if max(mids) - min(mids) > 0x120:
         return None
     return min(l[0] for l in lines), max(l[1] for l in lines)
+
+
+PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
@@ -224,7 +264,9 @@ def build(out, jump=None, files_only=False):
             # check shows how the game loads them (docs/DECISIONS.md)
             continue
         scene = re.match(r"dat/[ad]\d\d_", name) is not None
+        entext.SPACES = name in PACKED
         new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
+        entext.SPACES = False
         if new is not None:
             a.replace(name, new)
             changed += 1

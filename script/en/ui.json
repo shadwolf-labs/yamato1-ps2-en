@@ -1,6 +1,6 @@
 {
  "_scene": "Menus and small screens: options (title.dat), the Aida quiz, mission list (smap_a), factory, battle results, save/load (mload), a few battle callouts (r00_*).",
- "title:ffd0": "Game Speed\nVibration\nComm Report Voices\nShow Route Trail\nAlways Show HP Gauges\nRestore Defaults\nConfirm",
+ "title:ffd0": "Game Speed\nVibration\nComm Report Voices\nShow Route Trail\nAlways Show HP\nRestore Defaults\nConfirm",
  "title:10f30": "Fast",
  "title:10f90": "Normal",
  "title:10ff0": "Slow",

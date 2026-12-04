@@ -120,7 +120,9 @@ def relative_tables(sub, msgs):
     bases = [b for b, k in bases.most_common(16) if k >= 2]
     if not bases:
         return
-    by_off = {o: m for o, m in missing}
+    # runs may pass through messages that already have a pointer: a chance absolute match can sit in
+    # the middle of a relative table (sbattle.dat: 0x9930 is both a message and a table word)
+    by_off = {int(m["off"], 16): m for m in msgs}
     best = {}       # table word index -> (run length, base, message)
     for base in bases:
         # a table: a run of at least 3 consecutive words, each one (word + base) a message without a pointer
@@ -141,12 +143,16 @@ def relative_tables(sub, msgs):
     # evenly spaced messages also line up under a base shifted by the spacing, over a shorter run: the
     # longest run decides each word
     won = collections.Counter(v[2] for v in best.values())
+    best = {j: v for j, v in best.items() if won[v[2]] >= 5}   # a base left with a few words: chance
     for j in sorted(best):
         k, _, base, mm = best[j]
-        if won[base] < 5:       # a base left with a few words after the real tables took theirs: chance
-            continue
+        if mm["ptr"] is not None and not mm.get("ptrs"):
+            a = int(mm["ptr"], 16) // 4
+            if a not in best and {W[a - 1], W[a + 1]} & set(by_off):
+                continue        # a real absolute pointer, in a table of them: keep it
+            mm["ptr"] = None    # its 'pointer' was a lone word that happened to match (or in this table)
         mm.setdefault("ptrs", []).append(["%x" % (j * 4), "%x" % base])
-    for _, m in missing:
+    for m in msgs:
         if m.get("ptrs"):
             m["ptr"] = m["ptrs"][0][0]
 
