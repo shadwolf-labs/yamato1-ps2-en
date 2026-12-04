@@ -32,6 +32,7 @@ Subtitles: script/movies.json {"REM_00": [[start, end, "English"], ...]}, times 
   from moviesubs import apply; apply(archives)           in tools/build.py
 """
 import json
+import math
 import os
 import re
 import struct
@@ -45,6 +46,7 @@ sys.path.insert(0, os.path.join(HERE, "ps2"))
 import mipsasm  # noqa: E402
 
 SUBS = os.path.join(HERE, "..", "script", "movies.json")
+CREDITS = os.path.join(HERE, "..", "script", "credits.json")
 TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
 ENABLED = os.environ.get("YM_MOVIESUBS") != "0"     # YM_MOVIESUBS=0 builds without movie subtitles
 
@@ -65,7 +67,7 @@ TOPBAR = (16, 60)   # the top bar, cleared too: English for burned-in Japanese t
 TOP = 26            # top of a caption's cell in the top bar
 WRAP = 576          # widest line
 CENTRE = 320
-MAXG = 400          # sprites (letters and boxes) per frame
+MAXG = 640          # sprites (letters and boxes) per frame
 
 GAME_END = 0x605CC0 # end of the game's data (.bss end) = old heap start
 ORG = 0x605D00      # our block: the start-up code's clearing loop also writes the 16 bytes at GAME_END
@@ -213,12 +215,12 @@ def layout(item, table, letterbox):
         x = opt["x"] if opt.get("align") == "left" else opt.get("x", CENTRE) - w // 2
         parts.append(("text", x, y, line))
         y += step
-    return f0, f1, opt.get("scroll", 0), parts
+    return f0, f1, (opt.get("scroll", 0), opt.get("vscroll", 0)), parts
 
 
 def records(subs, table, letterbox):
     """One movie's list -> bytes. Header (10 x u16): flags (3 = clear both black bars every frame), bottom
-    bar x0, y0, x1, y1, top bar x0, y0, x1, y1, 0. Then per subtitle (6 x u16) start, end, size, parts, scroll (1/16 px per frame), 0, and
+    bar x0, y0, x1, y1, top bar x0, y0, x1, y1, 0. Then per subtitle (6 x u16) start, end, size, parts, scroll left, scroll up (1/16 px per frame; scrolling up clips to rows 60..419), and
     its parts: box = x0, y0, 0x8000, x1, y1; text = x, y, letters, letters (padded to even). x are + BIAS.
     Ends with start 0xFFFF. Subtitles may overlap in time (all due ones are drawn)."""
     out = bytearray(struct.pack("<10H", 3 if letterbox else 0, BIAS, BAR[0], BIAS + 640, BAR[1],
@@ -232,7 +234,8 @@ def records(subs, table, letterbox):
             else:
                 chars = p[3].encode("ascii")
                 body += struct.pack("<3H", p[1] + BIAS, p[2], len(chars)) + chars + (b"\0" if len(chars) % 2 else b"")
-        out += struct.pack("<6H", f0, f1, 12 + len(body), len(parts), int(round(scroll * 16)), 0) + body
+        out += struct.pack("<6H", f0, f1, 12 + len(body), len(parts), int(round(scroll[0] * 16)),
+                           int(round(scroll[1] * 16))) + body
     return bytes(out + struct.pack("<6H", 0xFFFF, 0xFFFF, 12, 0, 0, 0))
 
 
@@ -241,6 +244,111 @@ def load():
         return {}
     data = json.load(open(SUBS, encoding="utf-8"))
     return {k: v for k, v in data.items() if not k.startswith("_") and v}
+
+
+def credit_items(table):
+    """script/credits.json -> {movie: [subtitle items]}: one item per piece of text, timed so the English
+    moves with the Japanese credits (see the _note there)."""
+    if not os.path.exists(CREDITS):
+        return {}
+    data = json.load(open(CREDITS, encoding="utf-8"))
+    out = {}
+    op = data.get("SCEN_OP")
+    if op:                                  # crawl to the left: x on screen at movie frame m = s - v * (m + 1)
+        v, step = op["speed"], round(op["speed"] * 16) / 16
+        items = []
+        op_drift = [0]
+
+        def piece(sx, y, text):
+            words, cur = text.split(" "), ""
+            for wd in words:                # a piece must stay under 384 px (letters past x 1023 wrap)
+                t = (cur + " " + wd) if cur else wd
+                if cur and width(t, table) > 360:
+                    piece1(sx, y, cur)
+                    sx += width(cur + " ", table)
+                    cur = wd
+                else:
+                    cur = t
+            if cur:
+                piece1(sx, y, cur)
+
+        def piece1(sx, y, text):
+            m0 = int(math.ceil((sx - 640) / v - 1))
+            x0 = int(round(sx - v * (m0 + 1)))
+            m1 = m0 + int(math.ceil((x0 + width(text, table) + 4) / step)) + 1
+            items.append([m0 / FPS, m1 / FPS, text, {"x": x0, "align": "left", "y": y, "lines": 1,
+                                                     "wrap": 4000, "scroll": step}])
+
+        last = -10 ** 6
+        for sx, rows in op["blocks"]:
+            # side by side (role, then its names) or, for one role, stacked (role over the names): the
+            # narrower; a block that would touch the one before moves right (the drift is printed)
+            side = [(0, r[0], 0, r[1]) for r in rows]
+            roles = [r[0] for r in rows if r[0]]
+            if len(roles) == 1 and len(rows) == 2:
+                stacked = [(0, roles[0], 0, ""), (0, "", 0, ", ".join(r[1] for r in rows))]
+            elif len(roles) == 1:
+                stacked = [(0, roles[0], 0, ""), (0, "", 0, rows[0][1])]
+            else:
+                stacked = None
+            nx = [width(r[0], table) + 14 if r[0] else None for r in rows]
+            nx = [n if n is not None else (nx[0] or 0) for n in nx]
+            w_side = max(n + width(r[1], table) for n, r in zip(nx, rows))
+            w_st = max(width(roles[0], table), max(width(t[3], table) for t in stacked)) if stacked else 10 ** 6
+            x = max(sx, last + 28)
+            op_drift[0] = max(op_drift[0], x - sx)
+            if os.environ.get("YM_CREDDEBUG"):
+                print(sx, x - sx, min(w_side, w_st), rows[0][0])
+            if w_st < w_side:
+                for (_, role, _, names), y in zip(stacked, op["rows"]):
+                    if role:
+                        piece(x, y, role)
+                    if names:
+                        piece(x, y, names)
+                last = x + w_st
+            else:
+                for (_, role, _, names), y, n in zip(side, op["rows"], nx):
+                    if role:
+                        piece(x, y, role)
+                    piece(x + n, y, names)
+                last = x + w_side
+        out["SCEN_OP"] = items
+        if op_drift[0] > 150:
+            print("credits: opening English up to %d px behind the Japanese" % op_drift[0])
+    fr = data.get("SCEN_F")
+    if fr:                                  # roll upwards: a line at roll row r is at buffer row
+        v, m00 = fr["speed"], fr["first_frame"]   # r + 60 - v * (m - first_frame) at movie frame m
+        stop, end = fr["stop"], fr["end"]
+        ystop = lambda r: r + 60 - v * (stop - m00)
+        items = []
+        bx0, br0, bx1, br1 = fr["box"]
+        m0 = int(math.floor(m00 + (br0 - 360) / v))
+        y0 = int(round(br0 + 60 - v * (m0 - m00)))
+        items.append([m0 / FPS, stop / FPS, "", {"box": [bx0, y0, bx1, y0 + br1 - br0], "vscroll": v}])
+        items.append([stop / FPS, end / FPS, "", {"box": [bx0, max(60, int(ystop(br0))), bx1,
+                                                         int(ystop(br1))]}])
+        for r, kind, *texts in fr["lines"]:
+            if kind == "c":
+                parts = [(320 - width(texts[0], table) // 2, texts[0])]
+            elif kind == "pair":
+                parts = [(300 - width(texts[0], table), texts[0]), (340, texts[1])]
+            else:
+                parts = [(100, texts[0]), (552 - width(texts[1], table), texts[1])]
+                assert 100 + width(texts[0], table) + 16 < parts[1][0], "credits: cast line too long: %s" % texts
+            r -= 4                               # our letters sit lower in their box than the Japanese
+            m0 = int(math.floor(m00 + (r - 360) / v))
+            if m0 >= stop:
+                continue
+            y = int(round(r + 60 - v * (m0 - m00)))
+            m1 = min(stop, m0 + int(math.ceil((y + GH - 60) / v)) + 1)
+            for x, t in parts:
+                items.append([m0 / FPS, m1 / FPS, t, {"x": x, "align": "left", "y": y, "lines": 1,
+                                                      "wrap": 4000, "vscroll": v}])
+                if m1 == stop and ystop(r) >= 60:
+                    items.append([stop / FPS, end / FPS, t, {"x": x, "align": "left", "y": int(round(ystop(r))),
+                                                             "lines": 1, "wrap": 4000}])
+        out["SCEN_F"] = items
+    return out
 
 
 def simulate(rec, frame, table, tex, img):
@@ -259,28 +367,34 @@ def simulate(rec, frame, table, tex, img):
         box(tx0, ty0, tx1, ty1)
     p = 20
     while True:
-        f0, f1, size, n, scroll, _ = struct.unpack_from("<6H", rec, p)
+        f0, f1, size, n, scroll, vscroll = struct.unpack_from("<6H", rec, p)
         if f0 == 0xFFFF or frame < f0:
             break
         if frame < f1:
             shift = ((frame - f0) * scroll) >> 4
+            vshift = ((frame - f0) * vscroll) >> 4
+            top, bot = (60, 420) if vscroll else (0, 480)
             q = p + 12
             for _ in range(n):
                 x, y, k = struct.unpack_from("<3H", rec, q)
                 if k & 0x8000:
                     x1, y1 = struct.unpack_from("<2H", rec, q + 6)
-                    box(x, y, x1, y1)
+                    y0, y1 = max(top, y - vshift), min(bot, y1 - vshift)
+                    if y0 < y1:
+                        box(x, y0, x1, y1)
                     q += 10
                     continue
                 pen = x - shift
+                y -= vshift
+                c0, c1 = max(0, top - y), min(GH, bot - y)
                 for c in rec[q + 6:q + 6 + k]:
                     u, v, w, adv, xoff = table[c]
                     sx = (pen + xoff) - BIAS
-                    if w and -w < sx < 640:
-                        g = tex[v:v + GH, u:u + w]
+                    if w and -w < sx < 640 and c0 < c1:
+                        g = tex[v + c0:v + c1, u:u + w]
                         a, l = al_t[g][..., None], lu_t[g][..., None]
                         lo, hi = max(0, -sx), min(w, 640 - sx)
-                        reg = img[y:y + GH, sx + lo:sx + hi]
+                        reg = img[y + c0:y + c1, sx + lo:sx + hi]
                         reg[:] = reg * (1 - a[:, lo:hi]) + l[:, lo:hi] * a[:, lo:hi]
                     pen += adv
                 q += 6 + k + (k & 1)
@@ -344,7 +458,8 @@ def static_packet(buf, font_addr, font_qwc, font_rows, dyn_addr):
 # ---------------------------------------------------------------------------------------------- code
 CODE = r"""
 # STATE: 0 frame, 4 record pointer, 8/12 END tag of packet A/B (uncached), 16 scroll shift, 20 a0, 24 flags,
-# 28..35 bottom bar box (u16 x0 y0 x1 y1), 36 ra, 40..56 s0..s4, 60..67 top bar box
+# 28..35 bottom bar box (u16 x0 y0 x1 y1), 36 ra, 40..56 s0..s4, 60..67 top bar box,
+# 68 vertical shift, 72/76 rows drawn (clip top, bottom)
 SUB_INIT:
     la    t0, STATE
     sw    zero, 0(t0)            # frame counter
@@ -455,6 +570,10 @@ dyn_a:
     or    s2, s2, v1
     addiu s3, s2, 32             # s3 = write pointer
     addiu s4, zero, 0            # s4 = sprites
+    sw    zero, 68(t0)           # bars: no vertical shift, rows 0..479
+    sw    zero, 72(t0)
+    addiu v0, zero, 480
+    sw    v0, 76(t0)
     lw    v0, 24(t0)
     beq   v0, zero, adv
     nop
@@ -498,6 +617,21 @@ rec:
     mflo  v1
     sra   v1, v1, 4
     sw    v1, 16(t0)
+    subu  v1, s0, v0             # vertical shift, same way
+    lhu   t2, 10(s1)
+    mult  v1, t2
+    mflo  v1
+    sra   v1, v1, 4
+    sw    v1, 68(t0)
+    addiu v1, zero, 0            # rows drawn: 0..479, or 60..419 (the picture) when scrolling up
+    addiu t8, zero, 480
+    beq   t2, zero, rc_set
+    nop
+    addiu v1, zero, 60
+    addiu t8, zero, 420
+rc_set:
+    sw    v1, 72(t0)
+    sw    t8, 76(t0)
     lhu   t6, 6(s1)              # parts
     addiu t3, s1, 12
 part:
@@ -518,6 +652,8 @@ part:
 text:
     lw    v0, 16(t0)
     subu  a1, a1, v0
+    lw    v0, 68(t0)
+    subu  a2, a2, v0
     addiu t3, t3, 6
 chr:
     beq   a3, zero, part_end
@@ -586,26 +722,45 @@ emit_glyph:                      # v0 = letter, a1 = pen x (+BIAS), a2 = y; uses
     sltiu v1, s4, MAXG
     beq   v1, zero, g_adv
     nop
-    lhu   v1, 0(v0)              # UV (u, v)
+    lw    t8, 72(t0)             # glyph rows t8..t9 are inside the clip rows
+    subu  t8, t8, a2
+    bgez  t8, g_top
+    nop
+    addiu t8, zero, 0
+g_top:
+    lw    t9, 76(t0)
+    subu  t9, t9, a2
+    slti  v1, t9, GH
+    bne   v1, zero, g_bot
+    nop
+    addiu t9, zero, GH
+g_bot:
+    slt   v1, t8, t9
+    beq   v1, zero, g_adv
+    nop
+    lhu   v1, 0(v0)              # UV (u, v + t8)
     sll   v1, v1, 4
     lhu   t1, 2(v0)
+    addu  t1, t1, t8
     sll   t1, t1, 20
     or    v1, v1, t1
     sw    v1, 0(s3)
     sw    zero, 4(s3)
-    lh    t1, 8(v0)              # XYZ2 (pen + x offset, y)
+    lh    t1, 8(v0)              # XYZ2 (pen + x offset, y + t8)
     addu  t1, t1, a1
     andi  t1, t1, 0x7ff          # off the left: wraps far right, outside the scissor
     sll   t1, t1, 4
-    sll   t4, a2, 20
+    addu  t4, a2, t8
+    sll   t4, t4, 20
     or    t1, t1, t4
     sw    t1, 8(s3)
     sw    zero, 12(s3)
-    sll   t4, t2, 4              # (w, GH) in 12.4
-    lui   t2, GH16
+    sll   t4, t2, 4              # (w, t9 - t8) in 12.4
+    subu  t2, t9, t8
+    sll   t2, t2, 20
     addu  t4, t4, t2
     addu  v1, v1, t4
-    sw    v1, 16(s3)             # UV (u + w, v + GH)
+    sw    v1, 16(s3)             # UV (u + w, v + t9)
     sw    zero, 20(s3)
     addu  t1, t1, t4
     sw    t1, 24(s3)             # XYZ2 (x + w, y + GH)
@@ -618,6 +773,24 @@ g_adv:
     addu  a1, a1, v1
 
 emit_box:                        # a1, a2 = x0 (+BIAS), y0; t8, t9 = x1 (+BIAS), y1; uses v0 v1 t2 t4
+    lw    v0, 68(t0)             # vertical shift, then clip to the rows drawn
+    subu  a2, a2, v0
+    subu  t9, t9, v0
+    lw    v0, 72(t0)
+    slt   v1, a2, v0
+    beq   v1, zero, b_top
+    nop
+    or    a2, v0, zero
+b_top:
+    lw    v0, 76(t0)
+    slt   v1, v0, t9
+    beq   v1, zero, b_bot
+    nop
+    or    t9, v0, zero
+b_bot:
+    slt   v1, a2, t9
+    beq   v1, zero, b_done
+    nop
     sltiu v1, s4, MAXG
     beq   v1, zero, b_done
     nop
@@ -657,6 +830,9 @@ def build_blob(subs):
     rows = (rows + 7) // 8 * 8
     font_bytes = (tex[:rows, 0::2] | (tex[:rows, 1::2] << 4)).astype(np.uint8).tobytes()
     font_qwc = len(font_bytes) // 16
+    subs = dict(subs)
+    for k, items in credit_items(table).items():
+        subs[k] = subs.get(k, []) + items
     lists = {MOVIES.index(k): records(v, table, movie_height(k) == 360) for k, v in subs.items()}
     for pair in filter(None, os.environ.get("YM_SUBTEST", "").split(",")):   # test discs only: FROM=TO
         src, dst = pair.split("=")                # shows FROM's subtitles on movie TO (e.g. one in Extras)
@@ -665,7 +841,7 @@ def build_blob(subs):
     for code, (u, v, w, adv, xoff) in table.items():
         struct.pack_into("<5h", g8, code * 16, u, v, w, adv, xoff)
     dynsize = 32 + 32 * MAXG
-    ext = {"NMOVIES": len(MOVIES), "MAXG": MAXG, "DYNSIZE": dynsize, "GH16": GH << 4}
+    ext = {"NMOVIES": len(MOVIES), "MAXG": MAXG, "DYNSIZE": dynsize, "GH16": GH << 4, "GH": GH}
 
     def layout(code_len):
         a = (ORG + code_len + 15) & ~15
