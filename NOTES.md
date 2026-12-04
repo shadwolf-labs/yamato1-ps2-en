@@ -178,3 +178,26 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - tools/jump.py can open a chapter file too (scena entry 0 pointed at it): a00_m shows the chapter-end menu.
 - English text may use the game's own glyphs: {Circle} {Cross} {L} ... and any character of the font.
 - Picture text still Japanese in the prologue: the character name captions (通信長 相原 義一 ...).
+
+## Title screen (milestone 6, 2026-12-04) - tools/title.py, tools/sprites.py, tools/vrm.py
+- dat/title.dat (DATA00) draws everything from vrm/taitoru.vrm. Its sprites are ready-made GS packets:
+  TEX0 (2 words: TBP | TBW<<14 | PSM<<20 | TW<<26 | TH<<30 ; high word has the palette address CBP),
+  "6 0", RGBA (4 words), then 4 vertices (u, v, 0, 0, x, y, 0, 1): u v in 1/16 texel, x y in 1/16 pixel.
+  Still pieces use screen coordinates (640 x 448); animated ones are relative to an origin the animation
+  moves (origin = still copy - relative copy, constant per letter). `tools/sprites.py SUBFILE [TBP]` lists them.
+- taitoru.vrm entries 0-3 (and 14), "32-bit 128x64", really hold 4-bit 256x256 pictures (2W x 4H) in the
+  usual PS2 4-bit swizzle (vrm.swz4_index; checked: unswizzle + swizzle gives the same bytes). GS addresses:
+  entry 0 = 0x1AC0 (logo ヤマト, subtitle letters), 1 = 0x1B40 (subtitle letters, glow strips, menu words,
+  宇宙戦艦), 2 = 0x1BC0 (copyright line pieces, credits), 3 = 0x1CC0 (menu frames). Palettes: 16-colour grey
+  ramps (index 0 see-through; in some, index 15 too: keep letters at the original top index).
+- Subtitle イスカンダルへの追憶: 10 letters x 3 layers: A solid (3 packets/letter: two still, palettes
+  ..cc6/..ca6, one animated ..ca6), B outlined (1 packet), G two blurred strips (1b40 (2,2)-(252,58) on screen
+  x131-381, (126,60)-(254,116) x381-509, y169-225). English: one line, cut into 10 pieces at the Japanese
+  letters' columns (137..501), 28 px tall, placed in freed picture space (any of the 4 atlases), packets
+  repointed; one vertical offset per layer (the Japanese layers differ per letter).
+- Menu words (1b40): オプション (14,150)-(134,170), はじめから (136,150)-(254,170), つづき (66,128)-(136,148)
+  + から (212,150) shared with はじめから. English pieces centred on 0 (the game centres the item there);
+  Continue's から packet is made zero-width.
+- Copyright line (y 395-413): (c) 1ac0 (192,236) x2, 東北新社 1bc0 (94,236), BANDAI 1bc0 (2,200), 2004
+  1bc0 (102,200). We merge BANDAI+2004 into one piece (original pixels), move the line up 8 px and use the
+  freed packet for "Translation by shadwolf-labs" at y 408-422.

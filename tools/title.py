@@ -41,6 +41,19 @@ SET_B = [(0x1AC0, (70, 208)), (0x1B40, (138, 118)), (0x1B40, (2, 60)), (0x1B40, 
          (0x1AC0, (30, 208)), (0x1B40, (176, 118)), (0x1AC0, (2, 180)), (0x1B40, (216, 118)),
          (0x1AC0, (102, 208)), (0x1AC0, (146, 208))]
 GLOW = [(0x1B40, (2, 2)), (0x1B40, (126, 60))]
+# title menu words: (English, [pieces drawn with the English], [pieces hidden]); the pieces are drawn centred
+# on the menu line by the game, so the English is centred on 0
+MENU = [("Options", [(0x1B40, (14, 150))], []),
+        ("New Game", [(0x1B40, (136, 150))], []),
+        ("Continue", [(0x1B40, (66, 128))], [(0x1B40, (212, 150))])]     # つづき + から (shared with はじめから)
+MENU_H = 20
+MENU_PX = 17                            # font size of the menu words
+# copyright line "(c) 東北新社 (c) BANDAI 2004" (y 395..413): "BANDAI" and "2004" become one piece (the
+# original pixels, copied), the freed "2004" packet shows our credit on a new line below; the line moves up
+CREDIT = "Translation by shadwolf-labs"
+BANDAI, YEAR = (0x1BC0, (2, 200)), (0x1BC0, (102, 200))
+COPYRIGHT_SHIFT = -8                     # copyright line moves up (old y 395..413)
+CREDIT_Y, CREDIT_H, CREDIT_PX = 408, 14, 12
 REF_HI = 0x20070CC6                     # the packets of the finished title (still)
 COLS = [137, 168, 203, 236, 267, 302, 338, 381, 420, 460, 501]   # screen columns of the ten pieces
 LINE_H = 28                             # piece height (pixels)
@@ -72,6 +85,17 @@ def render(width, height):
     return f, outline, squeeze
 
 
+def render_label(text, height, px=MENU_PX):
+    """-> float array (height, width) 0..1: one menu word, white, anti-aliased."""
+    font = ImageFont.truetype(TTF, px * 8)
+    box = font.getbbox(text)
+    big = Image.new("L", (box[2] - box[0] + 32, height * 8), 0)
+    cap = font.getbbox("H")
+    ImageDraw.Draw(big).text((16 - box[0], (height * 8 - (cap[3] - cap[1])) // 2 - cap[1]), text, font=font, fill=255)
+    small = big.resize((big.width // 8, height), Image.LANCZOS)
+    return np.asarray(small, dtype=np.float32) / 255
+
+
 def apply(a, preview=None):
     title = bytearray(a.read("dat/title.dat"))
     vr = bytearray(a.read("vrm/taitoru.vrm"))
@@ -95,10 +119,22 @@ def apply(a, preview=None):
                 m = max(m, int(atl[tbp][v0:v1, u0:u1].max()))
         return m
     top_a, top_b, top_g = top(SET_A), top(SET_B), top(GLOW)
+    menu_sets = [p for _, draw, hide in MENU for p in draw + hide]
+    # copyright: copy "BANDAI" .. "2004" as they appear on screen, before the old pixels are freed
+    (bp,), (yp,) = packets(*BANDAI), packets(*YEAR)
+    bx0, by0, bx1, by1 = map(int, bp["xy"])
+    yx1 = int(yp["xy"][2])
+    strip = np.zeros((by1 - by0, yx1 - bx0), dtype=np.uint8)
+    for s_ in (bp, yp):
+        u0, v0, u1, v1 = map(int, s_["uv"])
+        x0_, y0_ = int(s_["xy"][0]) - bx0, int(s_["xy"][1]) - by0
+        strip[y0_:y0_ + v1 - v0, x0_:x0_ + u1 - u0] = atl[s_["tbp"]][v0:v1, u0:u1]
+    top_c = int(strip.max())
+    top_m = top(menu_sets)
 
     # free the old pieces, mark what must stay
     replaced = set()
-    for tbp, at in SET_A + SET_B:
+    for tbp, at in SET_A + SET_B + menu_sets + [BANDAI, YEAR]:
         for s in packets(tbp, at):
             replaced.add(s["off"])
             u0, v0, u1, v1 = map(int, s["uv"])
@@ -159,6 +195,36 @@ def apply(a, preview=None):
                     ox, oy = st["xy"][0] - s["xy"][0], st["xy"][1] - s["xy"][1]
                     moves.append((s, ntbp, (u, v, u + w, v + LINE_H),
                                   (nx - ox, ny - oy, nx - ox + w, ny - oy + LINE_H)))
+
+    # menu words
+    for text, draw, hide in MENU:
+        img = render_label(text, MENU_H)
+        w = img.shape[1]
+        ntbp, u, v = place(w, MENU_H)
+        atl[ntbp][v:v + MENU_H, u:u + w] = np.rint(img * top_m).astype(np.uint8)
+        for tbp, at in draw:
+            for s in packets(tbp, at):
+                yy = s["xy"][1]
+                moves.append((s, ntbp, (u, v, u + w, v + MENU_H), (-(w // 2), yy, w - w // 2, yy + MENU_H)))
+        for tbp, at in hide:            # nothing drawn: a sprite with no width
+            for s in packets(tbp, at):
+                moves.append((s, ntbp, (u, v, u, v + MENU_H), (0, s["xy"][1], 0, s["xy"][3])))
+
+    # copyright line up, our credit below it
+    shift = COPYRIGHT_SHIFT
+    ntbp, u, v = place(strip.shape[1], strip.shape[0])
+    atl[ntbp][v:v + strip.shape[0], u:u + strip.shape[1]] = strip
+    moves.append((bp, ntbp, (u, v, u + strip.shape[1], v + strip.shape[0]),
+                  (bx0, by0 + shift, yx1, by1 + shift)))
+    for s_ in S:
+        if s_["off"] not in (bp["off"], yp["off"]) and s_["xy"][1] >= 390 and s_["xy"][3] <= 415                 and s_["tex0hi"] == bp["tex0hi"]:
+            moves.append((s_, s_["tbp"], s_["uv"], (s_["xy"][0], s_["xy"][1] + shift,
+                                                    s_["xy"][2], s_["xy"][3] + shift)))
+    img = render_label(CREDIT, CREDIT_H, CREDIT_PX)
+    w = img.shape[1]
+    ntbp, u, v = place(w, CREDIT_H)
+    atl[ntbp][v:v + CREDIT_H, u:u + w] = np.rint(img * top_c).astype(np.uint8)
+    moves.append((yp, ntbp, (u, v, u + w, v + CREDIT_H), (320 - w // 2, CREDIT_Y, 320 - w // 2 + w, CREDIT_Y + CREDIT_H)))
 
     # glow strips: blur of the (grown) English line, drawn where the strips sit on screen
     for tbp, at in GLOW:

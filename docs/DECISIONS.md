@@ -38,3 +38,12 @@ moves, which keeps the risk low. Reverse: a compacting repack in tools/archive.p
 The speaker of each line is read from the scene script (variable 0x82 = line, 0x87 = name), so the line
 starts right after "Kodai:" etc. (5 px gap); unknown speakers fall back to the widest English name of the
 same Japanese width.
+
+## 2026-12-04 Title screen: subtitle, menu words and credit
+- Subtitle "Reminiscences of Iscandar" in DejaVu Sans Bold (the in-game letters' family), squeezed to 93 %
+  to span the Japanese line; same three layers (solid, outline, glow) and fly-in animation as the Japanese.
+- Title menu: "Options", "New Game", "Continue" (plain white, like the Japanese).
+- "Translation by shadwolf-labs" on a new line under the copyright line, which moves up 8 px; the copyright
+  pixels themselves are untouched (BANDAI and 2004 share one piece now). "宇宙戦艦" and the ヤマト logo stay
+  (decision 1 changes only the title line).
+- Reverse: drop `title.apply(a)` from tools/build.py (or change TEXT / MENU / CREDIT in tools/title.py).

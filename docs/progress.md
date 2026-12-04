@@ -1,5 +1,27 @@
 # Progress
 
+## 2026-12-04 (night) - Milestone 6: title screen
+
+**Finished**
+- Title screen in English: subtitle "Reminiscences of Iscandar" (with the original's fly-in, outline and glow),
+  menu "Options / New Game / Continue", and "Translation by shadwolf-labs" under the copyright line.
+  Checked in PCSX2: captures/m6/d1.png (still), captures/m6/esheet.png (animation), csheet.png (menu moving).
+- New tools: tools/title.py (in the build), tools/sprites.py (lists the drawing packets of a file);
+  tools/vrm.py now decodes the 4-bit pictures hidden in "32-bit" textures (and encodes them back).
+- tools/build.py now needs Pillow + numpy: run it as `python -X utf8 tools/build.py OUT.iso` (no -I).
+
+**Learned**
+- Many pictures are 4-bit images stored as 32-bit textures (2W x 4H, PS2 4-bit swizzle); title pieces are
+  ready-made GS packets inside title.dat, so moving/resizing a piece = editing numbers, no code.
+
+**Didn't work**
+- First tries at the swizzle (8-bit, plain 4-bit) gave noise; the 2W x 4H 4-bit reading is the right one.
+
+**Needs the user** - nothing new. When convenient: look at captures/m6/d1.png (title) and say if the
+subtitle size/font and the credit line are OK.
+
+**Next step** - M8 pictures/menus (option screen 総設定, name captions) and M7 chapter 1 for review.
+
 ## 2026-12-04 - Milestones 3, 4, 5 (first English, scene jumps, script tools + prologue)
 
 **Finished**

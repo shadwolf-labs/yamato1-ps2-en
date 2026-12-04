@@ -25,7 +25,8 @@ can reuse them (same engine family expected: check when we get there).
    scene), English kept in script/en/*.json, and a build that writes all English back (longer messages moved
    inside their file, pointers updated, archives repacked). Proof: the whole prologue in English.
 6. **Title screen.** English title (decision 1) and "Translation by shadwolf-labs"; the game's own English
-   tagline card fixed if you want (decision 6). Proof: title screenshot.
+   tagline card fixed if you want (decision 6). Proof: title screenshot. **Done 2026-12-04** (captures/m6/d1.png;
+   English menu words too).
 7. **Story scenes in batches**, chapter by chapter (13 chapters). You review two scenes at a time; all pending
    fixes for a group are reviewed together; feedback goes into REVIEW_LOG.md.
 8. **Menus, options, save/load and memory-card text, battle screens and messages, tutorials, mission names,
