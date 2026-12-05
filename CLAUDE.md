@@ -26,7 +26,7 @@ Games 2 and 3 (../Game 2, ../Game 3) come later: keep tools reusable; don't touc
   the user's PCSX2 settings in Documents, nor the Headhunter or PS1 project folders (copy, don't edit).
 - Git: user shadwolf-labs, 344594856+shadwolf-labs@users.noreply.github.com. Commit after each working step.
   Never commit game data or anything extracted from it (work/, extracted/, captures/, out/, test discs, xlsx).
-- Release: xdelta patch against the Redump image, public repo under shadwolf-labs (name to confirm), v1.0.
+- Release: xdelta patch against the Redump image, public repo shadwolf-labs/yamato1-ps2-en (confirmed by the user), v1.0.
 
 ## Every task
 - At the end of every task, update docs/progress.md (finished, learned, didn't work, next step) without being asked.

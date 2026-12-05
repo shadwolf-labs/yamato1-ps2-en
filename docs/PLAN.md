@@ -87,4 +87,4 @@ can reuse them (same engine family expected: check when we get there).
 7. No real PS2: testing is PCSX2 only. Compensate: stick to how the game already does things (its own text
    records, font cache, file loading), keep memory and timing margins, and test with PCSX2's most accurate
    settings where they matter.
-8. Repository: shadwolf-labs/yamato1-ps2-en (publish only when the user says so).
+8. Repository: shadwolf-labs/yamato1-ps2-en (confirmed again by the user; publish only when the user says so).
