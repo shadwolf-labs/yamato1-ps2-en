@@ -1,6 +1,19 @@
 # Progress
 
 
+## 2026-12-05 - disk cleanup
+
+**Finished**
+- Freed ~17 GB on C: (6.5 GB -> 24 GB free), as you asked. Deleted: old test discs test_m3/ (m3.iso + files)
+  and test_m5/ (a00_m.iso), test_j.iso (rebuilt by tools/build.py when next needed), work/build/ (rebuilt by
+  every build), the 5,000 single voice clips in work/audio/vall (*.wav; transcripts kept; tools/voice_split.py
+  remakes them), and 39 save states made on old test discs (they only load with the disc they were made on)
+  plus their .backup copies. Kept: the original .iso, work/disc (build input), the 17 save states of the
+  original disc (slot 1 title, slot 20 prologue ...), Ghidra, the ear-review page and its clips, captures/review.
+
+**Next step** - unchanged: waiting for your ear-review answers (work/review/index.html); otherwise M12/M13
+  per docs/PLAN.md.
+
 ## 2026-12-04 (afternoon) - title screen series name, fleet screen check
 
 **Finished**
