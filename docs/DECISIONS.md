@@ -155,3 +155,9 @@ Analyzer's story lines. Reverse: script/battle_src/*.tsv, then tools/battle_en.p
   Voices" option (no voice, no subtitle). Tested with a test line in the training battle; real battles with
   radio voices not yet seen (no route to one yet).
 - Reverse: build with YM_BATTLESUBS=0 (tools/moviesubs.py), or remove lines from script/battlevoices.tsv.
+
+## 2026-12-04 - English series title on the title screen
+The user asked for "Space Battleship Yamato" in English on the title screen too. Placed as a small line
+"SPACE BATTLESHIP YAMATO" centred above the ヤマト logo (reads top to bottom: series, logo, subtitle);
+the Japanese logo stays. Reverse/move: tools/title.py SERIES, SERIES_X, SERIES_Y (empty SERIES not supported:
+remove the SERIES block in apply() to drop it).

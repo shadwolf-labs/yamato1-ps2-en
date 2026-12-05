@@ -1,5 +1,19 @@
 # Progress
 
+
+## 2026-12-04 (afternoon) - title screen series name, fleet screen check
+
+**Finished**
+- Title screen: "SPACE BATTLESHIP YAMATO" in English above the ヤマト logo (you asked). Drawn by a freed
+  picture piece: "(c) 東北新社" is now one piece (its original pixels), and its spare "(c)" piece draws the
+  new line from unused room in the ring picture (taitoru.vrm entry 14). Checked in PCSX2 (captures/m11/t2.png).
+- Fleet screen: the upper-right unit labels (部隊 1-5) were already English ("Unit 1".."Unit 5") in the
+  current build; the screenshot you saw (captures/ng/s2.png) was older. Re-checked (captures/m11/j1.png).
+
+**Learned**
+- Declining the officer's fleet suggestion on a *stage-jump* test disc goes to a black screen; on a normal
+  disc it opens the fleet screen fine (captures/m11 run). A limit of the jump trick, not of the game.
+
 ## 2026-12-04 (early morning) - movie subtitles (milestones 9 and 10)
 
 **Finished**

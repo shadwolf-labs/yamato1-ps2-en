@@ -32,7 +32,8 @@ import vrm  # noqa: E402
 
 TEXT = "Reminiscences of Iscandar"
 TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
-TBP = {0x1AC0: 0, 0x1B40: 1, 0x1BC0: 2, 0x1CC0: 3}   # GS address -> vrm texture entry (4-bit atlases)
+TBP = {0x1AC0: 0, 0x1B40: 1, 0x1BC0: 2, 0x1CC0: 3, 0x37C0: 14}   # GS address -> vrm entry (4-bit atlases)
+SPARE = 0x37C0      # entry 14: one ring picture in rows 162..244; rows 0..161 empty (tried last)
 # Japanese pieces, left to right: (GS address, UV rect) of set A (solid) and set B (outline)
 SET_A = [(0x1AC0, (118, 142)), (0x1AC0, (50, 178)), (0x1AC0, (122, 176)), (0x1AC0, (226, 206)),
          (0x1AC0, (82, 142)), (0x1AC0, (84, 178)), (0x1AC0, (212, 234)), (0x1AC0, (190, 206)),
@@ -52,6 +53,11 @@ MENU_PX = 17                            # font size of the menu words
 # original pixels, copied), the freed "2004" packet shows our credit on a new line below; the line moves up
 CREDIT = "Translation by shadwolf-labs"
 BANDAI, YEAR = (0x1BC0, (2, 200)), (0x1BC0, (102, 200))
+# English series title above the logo: "(c)" + "東北新社" become one piece (original pixels), and the left
+# "(c)" packet (x 161) draws the English line instead
+SERIES = "SPACE BATTLESHIP YAMATO"
+TOHOKU, COPY_C = (0x1BC0, (94, 236)), (0x1AC0, (192, 236))
+SERIES_Y, SERIES_H, SERIES_PX, SERIES_X = 30, 16, 13, 400     # centre x over ヤマト (x ~265-520)
 COPYRIGHT_SHIFT = -8                     # copyright line moves up (old y 395..413)
 CREDIT_Y, CREDIT_H, CREDIT_PX = 408, 14, 12
 REF_HI = 0x20070CC6                     # the packets of the finished title (still)
@@ -122,6 +128,15 @@ def apply(a, preview=None):
     menu_sets = [p for _, draw, hide in MENU for p in draw + hide]
     # copyright: copy "BANDAI" .. "2004" as they appear on screen, before the old pixels are freed
     (bp,), (yp,) = packets(*BANDAI), packets(*YEAR)
+    tp = packets(*TOHOKU)[0]
+    cp = min(packets(*COPY_C), key=lambda s_: s_["xy"][0])     # the "(c)" before 東北新社
+    tx0, ty0, tx1, ty1 = map(int, tp["xy"])
+    cx0 = int(cp["xy"][0])
+    tstrip = np.zeros((ty1 - ty0, tx1 - cx0), dtype=np.uint8)
+    for s_ in (cp, tp):
+        u0, v0, u1, v1 = map(int, s_["uv"])
+        x0_, y0_ = int(s_["xy"][0]) - cx0, int(s_["xy"][1]) - ty0
+        tstrip[y0_:y0_ + v1 - v0, x0_:x0_ + u1 - u0] = atl[s_["tbp"]][v0:v1, u0:u1]
     bx0, by0, bx1, by1 = map(int, bp["xy"])
     yx1 = int(yp["xy"][2])
     strip = np.zeros((by1 - by0, yx1 - bx0), dtype=np.uint8)
@@ -134,7 +149,7 @@ def apply(a, preview=None):
 
     # free the old pieces, mark what must stay
     replaced = set()
-    for tbp, at in SET_A + SET_B + menu_sets + [BANDAI, YEAR]:
+    for tbp, at in SET_A + SET_B + menu_sets + [BANDAI, YEAR, TOHOKU]:
         for s in packets(tbp, at):
             replaced.add(s["off"])
             u0, v0, u1, v1 = map(int, s["uv"])
@@ -152,15 +167,25 @@ def apply(a, preview=None):
     fill, outline, squeeze = render(width, LINE_H)
     y0 = LINE_MID - LINE_H // 2
 
-    def place(w, h):
-        for tbp in TBP:
+    def place(w, h, tbps=tuple(TBP)):       # SPARE is last: used only when the others are full
+        for tbp in tbps:
             m = busy[tbp]
             for v in range(0, 256 - h + 1):
                 for u in range(0, 256 - w + 1):
                     if not m[v:v + h, u:u + w].any():
                         m[v:v + h, u:u + w] = True
                         return tbp, u, v
-        raise SystemExit("title: no room in the pictures for a %dx%d piece" % (w, h))
+        best = {}
+        for tbp in TBP:
+            m = busy[tbp]
+            for v in range(0, 256 - h + 1):
+                row = ~m[v:v + h].any(axis=0)
+                run = r = 0
+                for f in row:
+                    r = r + 1 if f else 0
+                    run = max(run, r)
+                best[hex(tbp)] = max(best.get(hex(tbp), 0), run)
+        raise SystemExit("title: no room in the pictures for a %dx%d piece (widest free: %s)" % (w, h, best))
 
     # Each letter has a still packet per layer (palette); the animated copy (drawn relative to an origin that
     # the animation moves) is tied to the still copy of its layer. The Japanese layers sit a few pixels apart,
@@ -217,9 +242,19 @@ def apply(a, preview=None):
     moves.append((bp, ntbp, (u, v, u + strip.shape[1], v + strip.shape[0]),
                   (bx0, by0 + shift, yx1, by1 + shift)))
     for s_ in S:
-        if s_["off"] not in (bp["off"], yp["off"]) and s_["xy"][1] >= 390 and s_["xy"][3] <= 415                 and s_["tex0hi"] == bp["tex0hi"]:
+        if s_["off"] not in (bp["off"], yp["off"], tp["off"], cp["off"]) and s_["xy"][1] >= 390 and s_["xy"][3] <= 415                 and s_["tex0hi"] == bp["tex0hi"]:
             moves.append((s_, s_["tbp"], s_["uv"], (s_["xy"][0], s_["xy"][1] + shift,
                                                     s_["xy"][2], s_["xy"][3] + shift)))
+    ntbp, u, v = place(tstrip.shape[1], tstrip.shape[0])
+    atl[ntbp][v:v + tstrip.shape[0], u:u + tstrip.shape[1]] = tstrip
+    moves.append((tp, ntbp, (u, v, u + tstrip.shape[1], v + tstrip.shape[0]),
+                  (cx0, ty0 + shift, tx1, ty1 + shift)))
+    img = render_label(SERIES, SERIES_H, SERIES_PX)
+    w = img.shape[1]
+    ntbp, u, v = place(w, SERIES_H, (SPARE,))
+    atl[ntbp][v:v + SERIES_H, u:u + w] = np.rint(img * top_c).astype(np.uint8)
+    moves.append((cp, ntbp, (u, v, u + w, v + SERIES_H),
+                  (SERIES_X - w // 2, SERIES_Y, SERIES_X - w // 2 + w, SERIES_Y + SERIES_H)))
     img = render_label(CREDIT, CREDIT_H, CREDIT_PX)
     w = img.shape[1]
     ntbp, u, v = place(w, CREDIT_H)
