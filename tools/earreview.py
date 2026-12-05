@@ -26,9 +26,9 @@ FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 
 # (movie, from s, to s, question)
 MOVIES = [
-    ("REM_01", 0, 30, "Flashback (Saito / Sanada / Teresa). We left this whole movie WITHOUT subtitles: the computer "
-                      "only heard nonsense (\"katorutin, sutiroputeikaa...\"). Is anyone speaking? If so, what do "
-                      "they say?"),
+    ("REM_01", 0, 30, "DONE (your answer): from 0:08 it is the engineer's last report from PS1 Game 2's movie M39, now "
+                      "subtitled the same way: \"Engine output falling... but all's well here...\". Only if you like: "
+                      "is anything spoken in the first 8 seconds?"),
     ("SCEN_D", 0, 8, "Left out: at 0:02 the computer heard \"modotte kimasu\" (\"I'll come back\"), but wasn't sure. "
                      "Is a line spoken here, who says it, and what?"),
     ("SCEN_E", 22, 30, "Taran calls out. The computer heard \"souto!\"; we read it as 総統 \"Leader!\" (Dessler). "
