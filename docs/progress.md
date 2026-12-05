@@ -10,6 +10,10 @@
 - Fleet screen: the upper-right unit labels (部隊 1-5) were already English ("Unit 1".."Unit 5") in the
   current build; the screenshot you saw (captures/ng/s2.png) was older. Re-checked (captures/m11/j1.png).
 
+- Ear-review page (you asked): tools/earreview.py makes work/review/index.html: 8 movie moments (REM_01,
+  SCEN_D, SCEN_E) and 19 battle radio clips the computer was unsure of, each with a play button, our English,
+  what the computer heard, and answer buttons; "Copy my answers" for pasting back into the chat.
+
 **Learned**
 - Declining the officer's fleet suggestion on a *stage-jump* test disc goes to a black screen; on a normal
   disc it opens the fleet screen fine (captures/m11 run). A limit of the jump trick, not of the game.
