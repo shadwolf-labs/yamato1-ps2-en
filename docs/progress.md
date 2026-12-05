@@ -13,6 +13,12 @@
 - Ear-review page (you asked): tools/earreview.py makes work/review/index.html: 8 movie moments (REM_01,
   SCEN_D, SCEN_E) and 19 battle radio clips the computer was unsure of, each with a play button, our English,
   what the computer heard, and answer buttons; "Copy my answers" for pasting back into the chat.
+- Kanji table fixes: 356 使 (was 便; you spotted it, 131 places, all 使用/使う). Looking for the same kind of
+  mistake (two glyphs read as one kanji) found 10 more, checked against the glyph pictures and their text:
+  341 工 (was 正), 1084 羽 (閲), 1560 怠 (息), 434 弐 (式), 1548 四 (圏), 1411 筒 (簡), 1372 奪 (奮), 1561 衆 (束),
+  1304 住 (往), 428 撤 (徹); 568 is a dash (—), not 一. Only one English line had suffered: the craft class
+  弐式艦上中距離爆撃機 is now "Type 2 carrier mid-range bomber" (was "Carrier mid-range bomber").
+  The rest had been translated from context (Haguro, workshop ship, retreat, rabble ...).
 
 **Learned**
 - Declining the officer's fleet suggestion on a *stage-jump* test disc goes to a black screen; on a normal

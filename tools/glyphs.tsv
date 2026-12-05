@@ -340,7 +340,7 @@ glyph	char	source
 338	限	auto:order:0.385
 339	護	auto:best:0.422
 340	甲	fixed
-341	正	auto:best:0.651
+341	工	fixed
 342	航	fixed
 343	行	fixed
 344	攻	auto:best:0.516
@@ -355,7 +355,7 @@ glyph	char	source
 353	載	auto:best:0.554
 354	在	auto:best:0.681
 355	察	auto:best:0.418
-356	便	auto:best:0.605
+356	使	fixed
 357	三	auto:best:0.750
 358	参	auto:best:0.596
 359	山	auto:best:0.666
@@ -427,13 +427,13 @@ glyph	char	source
 425	艇	auto:best:0.613
 426	転	auto:best:0.465
 427	敵	auto:best:0.443
-428	徹	auto:order:0.527
+428	撤	fixed
 429	搭	auto:best:0.621
 430	統	auto:order:0.486
 431	闘	auto:order:0.516
 432	動	auto:best:0.604
 433	突	fixed
-434	式	auto:best:0.467
+434	弐	fixed
 435	認	auto:best:0.430
 436	波	auto:best:0.558
 437	破	auto:best:0.614
@@ -567,7 +567,7 @@ glyph	char	source
 565	囗	auto:order:0.104
 566	网	auto:order:0.126
 567	ヶ	auto:best:0.705
-568	一	auto:order:0.456
+568	—	fixed
 569	安	auto:best:0.626
 570	案	auto:best:0.602
 571	位	auto:best:0.673
@@ -1083,7 +1083,7 @@ glyph	char	source
 1081	衣	auto:best:0.499
 1082	井	auto:order:0.675
 1083	叡	auto:best:0.669
-1084	閲	auto:order:0.261
+1084	羽	fixed
 1085	蝦	auto:best:0.424
 1086	賀	auto:best:0.629
 1087	拡	auto:best:0.637
@@ -1303,7 +1303,7 @@ glyph	char	source
 1301	襲	auto:best:0.394
 1302	讐	auto:best:0.505
 1303	瞬	auto:best:0.488
-1304	往	auto:order:0.638
+1304	住	fixed
 1305	順	fixed
 1306	所	auto:best:0.514
 1307	署	auto:best:0.472
@@ -1371,7 +1371,7 @@ glyph	char	source
 1369	台	auto:best:0.512
 1370	濯	auto:best:0.482
 1371	端	auto:best:0.660
-1372	奮	auto:order:0.452
+1372	奪	fixed
 1373	曖	auto:order:0.398
 1374	辿	fixed
 1375	髄	auto:order:0.339
@@ -1410,7 +1410,7 @@ glyph	char	source
 1408	悼	auto:best:0.645
 1409	投	auto:best:0.626
 1410	灯	auto:best:0.662
-1411	簡	auto:best:0.414
+1411	筒	fixed
 1412	督	auto:best:0.456
 1413	読	auto:best:0.330
 1414	届	auto:order:0.487
@@ -1547,7 +1547,7 @@ glyph	char	source
 1545	炸	auto:best:0.575
 1546	遺	auto:best:0.586
 1547	怪	auto:best:0.456
-1548	圏	auto:order:0.428
+1548	四	fixed
 1549	鮮	auto:order:0.377
 1550	挿	auto:best:0.701
 1551	盗	auto:best:0.445
@@ -1559,8 +1559,8 @@ glyph	char	source
 1557	裟	auto:best:0.556
 1558	職	auto:best:0.576
 1559	捜	auto:order:0.499
-1560	息	auto:order:0.402
-1561	束	auto:order:0.445
+1560	怠	fixed
+1561	衆	fixed
 1562	漂	auto:best:0.553
 1563	莨	auto:order:0.384
 1564	狂	auto:best:0.564
