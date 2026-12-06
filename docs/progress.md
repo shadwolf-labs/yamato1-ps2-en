@@ -10,6 +10,9 @@
   remakes them), and 39 save states made on old test discs (they only load with the disc they were made on)
   plus their .backup copies. Kept: the original .iso, work/disc (build input), the 17 save states of the
   original disc (slot 1 title, slot 20 prologue ...), Ghidra, the ear-review page and its clips, captures/review.
+- Picture sweep gap check: of the 791 .vrm pictures, these groups had no record of being looked at:
+  ranku* (rank letters A-E), spa08_c1/c2, test/haikei00, uen/white00, hm0b010, hm1b00. Drawn
+  (captures/sweep/ranku.png, misc.png): no Japanese in any. So every picture group is now accounted for.
 
 **Next step** - unchanged: waiting for your ear-review answers (work/review/index.html); otherwise M12/M13
   per docs/PLAN.md.
