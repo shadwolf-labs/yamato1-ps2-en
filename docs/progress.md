@@ -1,5 +1,33 @@
 # Progress
 
+## 2026-12-07 - every spoken line in the movies subtitled; new ear-review page
+
+**Finished**
+- You asked: no spoken line in any movie may be left without a subtitle. Re-listened to all 20 movies by
+  machine (voices separated from the music first, then two passes: every word with its time, and a pass
+  that only keeps what sounds like speech), compared with our subtitles (tools/subgaps.py).
+- Added: SCEN_D had no subtitles at all: now 6 lines (0:02-0:11 "Distance to the surface...! / All ships, brace
+  for impact! / We're splashing down!", 0:46-0:54 "Splashdown complete! / Close the lower turrets! Start
+  pumping out the water! / All ships, prepare for enemies above!"). SCEN_E: 0:47 "You fool! Ram the gun
+  port!", 1:00 "Enemy ship in contact with No. 3 turret!" + "Cease fire!", 2:18 Starsha "Stop this fighting!
+  / If it's Iscandarium you want, I will give it to you!", 2:55 "Leader!". All checked in PCSX2
+  (captures/review/missing_*.png).
+- Everything else the machine "heard" without a subtitle is its well-known invented phrases over music
+  ("thank you for watching", "good night", "please subscribe"), grunts and gasps, or the theme song.
+- New review page work/review/index.html (tools/earreview.py): 10 movie moments (new lines to confirm, the one
+  shout still unclear at SCEN_E 0:50, a possible "saa!" in the trailer, REM_01's first seconds) + the 19 battle
+  clips from before. Answers are kept separately from the old page's.
+- Disk: deleted test_j.iso (3.8 GB) and work/build (1.2 GB); rebuilt when needed.
+
+**Learned**
+- Whisper without voice detection invents stock phrases over music; with the voices separated and voice
+  detection on, real lines stand out (confidence 0.5+). Per-movie results: work/audio/gap/ (vad/ = second pass).
+- PCSX2 screenshots in an every: step can take ~1 s each, so later shots drift; use every:1 for long stretches.
+
+**Still not subtitled**: SCEN_E 0:50-0:52, a short shout nobody (machine) could make out: on the review page.
+
+**Next step**: your answers from the review page; then M12/M13 per docs/PLAN.md.
+
 ## 2026-12-06 - countdowns: one number at a time (user rule)
 
 **Finished**

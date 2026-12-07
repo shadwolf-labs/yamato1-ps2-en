@@ -26,23 +26,27 @@ FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 
 # (movie, from s, to s, question)
 MOVIES = [
-    ("REM_01", 0, 30, "DONE (your answer): from 0:08 it is the engineer's last report from PS1 Game 2's movie M39, now "
-                      "subtitled the same way: \"Engine output falling... but all's well here...\". Only if you like: "
-                      "is anything spoken in the first 8 seconds?"),
-    ("SCEN_D", 0, 8, "Left out: at 0:02 the computer heard \"modotte kimasu\" (\"I'll come back\"), but wasn't sure. "
-                     "Is a line spoken here, who says it, and what?"),
+    ("SCEN_D", 0, 13, "NEW subtitles (this movie had none). The computer heard: \"Distance to the surface...! All ships, "
+                      "brace for impact (衝撃に備えろ)! We're splashing down (着水するぞ)!\" Is that what is said?"),
+    ("SCEN_D", 45, 56, "NEW subtitles. The computer heard: \"Splashdown complete! Close the lower turrets, start pumping "
+                       "out the water! All ships, prepare for enemies above!\" Is that what is said?"),
     ("SCEN_E", 22, 30, "Taran calls out. The computer heard \"souto!\"; we read it as 総統 \"Leader!\" (Dessler). "
                        "Then \"Taran! Ram straight into that gun port!\" Do both fit?"),
-    ("SCEN_E", 46, 53, "Left out: at 0:47 the computer heard something that makes no sense (\"if you tell that fool to "
-                       "ram the gun port, hurry the upper body\"). What is said here?"),
-    ("SCEN_E", 59, 66, "Left out: at 1:00 the computer heard roughly \"...in contact with No. 3 turret! Cease fire!\" "
-                       "(first words unclear). What is said, and is it worth a subtitle?"),
-    ("SCEN_E", 121, 134, "The countdown after \"Ten seconds to Wave-Motion Gun firing!\" (9, 8, 7 ... 1) has no "
-                         "subtitles. Is it a spoken count? Should we subtitle the numbers?"),
-    ("SCEN_E", 172, 181, "Left out: at 2:55 the computer heard \"soutou!\" (maybe a name being shouted). Who or what "
-                         "is shouted here?"),
+    ("SCEN_E", 44, 53, "NEW subtitle at 0:47: \"You fool! Ram the gun port!\" (computer: この愚か者! 砲門へ突っ込め!). "
+                       "STILL NO SUBTITLE for the short shout right after it (0:50-0:52): the computer heard nonsense "
+                       "(\"...wo isoge!\" = \"hurry the ...!\"). Who speaks, and what is said in both?"),
+    ("SCEN_E", 58, 67, "NEW subtitle at 1:00: \"Enemy ship in contact with No. 3 turret! Cease fire!\" "
+                       "(computer: 敵艦、3番砲塔に接触! 砲撃停止!). Right?"),
+    ("SCEN_E", 136, 145, "NEW subtitle at 2:18, Starsha: \"Stop this fighting! If it's Iscandarium you want, I will "
+                         "give it to you!\" (computer: 戦闘をやめてください! イスカンダリウムが欲しければ、差し上げます!). Right?"),
+    ("SCEN_E", 172, 179, "NEW subtitle at 2:55: \"Leader!\" (the computer heard \"soutou!\" = 総統, Taran calling "
+                         "Dessler). Right?"),
     ("SCEN_E", 185, 193, "\"Wherever we are, we will always be together... Mamoru.\" Starsha says Mamoru's name at "
                          "the end (the computer heard \"mamoru\", which is also the word \"protect\"). Right?"),
+    ("SCEN_Y01", 2, 9, "Trailer for the next game. At 0:05 the computer heard a short \"saa!\" (\"Now!\" / \"Come!\"), "
+                       "but wasn't sure. Is anything said here that needs a subtitle?"),
+    ("REM_01", 0, 9, "Before the engineer's report (from 0:08): the computer now hears only grunts or breathing here. "
+                     "Is any word said in the first 8 seconds?"),
 ]
 
 # (clip, question). Battle radio: one short clip each, said in battle; no picture.
@@ -97,6 +101,16 @@ def srt(path):
     return out
 
 
+def heard_ja(movie):
+    """What the computer heard: the voice-detection pass on the separated voice track (work/audio/gap/vad,
+    tools/subgaps.py notes) if there is one, else the large-v3 transcript."""
+    js = os.path.join(ROOT, "work", "audio", "gap", "vad", movie + ".json")
+    if os.path.exists(js):
+        d = json.load(open(js, encoding="utf8"))
+        return [[s["start"], s["end"], s["text"].strip()] for s in d["segments"]]
+    return [[a, b, t] for a, b, t in srt(os.path.join(ROOT, "work", "audio", "v3", movie + ".srt"))]
+
+
 def mmss(x):
     return "%d:%02d" % divmod(int(x), 60)
 
@@ -125,8 +139,8 @@ def main():
     cards, cues = [], {}
     for movie in sorted({m for m, *_ in MOVIES}):
         make_mp4(movie)
-        cues[movie] = {"en": [[a, b, t] for a, b, t in subs.get(movie, []) if isinstance(a, (int, float))],
-                       "ja": [[a, b, t] for a, b, t in srt(os.path.join(ROOT, "work", "audio", "v3", movie + ".srt"))]}
+        cues[movie] = {"en": [[e[0], e[1], e[2]] for e in subs.get(movie, []) if isinstance(e[0], (int, float))],
+                       "ja": heard_ja(movie)}
     n = 0
     for movie, a, b, q in MOVIES:
         n += 1
@@ -220,7 +234,7 @@ document.querySelectorAll("video").forEach(v => {
     t.mode = kind === "en" ? "showing" : "hidden";
   }
 });
-const KEY = "yamato-ps2-ear-review";
+const KEY = "yamato-ps2-ear-review-2";
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
