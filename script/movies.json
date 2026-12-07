@@ -88,7 +88,10 @@
   "SCEN_D": [
     [2.7, 4.8, "Distance to the surface...!"],
     [7.1, 9.6, "All ships, brace for impact!"],
-    [10.0, 11.5, "We're splashing down!"]
+    [10.0, 11.5, "We're splashing down!"],
+    [46.6, 48.2, "Splashdown complete!"],
+    [48.9, 51.4, "Close the lower turrets!\nStart pumping out the water!"],
+    [51.8, 54.4, "All ships, prepare for enemies above!"]
   ],
   "SCEN_E": [
     [0.9, 5.7, "Now, the end is near for those two.\nWatch closely."],
