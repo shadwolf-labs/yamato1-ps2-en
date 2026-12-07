@@ -85,11 +85,19 @@
     [56.0, 59.0, "He stopped this planet's runaway flight for us."],
     [59.2, 61.0, "Dessler did that... for us?"]
   ],
+  "SCEN_D": [
+    [2.7, 4.8, "Distance to the surface...!"],
+    [7.1, 9.6, "All ships, brace for impact!"],
+    [10.0, 11.5, "We're splashing down!"]
+  ],
   "SCEN_E": [
     [0.9, 5.7, "Now, the end is near for those two.\nWatch closely."],
     [23.8, 24.5, "Leader!"],
     [24.9, 28.5, "Taran! Ram straight into that gun port!"],
     [44.6, 45.9, "Dessler!"],
+    [47.4, 50.3, "You fool! Ram the gun port!"],
+    [60.6, 63.0, "Enemy ship in contact with No. 3 turret!"],
+    [63.4, 64.6, "Cease fire!"],
     [65.2, 68.0, "It's wedged into the energy release valve!"],
     [69.3, 72.6, "Kodai, fire, and take me with it!"],
     [72.6, 77.4, "With my ship rammed into the gun port, I no longer\nhave the power to fire the Dessler Gun."],
@@ -114,6 +122,8 @@
     [130.40, 131.30, "Three..."],
     [131.40, 132.30, "Two..."],
     [132.40, 133.40, "One..."],
+    [138.2, 139.9, "Stop this fighting!"],
+    [140.4, 143.3, "If it's Iscandarium you want,\nI will give it to you!"],
     [143.7, 145.1, "Starsha..."],
     [145.7, 151.5, "Mr. Kodai, we are leaving this planet now and heading\nfor the Yamato. Please come and pick us up."],
     [152.8, 154.7, "Is that true, Starsha?!"],
@@ -122,6 +132,7 @@
     [158.4, 165.3, "Wherever I am, I am happy if I am with you.\nLet us go to the planet where you were born: Earth."],
     [166.8, 168.0, "I'll go and get ready."],
     [168.5, 169.4, "Starsha!"],
+    [175.3, 176.3, "Leader!"],
     [186.9, 191.6, "Wherever we are, we will always be together...\nMamoru."],
     [195.0, 196.8, "Starsha, where are you going?!"],
     [197.7, 199.2, "Starsha!"],
