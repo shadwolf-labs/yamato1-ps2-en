@@ -1,5 +1,17 @@
 # Progress
 
+## 2026-12-07 (later) - ear review 2 answers applied
+
+**Finished**: see REVIEW_LOG.md "ear review 2". SCEN_E 0:47-0:52 corrected and completed (enemy fortress lines),
+  5 battle clips corrected or added; all other items confirmed. Every movie line and every battle clip with
+  words now has English. Disc built and SCEN_E checked on screen; test_j.iso deleted afterwards.
+
+**Learned**: four Whisper models (large-v2, large-v3, medium, large-v3-turbo; the last two download on first
+  use) disagree in different ways on short shouted clips; reading them together (sounds + context of the
+  event) settles most. Kotoba-Whisper is in _models but crashes (Game 2's notes). Results: work/audio/rehear/.
+
+**Next step**: M12/M13 per docs/PLAN.md (whole-game checks, then release).
+
 ## 2026-12-07 - every spoken line in the movies subtitled; new ear-review page
 
 **Finished**
