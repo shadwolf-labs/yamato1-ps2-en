@@ -1,5 +1,30 @@
 # Progress
 
+## 2026-12-06 - countdowns: one number at a time (user rule)
+
+**Finished**
+- Your rule: a spoken countdown must never show all its numbers at once. Searched all English (story, menus,
+  battle voices, movies, credits). Found three countdowns:
+  - SCEN_A (launch movie): was one subtitle "Nine, eight, ... one... Yamato, launch!". Now one subtitle per
+    number, each timed to the voice (word times from Whisper, matched to the loudness peaks).
+  - SCEN_E (Dessler's sacrifice): the 9..1 countdown had no subtitles at all; now one per number.
+  - Both checked in PCSX2 through Extras > Movies (captures/review/countdown/*.png).
+- Still to do: chapter 13 scene a13_04_h (in-game, not a movie): five dialogue boxes, each a different crew
+  member saying several numbers ("18... 17... 16... 15...", ... "2... 1... 0!!"), one voice clip per box. The
+  Japanese game groups them the same way. Splitting needs new code (see Next step).
+
+**Learned**
+- Test route for movies on a screen:omake jump disc: wait 20 s, Start (skips the opening), wait 10 s, Down,
+  Circle (Movies), then Down x (item-1), Circle. Item 02 = SCEN_A, 06 = SCEN_E.
+- Faster-Whisper-XXL needs `--compute_type float32` on this machine now (the default stopped with a cuBLAS
+  error).
+- Found while checking SCEN_E: Starsha speaks at ~2:18 ("Stop the fighting! If you want Iscandarium, I will
+  give it to you!", machine transcript) and it has no subtitle yet.
+
+**Next step**: a13_04_h countdown (waiting for the user's go-ahead on the approach): use the per-frame code
+  already added for battle subtitles to swap the dialogue box's text to one number at a time, timed to each
+  voice clip.
+
 
 ## 2026-12-05 - disk cleanup
 
