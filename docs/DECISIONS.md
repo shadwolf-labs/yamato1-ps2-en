@@ -161,3 +161,8 @@ The user asked for "Space Battleship Yamato" in English on the title screen too.
 "SPACE BATTLESHIP YAMATO" centred above the ヤマト logo (reads top to bottom: series, logo, subtitle);
 the Japanese logo stays. Reverse/move: tools/title.py SERIES, SERIES_X, SERIES_Y (empty SERIES not supported:
 remove the SERIES block in apply() to drop it).
+
+## 2026-12-07 User name removed from the saved history before the first push
+The repo is public; two committed files had folder paths with the Windows user name. Every commit was
+rewritten (git filter-branch) to say "<projects folder>" / "DeltaPatcher.exe" instead; nothing else changed.
+Reverse: the old history is kept locally in branch backup-before-scrub (never pushed).

@@ -1,5 +1,21 @@
 # Progress
 
+## 2026-12-07 (night) - v1.0 released on GitHub
+
+**Finished**: you asked for the full 1.0 release now. tools/release.py (copied from game 2) built the disc and
+  the patch: Uchuu.Senkan.Yamato.-.Iscandar.e.no.Tsuioku.Japan.Genteiban.English.1.0.xdelta, 94.2 MB; applied to
+  the Redump image it reproduces the translated disc exactly (4,072,681,472 bytes, MD5
+  192c1f1f6d99aa599bc58b7c36f6cc58). README.md with screenshots (screenshots/). Pushed to
+  shadwolf-labs/yamato1-ps2-en (branch main) with release v1.0 (patch + README.txt).
+- Before the push: the Windows user name in two files' folder paths (CLAUDE_CODE_PROMPT.md, an old PS1 test
+  script) was replaced in every saved version (docs/DECISIONS.md).
+
+**Learned**: Delta Patcher itself wasn't run (it opens a window on your desktop); game 3's patch from the same
+  writer applied correctly in it.
+
+**Next step**: open items of milestone 12 (every scene played through, real-hardware rules); fixes would go
+  out as 1.0.x.
+
 ## 2026-12-07 (evening) - milestone 12: memory in battle; Comm Report spacing fixed
 
 **Finished**
