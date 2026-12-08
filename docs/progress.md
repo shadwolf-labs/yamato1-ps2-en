@@ -10,8 +10,8 @@
 - Before the push: the Windows user name in two files' folder paths (CLAUDE_CODE_PROMPT.md, an old PS1 test
   script) was replaced in every saved version (docs/DECISIONS.md).
 
-**Learned**: Delta Patcher itself wasn't run (it opens a window on your desktop); game 3's patch from the same
-  writer applied correctly in it.
+**Checked with Delta Patcher** (you asked, to be sure): the real Delta Patcher 3.x applied the 1.0 patch to a
+  copy of the Redump image; result MD5 192c1f1f6d99aa599bc58b7c36f6cc58, size 4,072,681,472 = the release disc.
 
 **Next step**: open items of milestone 12 (every scene played through, real-hardware rules); fixes would go
   out as 1.0.x.
