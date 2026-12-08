@@ -42,6 +42,61 @@ def dump_ee(p, path):
         f.write(struct.pack("<%dI" % len(words), *words))
 
 
+def step(p, out, st, t0, watched):
+    """Run one step (see the module doc)."""
+    kind, _, arg = st.partition(":")
+    stamp = f"[{time.time() - t0:6.1f}s] {st}"
+    if kind == "wait":
+        time.sleep(float(arg))
+    elif kind == "press":
+        b, _, n = arg.partition("*")
+        for _ in range(int(n or 1)):
+            p.press(*b.split("+"))
+    elif kind == "hold":
+        b, s = arg.split(":")
+        p.press(*b.split("+"), hold=float(s))
+    elif kind == "shot":
+        p.shot(os.path.join(out, arg + ".png"))
+    elif kind == "every":
+        s, n, name = arg.split(":")
+        for i in range(int(n)):
+            p.shot(os.path.join(out, f"{name}_{i:02d}.png"))
+            time.sleep(float(s))
+    elif kind == "save":
+        p.save_state(int(arg))
+    elif kind == "load":
+        p.load_state(int(arg))
+    elif kind == "dump":
+        dump_ee(p, os.path.join(out, arg + ".ee"))
+    elif kind == "peek":
+        a, n = arg.split(":")
+        a, n = int(a, 16), int(n, 0)
+        print(stamp, p.pine.read_block(a, n).hex(" "))
+        return
+    elif kind == "poke":
+        a, v = arg.split(":")
+        p.pine.write32(int(a, 16), int(v, 16))
+    elif kind == "watch":
+        a, s, name = arg.split(":")
+        a, end = int(a, 16), time.time() + float(s)
+        last, n = watched.get((a, name), (None, 0))   # carries over between watch steps
+        while time.time() < end:
+            v, f = p.pine.read32(a), p.pine.read32(a + 4)
+            if v != last and v:
+                time.sleep(0.6)
+                p.shot(os.path.join(out, f"{name}_{n:03d}.png"))
+                print(f"[{time.time() - t0:6.1f}s] {name}_{n:03d} value {v:#x} next {f:#x}", flush=True)
+                n += 1
+            last = v
+            time.sleep(0.05)
+        watched[(a, name)] = (last, n)
+    elif kind == "ff":
+        p.key("O")
+    else:
+        raise SystemExit("unknown step " + st)
+    print(stamp, flush=True)
+
+
 def run(out, steps, image=ORIGINAL, state=None):
     os.makedirs(out, exist_ok=True)
     p = pcsx2_ctl.Pcsx2(image)
@@ -52,57 +107,7 @@ def run(out, steps, image=ORIGINAL, state=None):
         if state is not None:
             p.load_state(int(state))
         for st in steps:
-            kind, _, arg = st.partition(":")
-            stamp = f"[{time.time() - t0:6.1f}s] {st}"
-            if kind == "wait":
-                time.sleep(float(arg))
-            elif kind == "press":
-                b, _, n = arg.partition("*")
-                for _ in range(int(n or 1)):
-                    p.press(*b.split("+"))
-            elif kind == "hold":
-                b, s = arg.split(":")
-                p.press(*b.split("+"), hold=float(s))
-            elif kind == "shot":
-                p.shot(os.path.join(out, arg + ".png"))
-            elif kind == "every":
-                s, n, name = arg.split(":")
-                for i in range(int(n)):
-                    p.shot(os.path.join(out, f"{name}_{i:02d}.png"))
-                    time.sleep(float(s))
-            elif kind == "save":
-                p.save_state(int(arg))
-            elif kind == "load":
-                p.load_state(int(arg))
-            elif kind == "dump":
-                dump_ee(p, os.path.join(out, arg + ".ee"))
-            elif kind == "peek":
-                a, n = arg.split(":")
-                a, n = int(a, 16), int(n, 0)
-                print(stamp, p.pine.read_block(a, n).hex(" "))
-                continue
-            elif kind == "poke":
-                a, v = arg.split(":")
-                p.pine.write32(int(a, 16), int(v, 16))
-            elif kind == "watch":
-                a, s, name = arg.split(":")
-                a, end = int(a, 16), time.time() + float(s)
-                last, n = watched.get((a, name), (None, 0))   # carries over between watch steps
-                while time.time() < end:
-                    v, f = p.pine.read32(a), p.pine.read32(a + 4)
-                    if v != last and v:
-                        time.sleep(0.6)
-                        p.shot(os.path.join(out, f"{name}_{n:03d}.png"))
-                        print(f"[{time.time() - t0:6.1f}s] {name}_{n:03d} value {v:#x} next {f:#x}", flush=True)
-                        n += 1
-                    last = v
-                    time.sleep(0.05)
-                watched[(a, name)] = (last, n)
-            elif kind == "ff":
-                p.key("O")
-            else:
-                raise SystemExit("unknown step " + st)
-            print(stamp, flush=True)
+            step(p, out, st, t0, watched)
     finally:
         p.stop()
 

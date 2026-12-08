@@ -236,7 +236,23 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   uen/e_title.vrm (the game's English card, kept: decision 6).
 
 ## Menus, fleet screen and battle files (2026-12-04, overnight)
-- Heap: blocks of [next, prev, 0x80000000|size (bit 31 = in use), tag] from 0x605D00 to 0x1AFF000 (~21 MB).
+- Heap (corrected 2026-12-07): 0x40-byte headers [next, prev, 0x80000000|data size (bit 31 = in use), tag];
+  with our extra program block the chain starts at 0x627D40; the last block has next = 0 and runs to the sbrk
+  top ($5EE3CC, 0x1B22000 in battle; 0x1E1D000 seen during the ending movie). Hard limit 0x1F00000.
+  tools/heapcheck.py reads a dump (run.py dump:NAME, or "heap" in tools/live.py).
+- Milestone 12 memory, English build, in battle (captures/m12/stages.txt): stages 1-9 reached a battle:
+  free inside the heap 8.1-9.3 MB (worst: stage 8, 12.85 MB used) + 3.87 MB never claimed; letter cache at
+  most 47/144. Translated battle files are all 9.19-9.50 MB (spa01 the biggest), so stages 10-17 (spa10-13,
+  spd00-03) can't need more than ~0.3 MB beyond stage 1. On stage-jump discs stages 10+ don't reach the
+  battle: e.g. stage 16's fleet screen ignores "Use This Fleet" (the jump disc lacks the ships the stage wants).
+- Battle route on a stage:N jump disc, by eye (timings drift with loading; tools/live.py + screenshots is
+  reliable): let the opening movie end (Start sometimes ignored), Start (Skip All) at the prologue text,
+  wait ~3 s, Circle (Next; a press right as a box appears is ignored), Cross at SAVE, Start at the stage's
+  story card, Circle (Organize Fleet), Circle (Use This Fleet), Cross at SAVE -> battle (first Comm Report).
+- Comm Report sender line: the game packs the pieces ("Unit {1}", "Flagship", the ship name in quotes) by
+  letter widths and drops our space records, so spaces vanished ("Unit1Flagship"Yamato""). Fix (build.py
+  HARD_SHORT): in battle files, labels of up to 24 characters get their spaces as blank glyph-0 records
+  ({_} in the script forces one anywhere). Checked: 'Unit 1 Flagship "Yamato"' (captures/review/m12).
   In the training battle: the battle file (spa01) is one block at 0x71C680 (data at +0x40), loaded whole;
   original 6.7 MB -> 13.5 MB free; with English 9.73 MB -> 10.5 MB free (captures/bt/battle*.ee).
 - Battle files spaNN/spdNN: same ~2,200 messages each; tables relative to block starts: 0x2490D0,

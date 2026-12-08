@@ -1,5 +1,25 @@
 # Progress
 
+## 2026-12-07 (evening) - milestone 12: memory in battle; Comm Report spacing fixed
+
+**Finished**
+- Memory with the English text: every battle file grows ~3 MB (6.3 -> 9.2-9.5 MB; tools/sizecheck.py).
+  Measured in battle on test discs for stages 1-9 (tools/heapcheck.py): 8.1-9.3 MB of game memory still free,
+  plus 3.9 MB never touched. Stages 10-17 couldn't be reached on a test disc (see below), but their battle
+  files are no bigger than stage 1's, so they have the same room. The 144-letter cache: at most 47 in use.
+- Bug found and fixed: the Comm Report's "From" line showed `Unit1Flagship"Yamato"`; now 'Unit 1 Flagship
+  "Yamato"' (checked in PCSX2: captures/review/m12/sender_line_fixed.png).
+- New tool tools/live.py: keeps PCSX2 open (invisible) and takes one command at a time, so I can find a menu
+  path by looking at each screen. tools/run.py's steps are shared with it.
+
+**Learned**: on a stage-jump test disc the later stages' fleet screen refuses "Use This Fleet" (the test disc
+  doesn't have the ships those stages expect); a button press right as a box appears is ignored.
+
+**Didn't work**: fixed-timing routes for stages 10-17 (loading times vary; Start sometimes can't skip the
+  opening movie).
+
+**Next step**: rest of milestone 12: every scene played through (automated), real-hardware rules.
+
 ## 2026-12-07 (later) - ear review 2 answers applied
 
 **Finished**: see REVIEW_LOG.md "ear review 2". SCEN_E 0:47-0:52 corrected and completed (enemy fortress lines),

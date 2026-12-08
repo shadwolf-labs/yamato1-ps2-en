@@ -148,6 +148,9 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
             if center:
                 first, indent, max_x = center[0], center[0], center[1]
             parts = en[m["key"]].split("\n")
+            old = entext.SPACES
+            if SHORT_SPACES and len(en[m["key"]]) <= SHORT_SPACES and chr(10) not in en[m["key"]]:
+                entext.SPACES = True
             if not scene and not center and len(parts) == len(m["lines"]):
                 # hand-broken menu text, one English line per Japanese line: each starts where its
                 # Japanese line did (quiz answers, lists), narrowed if wider than the message
@@ -164,6 +167,7 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
                 if not scene and (nlines > len(m["lines"]) or
                                   max(x + entext.width(t) * entext.UNIT for x, t in wrapped) > max_x):
                     report["menu text wider/longer than the Japanese"].append(m["key"])
+            entext.SPACES = old
         if rec not in placed:
             placed[rec] = end
             data[end:end + len(rec)] = rec
@@ -233,6 +237,11 @@ def centred(lines):
 
 
 PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
+# Battle files: the Comm Report sender line (第１部隊 旗艦「name」) packs its pieces' letters by width, so
+# spaces vanish ("Unit1Flagship"Yamato""). Short labels there (unit, ship and craft names...) get real blank
+# letters for their spaces; long messages don't need them (and would cost memory).
+HARD_SHORT = 24
+SHORT_SPACES = 0           # set per file in build(): HARD_SHORT for battle containers
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
@@ -300,8 +309,11 @@ def build(out, jump=None, files_only=False):
         # story scenes and reinforcement scenes (r00_*, most catalogued as dat/dummy.dat@sector: same place)
         scene = re.match(r"dat/([ad]\d\d_|r00_|dummy\.dat)", name) is not None
         entext.SPACES = name in PACKED
+        global SHORT_SPACES
+        SHORT_SPACES = HARD_SHORT if re.match(r"dat/sp[ad]\d\d\.dat$", name) else 0
         new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
         entext.SPACES = False
+        SHORT_SPACES = 0
         if new is not None:
             a.replace(name, new)
             changed += 1
