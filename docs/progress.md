@@ -13,6 +13,10 @@
 - Released 1.0.2 (you asked): patch 94.2 MB, checked by applying it to the Redump image (patched disc MD5
   842056b42aaacd3bc96534582299fdb7); boots to the English title (captures/review/rel102/title.png).
 
+**Cleanup** (you asked): deleted test_j.iso (4.1 GB; rebuilt by tools/build.py / release.py), work/build
+  (1.2 GB, rebuilt every build), the 1.0 and 1.0.1 patches (on GitHub), screenshot folders of this session's
+  dead-end runs. Kept: the original .iso, the 1.0.2 patch, captures/review/form2 and rel102.
+
 **Not seen on screen**: the warning (the Wave-Motion Gun command didn't come up in stage 2's opening minutes)
   and the Resupply / Recall list. Same pointer mechanism as the Formation list, which was seen.
 
