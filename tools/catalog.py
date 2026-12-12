@@ -210,6 +210,18 @@ def relative_tables(sub, msgs):
                 continue        # a real absolute pointer, in a table of them: keep it
             mm["ptr"] = None    # its 'pointer' was a lone word that happened to match (or in this table)
         mm.setdefault("ptrs", []).append(["%x" % (j * 4), "%x" % base])
+    # tiny tables (1-3 words, often right before their message) under an established base: battle files'
+    # formation lists, resupply/retreat, "can't use the Wave-Motion Gun", unit 3-5 labels. A message still
+    # without a pointer takes the one word in the whole file that lands on it from an established base
+    won = collections.Counter(v[2] for v in best.values())
+    strong = [b for b, k in won.items() if k >= 20]
+    for o, mm in missing:
+        if mm["ptr"] is not None or mm.get("ptrs"):
+            continue
+        hits = [(4 * i, b) for b in strong for i in np.nonzero(Wa == o - b)[0].tolist()] if np is not None \
+            else [(4 * i, b) for b in strong for i in range(n) if W[i] == o - b]
+        if len(hits) == 1:
+            mm["ptrs"] = [["%x" % hits[0][0], "%x" % hits[0][1]]]
     for m in msgs:
         if m.get("ptrs"):
             m["ptr"] = m["ptrs"][0][0]

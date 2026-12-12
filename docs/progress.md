@@ -1,5 +1,27 @@
 # Progress
 
+## 2026-12-12 - battle Formation menu was still Japanese (found from game 3's report)
+
+**Finished**
+- You showed game 3's battle Formation menu in Japanese (ウィング隊形 ...). Game 1 had the same problem: 7 battle
+  lines per battle file were never switched to English: both formation lists (Wing/Multi/Tandem/Solid,
+  Wedge/Wall/Line/Hexagon), "Resupply / Retreat & Recall", "The Wave-Motion Gun can't be used in the current
+  formation." and the Unit 3/4/5 labels. The English was written; the build just skipped them because it
+  couldn't find where the game points at them.
+- Cause: each sits behind a tiny table of 1-3 pointers right before the message; the pointer finder
+  (tools/catalog.py relative_tables) only accepted tables of 3+. New last step: a message still without a
+  pointer takes the single word in the file that lands on it from an already-established block start.
+  Result: exactly those 7 lines in each of the 17 battle files got pointers (119), nothing else changed; every
+  message in the game now has a pointer.
+- Checked in PCSX2 (stage:2 jump disc test_form2.iso): Formation menu reads Wing / Multi / Tandem / Solid and
+  the help line follows the cursor (captures/review/form2/d2.png, d3.png).
+
+**Not yet seen on screen**: the Wedge/Wall/Line/Hexagon list, Resupply/Retreat, the "can't use the WMG"
+  warning, Unit 3-5 labels (need other fleets/situations). Same fix, same kind of pointer.
+
+**For you to decide**: release a 1.0.1 patch with this fix? Games 2 and 3 have the same 7 lines (game 3's notes
+  say so): the same tools/catalog.py change should fix them; not done (their folders are off limits from here).
+
 ## 2026-12-07 (night) - v1.0 released on GitHub
 
 **Finished**: you asked for the full 1.0 release now. tools/release.py (copied from game 2) built the disc and
