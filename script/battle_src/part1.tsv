@@ -102,7 +102,7 @@
 101	Super Missile Pod
 102	ECM Pod
 103	Unit {1}
-104	Flagship
+104	{_}Flagship{_}
 105	"
 106	"
 107	Cancel Move

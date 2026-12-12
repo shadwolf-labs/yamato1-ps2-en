@@ -4,7 +4,7 @@ An English fan translation of *Uchuu Senkan Yamato: Iscandar e no Tsuioku* (å®‡å
 "Space Battleship Yamato: Reminiscences of Iscandar", Bandai / BEC, 2004, SLPS-25080) for the Sony PlayStation 2,
 by **shadwolf-labs**. The first game of the PS2 trilogy, telling the story of *Yamato: The New Voyage*.
 
-**Current version: 1.0.1** (12 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.0.2** (12 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -35,7 +35,7 @@ The patch applies to the Redump image of the first-press limited edition (Gentei
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Iscandar e no Tsuioku (Japan) (Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Iscandar.e.no.Tsuioku.Japan.Genteiban.English.1.0.1.xdelta` |
+| `Uchuu Senkan Yamato - Iscandar e no Tsuioku (Japan) (Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Iscandar.e.no.Tsuioku.Japan.Genteiban.English.1.0.2.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
@@ -78,6 +78,8 @@ rights holders. Please own the original game.
 
 ## Version history
 
+- **1.0.2** (2026-12-12): battle menu wording: "Retreat & Recall" shortened to "Recall" (room in the menu); the
+  formation warning reads "The Wave-Motion Gun can't be used / in the current formation." on two lines.
 - **1.0.1** (2026-12-12): battle menus: the Formation lists (Wing / Multi / Tandem / Solid, Wedge / Wall / Line /
   Hexagon), "Resupply / Retreat & Recall", the "can't use the Wave-Motion Gun" warning and the Unit 3-5 labels
   were still in Japanese; now English.

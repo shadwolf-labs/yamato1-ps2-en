@@ -1,5 +1,21 @@
 # Progress
 
+## 2026-12-12 (later) - 1.0.2: battle menu wording; the other games' fixes compared
+
+**Finished**
+- Compared games 2 and 3's fixes for the same 7 lines (read only): same pointers found in all three (0 lines
+  without a pointer), different code. Wording differed; you chose: 補給 / 撤退と回収 = "Resupply / Recall"
+  (shortened for room in the menu), and the warning on two lines: "The Wave-Motion Gun can't be used / in the
+  current formation." A prompt for the game 2 and 3 sessions was given (same wording, plus game 1's short-label
+  space fix HARD_SHORT, which they don't have).
+- Found while regenerating: the "{_}Flagship{_}" hard spaces (M12 Comm Report fix) were only in
+  script/en/battle.json, so tools/battle_en.py would have dropped them; now in script/battle_src/part1.tsv too.
+- Released 1.0.2 (you asked): patch 94.2 MB, checked by applying it to the Redump image (patched disc MD5
+  842056b42aaacd3bc96534582299fdb7); boots to the English title (captures/review/rel102/title.png).
+
+**Not seen on screen**: the warning (the Wave-Motion Gun command didn't come up in stage 2's opening minutes)
+  and the Resupply / Recall list. Same pointer mechanism as the Formation list, which was seen.
+
 ## 2026-12-12 - battle Formation menu was still Japanese (found from game 3's report)
 
 **Finished**

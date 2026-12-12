@@ -68,7 +68,7 @@
 582	Scout
 583	Any\nEngines\nDrive\nWeapons\nArmor
 584	Mixed\nGuns\nTorpedo
-585	Resupply\nRetreat & Recall
+585	Resupply\nRecall
 586	Fire
 587	Engine Power Down
 588	Weapon Damage
@@ -76,7 +76,7 @@
 590	Radar Damage
 591	Fire the Wave-Motion Gun?
 592	Fire the Dessler Gun?
-593	The Wave-Motion Gun can't be used in the current formation.
+593	The Wave-Motion Gun can't be used\nin the current formation.
 594	Use the right stick to turn the camera.\nR{1} moves the camera closer, R{2} moves it away.
 595	Press {Triangle} to bring up the pursuit cursor.
 596	Press {Triangle} to bring up the light-blue rotation disc.
