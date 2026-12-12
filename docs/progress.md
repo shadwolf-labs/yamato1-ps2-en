@@ -19,7 +19,11 @@
 **Not yet seen on screen**: the Wedge/Wall/Line/Hexagon list, Resupply/Retreat, the "can't use the WMG"
   warning, Unit 3-5 labels (need other fleets/situations). Same fix, same kind of pointer.
 
-**For you to decide**: release a 1.0.1 patch with this fix? Games 2 and 3 have the same 7 lines (game 3's notes
+**Released as 1.0.1** (you asked): tools/release.py 1.0.1, patch 94.3 MB, checked by applying it to the Redump
+  image (patched disc MD5 ec8cb65408b9d5389eb285a9cbcca98e); release disc boots to the English title
+  (captures/review/rel101/title.png). README version history updated; GitHub release v1.0.1.
+
+**For you to decide**: games 2 and 3 have the same 7 lines (game 3's notes
   say so): the same tools/catalog.py change should fix them; not done (their folders are off limits from here).
 
 ## 2026-12-07 (night) - v1.0 released on GitHub
