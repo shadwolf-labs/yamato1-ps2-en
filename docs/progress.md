@@ -30,8 +30,13 @@
 - Plan: one generic fix: hook the voice-clip start ($1609C8) and, for clips in a new table, draw timed English
   lines at the bottom of the screen each frame (as the movie subtitles do), then find where each clip plays.
 
-**Next step**: build the voice-subtitle hook with the title and starfield narration first; then map and
-  translate the other narrations; credits overlap fix.
+**Done (2026-12-13)**: tools/narrsubs.py + script/narration.json: the title-screen narration and the New Game
+  starfield narration now have English at the top of the screen, timed to the voice. Checked in PCSX2 on
+  test_n.iso (captures/narr/proof_title_starfield.png, t2_sheet.jpg); the movie after it unchanged.
+  First try showed a stray battle line at the bottom (a name clash, fixed; build now checks for clashes).
+
+**Next step**: map where the other ~80 narration clips play, translate and add them; opening credits overlap;
+  the character-over-text report; then 1.0.3.
 
 ## 2026-12-12 (evening) - patched 1.0.2 disc image made
 

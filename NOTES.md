@@ -380,3 +380,14 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - Battle stage: global 0x0F ($2A745C) is read by the battle script (sbattle.dat) to pick the map; at the
   first chapter's menu it is 1. Setting 2-5 there loads other maps but still the training mission; 6 gave
   a black screen. A real (non-training) battle hasn't been reached on a test disc yet.
+
+## Narration subtitles (tools/narrsubs.py, 2026-12-13)
+- Voice clips with no text on screen: narration. Title screen: F00 clip 18 (file 25, sector 7778). New Game
+  starfield (scene a00_00_s): N00 clips 3-6 (file 48, sectors 413, 540, 674, 762). Seen with run.py
+  watch:5f8ee8 (value = start sector, next word = file number).
+- Shown with a text object of the game's pool, made from a copy of the system help line object (flags 3,
+  owner 0x1A1650): $1481E8 gives a free slot (not marked: the caller writes the flags), freed by zeroing it
+  ($182B54, as script command 0x22 sub 1). The title screen has no text objects of its own, yet one made
+  this way is drawn there too. Object y: 8 = very top (title), 80 = just under the Skip All bar.
+- Clock: COP0 Count (294.912 MHz) read each tick, so cue times are real time.
+- Name clash found the hard way: battlesubs' constant NKEYS vs a label: moviesubs now refuses a name used twice.

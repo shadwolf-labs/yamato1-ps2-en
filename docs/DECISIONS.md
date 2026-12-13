@@ -166,3 +166,9 @@ remove the SERIES block in apply() to drop it).
 The repo is public; two committed files had folder paths with the Windows user name. Every commit was
 rewritten (git filter-branch) to say "<projects folder>" / "DeltaPatcher.exe" instead; nothing else changed.
 Reverse: the old history is kept locally in branch backup-before-scrub (never pushed).
+
+## 2026-12-13 Narration subtitles at the top of the screen
+Voice clips with no text (title-screen narration, New Game starfield narration, more to map) get English one
+line at a time at the top of the screen (user: the top, so they never collide with the title menu or the
+dialogue box), in the game's own font, timed to the voice. Reverse: YM_NARRSUBS=0 at build, or remove the
+clip from script/narration.json; position: its "y".

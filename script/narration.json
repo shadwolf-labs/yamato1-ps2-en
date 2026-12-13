@@ -1,0 +1,50 @@
+{
+  "_note": "Narration subtitles (tools/narrsubs.py): voice clips the game plays with no text on screen. clip -> {keys: [[voice file number, start sector], ...], y: top of the line (object units, see NOTES.md), cues: [[start s, end s, English (one line)], ...]}; times from the start of the clip. Japanese: work/audio/ps3bug/all/*.srt (large-v2).",
+  "F00_018": {
+    "where": "title screen",
+    "keys": [[25, 7778]],
+    "y": 8,
+    "cues": [
+      [0.0, 3.4, "The vast universe, stretching on forever..."],
+      [3.4, 8.6, "Amid the glitter of its countless stars, all manner of life goes on."],
+      [9.1, 12.6, "Love, hope, healing, war..."],
+      [12.6, 18.9, "None of it is any different from the life of humankind on Earth."],
+      [19.4, 24.6, "And now, in one corner of this vast universe, a war has ended."],
+      [25.3, 29.6, "The year is 2201."]
+    ]
+  },
+  "N00_003": {
+    "where": "New Game, starfield",
+    "keys": [[48, 413]],
+    "y": 80,
+    "cues": [
+      [0.0, 3.3, "The vast universe, stretching on forever..."],
+      [3.3, 8.6, "Amid the glitter of its countless stars, all manner of life goes on."]
+    ]
+  },
+  "N00_004": {
+    "where": "New Game, starfield",
+    "keys": [[48, 540]],
+    "y": 80,
+    "cues": [
+      [0.0, 3.6, "Love, hope, healing, war..."],
+      [3.6, 9.2, "None of it is any different from the life of humankind on Earth."]
+    ]
+  },
+  "N00_005": {
+    "where": "New Game, starfield",
+    "keys": [[48, 674]],
+    "y": 80,
+    "cues": [
+      [0.0, 5.4, "And now, in one corner of this vast universe, a war has ended."]
+    ]
+  },
+  "N00_006": {
+    "where": "New Game, starfield",
+    "keys": [[48, 762]],
+    "y": 80,
+    "cues": [
+      [0.0, 3.6, "The year is 2201."]
+    ]
+  }
+}
