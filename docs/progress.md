@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-12-12 (evening) - patched 1.0.2 disc image made
+
+**Finished**: you asked for the patched .iso. Applied the 1.0.2 patch to the original (read only) with
+  tools/from_ps1/vcdiff.py: "Uchuu Senkan Yamato Iscandar he no Tsuioku (English 1.0.2).iso" in the project
+  folder, 4,072,824,832 bytes, CRC32 EEC2276D, MD5 842056b42aaacd3bc96534582299fdb7 = the release checksums in
+  work/release/README.txt. Original .iso MD5 checked unchanged. Not in git (*.iso ignored).
+
+**Next step**: none pending for 1.0.2.
+
 ## 2026-12-12 (later) - 1.0.2: battle menu wording; the other games' fixes compared
 
 **Finished**
