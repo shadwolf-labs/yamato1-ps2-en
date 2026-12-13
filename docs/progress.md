@@ -26,6 +26,15 @@
 - Chapter-end menu confirms with Circle (the Japanese way), not Cross.
 - Whisper large-v2 with --ff_vocal_extract mdx_kim2 --vad_filter True is reliable for "is there speech at all".
 
+**Clips 63-79 (and every other narration clip) traced without playing (tools/narr_usage.py)**: voices start
+  only through scene-script command 63 (the program has no other caller of the voice start). All 52 scene
+  files holding the N00 table, in every disc place (also the shared dat/dummy.dat), were scanned: 101 play
+  commands, each sets its clip number right before it (no loops). Clips played: 0, 1, 3-9, 32-39, 42-49,
+  51-62, 95-102, 107-136. Never played: 2, 10-31, 40, 41, 50, 63-94, 103-106. So 63-79 (Saturn battle,
+  White Comet, Dessler's last duel) are unused leftovers, like 10-31 and the ending narration: their English
+  lines stay in narration.json (harmless). Other places checked: no 63 03 table-of-tables form for N00 in
+  any script, no file-number variable ever set to N00 (hits in sound banks / models are byte coincidences).
+
 **Next step**: the PS3 report of a character portrait drawn over the dialogue text (place unknown: ask the user
   if they remember the scene); user review of the narration lines; then 1.0.3.
 

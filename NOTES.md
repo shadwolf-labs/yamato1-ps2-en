@@ -394,3 +394,5 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
 - 2026-12-13: all clips in script/narration.json come from tools/narr_make.py (English + segment times; keys
   from the split clips). Story cards cover the Memory-mission narration (no line there). Dialogue-log rows that
   no scene line covers: script/log_rows.json, {file: {row offset: English}}, one row each (tools/build.py).
+- Narration clips the game can play: tools/narr_usage.py (every play command + the clip number set right
+  before it). N00 played: 0, 1, 3-9, 32-39, 42-49, 51-62, 95-102, 107-136; the rest are unused leftovers.
