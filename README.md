@@ -4,7 +4,7 @@ An English fan translation of *Uchuu Senkan Yamato: Iscandar e no Tsuioku* (å®‡å
 "Space Battleship Yamato: Reminiscences of Iscandar", Bandai / BEC, 2004, SLPS-25080) for the Sony PlayStation 2,
 by **shadwolf-labs**. The first game of the PS2 trilogy, telling the story of *Yamato: The New Voyage*.
 
-**Current version: 1.0.2** (12 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.0.3** (13 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -22,7 +22,8 @@ by **shadwolf-labs**. The first game of the PS2 trilogy, telling the story of *Y
 - Menus and system screens: fleet organization, reinforcement cards, results, save/load, options, the quiz, the extras
 - Pictures with Japanese text, redrawn in English: the title screen ("Reminiscences of Iscandar"), scene
   captions, mission banners, map labels, Game Over and "To be continued" screens
-- English subtitles for every voiced movie and for the battle radio voices (songs are not subtitled)
+- English subtitles for every voiced movie and for the battle radio voices (songs are not subtitled), and for
+  the narration spoken over the title screen and story scenes (shown at the top of the screen)
 - English staff credits over the opening and ending movies, and captions for the trailer's title cards
 - "Translation by shadwolf-labs" on the title screen
 
@@ -35,7 +36,7 @@ The patch applies to the Redump image of the first-press limited edition (Gentei
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Iscandar e no Tsuioku (Japan) (Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Iscandar.e.no.Tsuioku.Japan.Genteiban.English.1.0.2.xdelta` |
+| `Uchuu Senkan Yamato - Iscandar e no Tsuioku (Japan) (Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Iscandar.e.no.Tsuioku.Japan.Genteiban.English.1.0.3.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
@@ -78,6 +79,10 @@ rights holders. Please own the original game.
 
 ## Version history
 
+- **1.0.3** (2026-12-13): narration voices that play with no text on screen now have English subtitles at the
+  top of the screen: the title screen, the New Game opening, the prologue, and the cast messages in Extras
+  (reported on a PS3, thanks). The "Read All Dialogue" logs: the Memory missions' narration and about 100
+  rows in chapters 7, 11 and 13 were still Japanese; now English.
 - **1.0.2** (2026-12-12): battle menu wording: "Retreat & Recall" shortened to "Recall" (room in the menu); the
   formation warning reads "The Wave-Motion Gun can't be used / in the current formation." on two lines.
 - **1.0.1** (2026-12-12): battle menus: the Formation lists (Wing / Multi / Tandem / Solid, Wedge / Wall / Line /

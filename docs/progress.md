@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-12-13 (later) - v1.0.3 released
+
+**Finished** (you asked): tools/release.py 1.0.3: patch 94.9 MB, checked by applying it to the Redump image
+  (patched disc MD5 f86a595d6d25e40a65ff2885c6ab1266, CRC32 997C8D8E); the release disc boots to the English
+  title with the narration subtitle at the top (captures/review/rel103/title.png). README version history;
+  GitHub release v1.0.3. Prompt for the game 2 and 3 sessions: docs/prompt_for_game2_3_narration.md.
+
+**Next step**: the character-over-text report (the user will send pictures).
+
 ## 2026-12-13 - all narration clips subtitled; dialogue-log gaps filled
 
 **Finished**
