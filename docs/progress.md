@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-12-12 (night) - play copy of PCSX2 for the user
+
+**Finished**: the user reported serious problems on a real PS3 and asked to see the game. The test copy
+  (captures/pcsx2) is muted and keyboard-only, so a separate copy captures/pcsx2_play was made (no save states)
+  with sound on, controllers on (SDL/XInput, pad 1 mapped to the first controller, keyboard kept), PINE off,
+  main window shown. Launched visibly on the user's desktop with the 1.0.2 disc. captures/pcsx2 unchanged.
+
+**Next step**: the user's description of the PS3 problems (what, where, which PS3 model and how it was run).
+
 ## 2026-12-12 (evening) - patched 1.0.2 disc image made
 
 **Finished**: you asked for the patched .iso. Applied the 1.0.2 patch to the original (read only) with
