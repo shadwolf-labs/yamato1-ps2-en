@@ -17,7 +17,21 @@
   ("Leiji Matsumpment Staff"): needs a fix.
 - User also saw a character portrait drawn over dialogue text on the PS3 (not yet located).
 
-**Next step**: the user's screenshot/photo of the exact moment, then fix; credits overlap fix.
+**Found (2026-12-13, from the user's F8 screenshots)**: the missing subtitles are narration voice clips that play
+  in scenes the game draws itself, with no text on screen (not movies; milestone 11 wrongly assumed every
+  story voice has a dialogue box). Title screen: F00 clip 18 (30.7 s, "無限に広がる大宇宙..."). New Game starfield:
+  N00 clips 3-6 (same narration in four parts). Found with run.py watch:5f8ee8 (value = start sector, next =
+  file number; 0x19 = F00, 0x30 = N00).
+- All 156 N00/F00 clips transcribed (work/audio/ps3bug/all/*.srt, large-v2) and matched against the game's
+  Japanese text (work/ps3_nmatch.py -> work/audio/ps3bug/match.tsv): none of the narrations has matching text.
+  F00 0-12 = N00 80-92 = the 13 load-screen recaps (their pages are already English pictures). F00 13-17 = cast
+  messages (extras). N00 0-79 = narrations (series history, chapter openings, "next time" lines). N00 93-136:
+  Whisper heard only its stock phrases (probably no speech; to confirm).
+- Plan: one generic fix: hook the voice-clip start ($1609C8) and, for clips in a new table, draw timed English
+  lines at the bottom of the screen each frame (as the movie subtitles do), then find where each clip plays.
+
+**Next step**: build the voice-subtitle hook with the title and starfield narration first; then map and
+  translate the other narrations; credits overlap fix.
 
 ## 2026-12-12 (evening) - patched 1.0.2 disc image made
 
