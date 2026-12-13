@@ -32,7 +32,7 @@ import entext  # noqa: E402
 
 ROOT = os.path.join(HERE, "..")
 JSON = os.path.join(ROOT, "script", "narration.json")
-MAX_W = 600 * 16            # widest line (1/16 px)
+MAX_W = 624 * 16            # widest line (1/16 px): 8 px from each edge
 SCREEN_W = 640 * 16
 MAXREC = 90                 # letters in one line (NBUF)
 HOLD = 20                   # frames a line stays after the voice stopped early

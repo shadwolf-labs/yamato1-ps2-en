@@ -1,0 +1,59 @@
+{
+ "_note": "Dialogue-log rows (chapter files aNN_m / dNN_m) that tools/logmap.py can't link to a scene line: the Memory missions' narration (voice only in the scenes) and a few rows whose text differs from the scene's. One English row per Japanese row (offset in the file), placed where the Japanese row was (tools/build.py).",
+ "dat/d00_m.dat": {
+  "c240": "The year: 2199...",
+  "c620": "Gamilas planet bombs had exposed the Earth",
+  "ca90": "to deadly radioactive contamination,",
+  "d040": "and mankind faced extinction...",
+  "d560": "To obtain the radiation remover \"Cosmo DNA,\"",
+  "dde0": "the Yamato set out onto the great ocean of space...",
+  "e440": "To shorten its 148,000-light-year voyage,",
+  "e9a0": "it was about to make its first warp test in Earth orbit..."
+ },
+ "dat/d01_m.dat": {
+  "c1c0": "The date: December 3, 2199...",
+  "c730": "Having left the solar system, the Yamato",
+  "cba0": "was crossing the region of Alpha Orionis",
+  "d1f0": "to escape the Orion Arm and leave the galaxy...",
+  "d850": "But what Dessler had unleashed there",
+  "de50": "was a terrifying gas creature that devoured all energy...",
+  "e7d0": "And what awaited the cornered Yamato",
+  "efb0": "was a trap: behind a mighty barrier,",
+  "f3d0": "the scorching hell of Alpha Orionis..."
+ },
+ "dat/d02_m.dat": {
+  "c210": "To obtain the radiation remover \"Cosmo DNA,\"",
+  "ca90": "toward Iscandar, 148,000 light-years away,",
+  "d220": "the Space Battleship Yamato sailed on...",
+  "d740": "But with the Magellanic Cloud before them,",
+  "dc50": "they were about to face their strongest enemy yet...",
+  "e350": "His name was General Domel...",
+  "e6d0": "Victor of countless battles, a Gamilas hero who never lost,",
+  "eff0": "and supreme commander of the invasion of the galaxy...",
+  "f600": "The date: March 16, 2200...",
+  "fb60": "Remembered as \"the Battle of the Rainbow Star Cluster\"..."
+ },
+ "dat/d03_m.dat": {
+  "c2a0": "After a long voyage of 148,000 light-years,",
+  "c760": "the Yamato reached, beneath a divinely shining star,",
+  "cfe0": "two planets awaited them...",
+  "d5a0": "Iscandar, the planet they were bound for,",
+  "dbf0": "and its twin, the enemy's home world: the planet Gamilas...",
+  "f660": "And at the same moment, in Gamilas space as well...",
+  "fc90": "In time, the Gamilas Empire, ready to fight for its homeland,",
+  "10330": "caught the Yamato in a cloud of ferromagnetic ferrite",
+  "10a20": "and drew it deep into the planet...",
+  "10e00": "into a hell of drifting sulfur gas and raging seas of acid...",
+  "115a0": "The date: May 1, 2200...",
+  "11a60": "Recorded as \"the Battle for the Gamilas Homeland\"..."
+ },
+ "dat/a10_m.dat": {
+  "242c0": "Soldiers"
+ },
+ "dat/a12_m.dat": {
+  "21da0": "Crew"
+ },
+ "dat/a13_m.dat": {
+  "13560": "Damn it... What do I do... What am I supposed to do?!"
+ }
+}

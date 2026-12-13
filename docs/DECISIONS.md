@@ -172,3 +172,8 @@ Voice clips with no text (title-screen narration, New Game starfield narration, 
 line at a time at the top of the screen (user: the top, so they never collide with the title menu or the
 dialogue box), in the game's own font, timed to the voice. Reverse: YM_NARRSUBS=0 at build, or remove the
 clip from script/narration.json; position: its "y".
+
+## 2026-12-13 Memory-mission narration: no top line where a story card shows it
+The Memory missions show their narration as full-page story cards (already English). A top subtitle would only
+repeat the card, so those clips (N00 32-39, 42-49, 51-57, 59-62) have none (tools/narr_make.py ON_CARD).
+Their dialogue-log rows use the cards' wording. Reverse: empty ON_CARD and rerun tools/narr_make.py.

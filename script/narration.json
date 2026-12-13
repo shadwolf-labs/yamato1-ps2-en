@@ -1,50 +1,796 @@
 {
-  "_note": "Narration subtitles (tools/narrsubs.py): voice clips the game plays with no text on screen. clip -> {keys: [[voice file number, start sector], ...], y: top of the line (object units, see NOTES.md), cues: [[start s, end s, English (one line)], ...]}; times from the start of the clip. Japanese: work/audio/ps3bug/all/*.srt (large-v2).",
-  "F00_018": {
-    "where": "title screen",
-    "keys": [[25, 7778]],
-    "y": 8,
-    "cues": [
-      [0.0, 3.4, "The vast universe, stretching on forever..."],
-      [3.4, 8.6, "Amid the glitter of its countless stars, all manner of life goes on."],
-      [9.1, 12.6, "Love, hope, healing, war..."],
-      [12.6, 18.9, "None of it is any different from the life of humankind on Earth."],
-      [19.4, 24.6, "And now, in one corner of this vast universe, a war has ended."],
-      [25.3, 29.6, "The year is 2201."]
-    ]
-  },
-  "N00_003": {
-    "where": "New Game, starfield",
-    "keys": [[48, 413]],
-    "y": 80,
-    "cues": [
-      [0.0, 3.3, "The vast universe, stretching on forever..."],
-      [3.3, 8.6, "Amid the glitter of its countless stars, all manner of life goes on."]
-    ]
-  },
-  "N00_004": {
-    "where": "New Game, starfield",
-    "keys": [[48, 540]],
-    "y": 80,
-    "cues": [
-      [0.0, 3.6, "Love, hope, healing, war..."],
-      [3.6, 9.2, "None of it is any different from the life of humankind on Earth."]
-    ]
-  },
-  "N00_005": {
-    "where": "New Game, starfield",
-    "keys": [[48, 674]],
-    "y": 80,
-    "cues": [
-      [0.0, 5.4, "And now, in one corner of this vast universe, a war has ended."]
-    ]
-  },
-  "N00_006": {
-    "where": "New Game, starfield",
-    "keys": [[48, 762]],
-    "y": 80,
-    "cues": [
-      [0.0, 3.6, "The year is 2201."]
-    ]
-  }
+ "_note": "Narration subtitles (tools/narrsubs.py), written by tools/narr_make.py (edit there): voice clips the game plays with no text on screen. clip -> {keys: [[voice file, start sector]], y, cues: [[start s, end s, English (one line)]]}, times from the clip's start.",
+ "F00_018": {
+  "where": "title screen",
+  "keys": [
+   [
+    25,
+    7778
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.31,
+    "The vast universe, stretching on forever..."
+   ],
+   [
+    3.46,
+    8.7,
+    "Amid the glitter of its countless stars, all manner of life goes on."
+   ],
+   [
+    9.1,
+    11.96,
+    "Love, hope, healing, war..."
+   ],
+   [
+    12.11,
+    18.9,
+    "None of it is any different from the life of humankind on Earth."
+   ],
+   [
+    19.4,
+    24.6,
+    "And now, in one corner of this vast universe, a war has ended."
+   ],
+   [
+    25.3,
+    29.1,
+    "The year is 2201."
+   ]
+  ]
+ },
+ "N00_002": {
+  "where": "story (ending?)",
+  "keys": [
+   [
+    48,
+    294
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.43,
+    "Once, there were two planets there."
+   ],
+   [
+    3.58,
+    7.5,
+    "Born together, and flourishing together."
+   ]
+  ]
+ },
+ "N00_003": {
+  "where": "New Game, starfield (a00_00_s)",
+  "keys": [
+   [
+    48,
+    413
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.04,
+    "The vast universe, stretching on forever..."
+   ],
+   [
+    3.19,
+    8.0,
+    "Amid the glitter of its countless stars, all manner of life goes on."
+   ]
+  ]
+ },
+ "N00_004": {
+  "where": "New Game, starfield (a00_00_s)",
+  "keys": [
+   [
+    48,
+    540
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    2.48,
+    "Love, hope, healing, war..."
+   ],
+   [
+    2.63,
+    8.5,
+    "None of it is any different from the life of humankind on Earth."
+   ]
+  ]
+ },
+ "N00_005": {
+  "where": "New Game, starfield (a00_00_s)",
+  "keys": [
+   [
+    48,
+    674
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    5.1,
+    "And now, in one corner of this vast universe, a war has ended."
+   ]
+  ]
+ },
+ "N00_006": {
+  "where": "New Game, starfield (a00_00_s)",
+  "keys": [
+   [
+    48,
+    762
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.3,
+    "The year is 2201."
+   ]
+  ]
+ },
+ "N00_007": {
+  "where": "prologue (a00_03_h)",
+  "keys": [
+   [
+    48,
+    826
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.13,
+    "Meanwhile, having barely won its fierce battle"
+   ],
+   [
+    3.28,
+    5.18,
+    "with the White Comet Empire,"
+   ],
+   [
+    5.33,
+    8.8,
+    "the Yamato returned to Earth, battered and scarred."
+   ]
+  ]
+ },
+ "N00_008": {
+  "where": "prologue (a00_03_h)",
+  "keys": [
+   [
+    48,
+    963
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    2.44,
+    "This story begins one month after"
+   ],
+   [
+    2.59,
+    5.7,
+    "the war with the White Comet Empire ended."
+   ]
+  ]
+ },
+ "N00_009": {
+  "where": "prologue (a00_04_h)",
+  "keys": [
+   [
+    48,
+    1060
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    5.2,
+    "On Earth, the cities had been rebuilt at a furious pace that month."
+   ],
+   [
+    6.1,
+    9.5,
+    "Humankind was rising to its feet, ready to walk again."
+   ]
+  ]
+ },
+ "N00_010": {
+  "where": "prologue",
+  "keys": [
+   [
+    48,
+    1206
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.63,
+    "Meanwhile, as the Defense Force rebuilt its fleet,"
+   ],
+   [
+    3.78,
+    8.5,
+    "the Yamato too was healing its wounds and regaining its strength."
+   ]
+  ]
+ },
+ "N00_011": {
+  "where": "story",
+  "keys": [
+   [
+    48,
+    1341
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    4.28,
+    "That is why we Gamilas, and Iscandar too,"
+   ],
+   [
+    4.43,
+    8.7,
+    "have not mined it for thousands of years."
+   ]
+  ]
+ },
+ "N00_012": {
+  "where": "story (ending?)",
+  "keys": [
+   [
+    48,
+    1475
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    2.5,
+    "Once, there were two planets there."
+   ],
+   [
+    3.0,
+    7.44,
+    "One was shattered. The other, thanks to the fight of brave warriors,"
+   ],
+   [
+    7.59,
+    10.0,
+    "came through an unprecedented crisis."
+   ]
+  ]
+ },
+ "N00_013": {
+  "where": "story (ending?)",
+  "keys": [
+   [
+    48,
+    1629
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.59,
+    "In time, the fragments of the shattered planet drew together,"
+   ],
+   [
+    3.74,
+    6.1,
+    "gathered, melted and cooled once more..."
+   ],
+   [
+    6.4,
+    9.8,
+    "and were caught by the gravity of their sister planet."
+   ]
+  ]
+ },
+ "N00_014": {
+  "where": "story (ending?)",
+  "keys": [
+   [
+    48,
+    1779
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    4.8,
+    "One day, those who live on Iscandar may call it their moon."
+   ],
+   [
+    5.2,
+    8.5,
+    "Or perhaps, by its old name: Gamilas."
+   ]
+  ]
+ },
+ "N00_015": {
+  "where": "story (ending?)",
+  "keys": [
+   [
+    48,
+    1913
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    4.7,
+    "But that is another story, to be told another time."
+   ]
+  ]
+ },
+ "N00_016": {
+  "where": "story (ending?)",
+  "keys": [
+   [
+    48,
+    1995
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.24,
+    "Once, there were two planets there."
+   ],
+   [
+    3.39,
+    6.9,
+    "And there are two planets there still."
+   ]
+  ]
+ },
+ "N00_017": {
+  "where": "ending: next time",
+  "keys": [
+   [
+    48,
+    2108
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    2.58,
+    "Something neither Dessler's Gamilas"
+   ],
+   [
+    2.73,
+    6.13,
+    "nor even the White Comet Empire ever achieved:"
+   ],
+   [
+    6.28,
+    8.2,
+    "a landing on Earth itself."
+   ],
+   [
+    9.0,
+    12.1,
+    "At last, the wedge has been pulled free."
+   ],
+   [
+    13.3,
+    16.75,
+    "The mighty enemy that seized Earth in a single night:"
+   ],
+   [
+    16.9,
+    18.4,
+    "the Dark Nebula Empire."
+   ],
+   [
+    19.4,
+    22.18,
+    "Seeking a way to disarm the heavy-lattice bomb"
+   ],
+   [
+    22.33,
+    24.33,
+    "that holds all humankind hostage,"
+   ],
+   [
+    24.48,
+    27.8,
+    "the Yamato sets out once again into the jet-black void."
+   ]
+  ]
+ },
+ "N00_018": {
+  "where": "ending: next time",
+  "keys": [
+   [
+    48,
+    2500
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.9,
+    "Next time: the Dark Nebula Empire saga, part two."
+   ],
+   [
+    4.0,
+    5.6,
+    "Don't miss it!"
+   ]
+  ]
+ },
+ "N00_040": {
+  "where": "Memory mission 2",
+  "keys": [
+   [
+    48,
+    5026
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    4.46,
+    "But there, Dessler had unleashed a terrifying gas creature"
+   ],
+   [
+    4.61,
+    7.3,
+    "that devoured every kind of energy."
+   ]
+  ]
+ },
+ "N00_041": {
+  "where": "Memory mission 2",
+  "keys": [
+   [
+    48,
+    5144
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.79,
+    "And what awaited the cornered Yamato was a trap:"
+   ],
+   [
+    3.94,
+    8.6,
+    "the blazing hell of Alpha Orionis, behind a mighty barrier."
+   ]
+  ]
+ },
+ "N00_050": {
+  "where": "Memory mission 3",
+  "keys": [
+   [
+    48,
+    6401
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    4.37,
+    "Though it lost its third bridge to General Domel's self-destruction,"
+   ],
+   [
+    4.52,
+    5.8,
+    "the Yamato survived."
+   ]
+  ]
+ },
+ "N00_058": {
+  "where": "Memory mission 4 (d03_10_s)",
+  "keys": [
+   [
+    48,
+    7762
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    3.7,
+    "Don't miss the next episode!"
+   ]
+  ]
+ },
+ "N00_093": {
+  "where": "story (REM_00's narration)",
+  "keys": [
+   [
+    48,
+    16512
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.4,
+    3.56,
+    "In the war against the evil invaders from space,"
+   ],
+   [
+    3.71,
+    5.22,
+    "the White Comet Empire,"
+   ],
+   [
+    5.37,
+    7.8,
+    "Dessler, who had fought the Yamato..."
+   ]
+  ]
+ },
+ "N00_094": {
+  "where": "story (REM_00's narration)",
+  "keys": [
+   [
+    48,
+    16633
+   ]
+  ],
+  "y": 80,
+  "cues": [
+   [
+    0.0,
+    4.9,
+    "thought of the strange bond formed between him and Susumu Kodai."
+   ],
+   [
+    5.0,
+    8.27,
+    "Seeking a new planet on which to build a new nation,"
+   ],
+   [
+    8.42,
+    10.5,
+    "he had set out on a great voyage."
+   ]
+  ]
+ },
+ "F00_013": {
+  "where": "Extras: cast message (Dessler)",
+  "keys": [
+   [
+    25,
+    6238
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.99,
+    "This is Masato Ibu, the voice of Leader Dessler."
+   ],
+   [
+    4.14,
+    6.64,
+    "It has been a while, everyone."
+   ],
+   [
+    6.79,
+    9.7,
+    "The future rests on your shoulders."
+   ],
+   [
+    10.3,
+    14.3,
+    "Do your very best. Farewell."
+   ]
+  ]
+ },
+ "F00_014": {
+  "where": "Extras: cast message (Talan)",
+  "keys": [
+   [
+    25,
+    6440
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    4.6,
+    "I played Talan. So, now that you're done, how was it?"
+   ],
+   [
+    4.7,
+    8.25,
+    "What? After all that, it's not enough? You want more?"
+   ],
+   [
+    8.4,
+    9.8,
+    "Then I'm out of here!"
+   ]
+  ]
+ },
+ "F00_015": {
+  "where": "Extras: cast message (Starsha)",
+  "keys": [
+   [
+    25,
+    6583
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    2.85,
+    "I am Starsha of Iscandar."
+   ],
+   [
+    3.0,
+    7.8,
+    "This is Miyuki Ueda, the voice of Starsha."
+   ],
+   [
+    8.3,
+    13.17,
+    "Even now, speaking Starsha's lines makes my heart ache."
+   ],
+   [
+    13.32,
+    18.8,
+    "I am very proud to have taken part in Space Battleship Yamato."
+   ],
+   [
+    19.0,
+    20.3,
+    "Thank you."
+   ]
+  ]
+ },
+ "F00_016": {
+  "where": "Extras: cast message (Aihara)",
+  "keys": [
+   [
+    25,
+    6869
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.5,
+    4.69,
+    "This is Shinji Nomura, the voice of Yoshikazu Aihara."
+   ],
+   [
+    4.84,
+    8.17,
+    "Lately I've been voicing games every year."
+   ],
+   [
+    8.32,
+    12.59,
+    "Many famous works, including Leiji Matsumoto's others,"
+   ],
+   [
+    12.74,
+    14.95,
+    "are sure to keep coming out,"
+   ],
+   [
+    15.1,
+    19.53,
+    "and I hope to take part in as many as I can as an actor."
+   ],
+   [
+    19.68,
+    23.4,
+    "Please keep supporting us. Thank you very much."
+   ]
+  ]
+ },
+ "F00_017": {
+  "where": "Extras: cast message (Tasuke Tokugawa)",
+  "keys": [
+   [
+    25,
+    7198
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.11,
+    "I played Tasuke Tokugawa: Toshio Furukawa here."
+   ],
+   [
+    3.26,
+    6.3,
+    "Yamato: The New Voyage, and Be Forever Yamato."
+   ],
+   [
+    8.0,
+    12.55,
+    "I watched about four hours of video, then spent another eight hours"
+   ],
+   [
+    12.7,
+    16.1,
+    "reading the 1,700-page script from cover to cover."
+   ],
+   [
+    16.5,
+    18.83,
+    "Yamato has always been a grand spectacle"
+   ],
+   [
+    18.98,
+    20.55,
+    "full of dreams and romance,"
+   ],
+   [
+    20.7,
+    23.72,
+    "but this time it adds a logical, consistent realism:"
+   ],
+   [
+    23.87,
+    28.0,
+    "a high-quality work that even science fiction fans will have to accept."
+   ],
+   [
+    27.6,
+    32.35,
+    "Do your best to clear it all, and even get a game over"
+   ],
+   [
+    32.5,
+    36.9,
+    "again and again, and enjoy the even more beautiful"
+   ],
+   [
+    36.5,
+    42.3,
+    "graphics and story, and every great line by these fine actors."
+   ]
+  ]
+ }
 }

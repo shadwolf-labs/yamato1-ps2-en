@@ -391,3 +391,6 @@ First game of the PS2 trilogy (Bandai / BEC, 2004). Technical findings; read fir
   this way is drawn there too. Object y: 8 = very top (title), 80 = just under the Skip All bar.
 - Clock: COP0 Count (294.912 MHz) read each tick, so cue times are real time.
 - Name clash found the hard way: battlesubs' constant NKEYS vs a label: moviesubs now refuses a name used twice.
+- 2026-12-13: all clips in script/narration.json come from tools/narr_make.py (English + segment times; keys
+  from the split clips). Story cards cover the Memory-mission narration (no line there). Dialogue-log rows that
+  no scene line covers: script/log_rows.json, {file: {row offset: English}}, one row each (tools/build.py).

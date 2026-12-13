@@ -116,9 +116,11 @@ def log_rows(logmap, msgs, en):
     return out
 
 
-def translate_file(data, msgs, en, report, logmap=None, scene=True):
-    """Append English for translated messages of one sub-file; returns new bytes or None if unchanged."""
+def translate_file(data, msgs, en, report, logmap=None, scene=True, extra_rows=None):
+    """Append English for translated messages of one sub-file; returns new bytes or None if unchanged.
+    extra_rows: {piece offset: English} log rows placed one to one (script/log_rows.json)."""
     inst = log_rows(logmap, msgs, en)
+    inst.update({off: (t, 1.0) for off, t in (extra_rows or {}).items()})
     todo = [m for m in msgs if m["key"] in en or m["off"] in inst]
     if not todo:
         return None
@@ -302,6 +304,7 @@ def build(out, jump=None, files_only=False):
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
               "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
+    narr_log = json.load(open(os.path.join(ROOT, "script", "log_rows.json"), encoding="utf-8"))
     changed = 0
     for name, f in cat["files"].items():
         # battle containers (spa/spd, ~6.6 MB each) are loaded whole into the heap, which had 13.5 MB free
@@ -311,7 +314,8 @@ def build(out, jump=None, files_only=False):
         entext.SPACES = name in PACKED
         global SHORT_SPACES
         SHORT_SPACES = HARD_SHORT if re.match(r"dat/sp[ad]\d\d\.dat$", name) else 0
-        new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
+        new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene,
+                             narr_log.get(name))
         entext.SPACES = False
         SHORT_SPACES = 0
         if new is not None:

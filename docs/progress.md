@@ -1,5 +1,34 @@
 # Progress
 
+## 2026-12-13 - all narration clips subtitled; dialogue-log gaps filled
+
+**Finished**
+- tools/narr_make.py writes script/narration.json (edit the English there): 29 clips, 89 lines. Title screen
+  and cast messages (Extras) at the very top (y 8); story clips just under the Skip All bar (y 80). Covered:
+  prologue N00 7-10, the series-history/ending narrations 2, 11-18, Dessler (93/94), Memory missions 40/41/50/58,
+  cast messages F00 13-17. Lines up to 624 px; longer sentences split into several timed lines.
+- Not subtitled, on purpose: the Memory-mission narrations that the scene already shows as a full-page story
+  card (N00 32-39, 42-49, 51-57, 59-62; cards translated in milestone 8, tools/cards.py); the load-screen
+  recaps (F00 0-12 = N00 80-92, English pictures); N00 0, 1, 19-31, 63-79 (scenes for game 2/3's story or
+  never played; 63-79 have speech and could be added if found playing); N00 95-136 (voice separation +
+  voice detection: no speech, music/effects only).
+- Dialogue logs: the Memory missions' narration rows (d00_m-d03_m, voice only in the scenes) now English, in
+  the story cards' wording (script/log_rows.json, placed one row per row by tools/build.py). tools/logmap.py
+  gained a second pass that links ~97 more rows of chapters 7, 11 and 13 (the log's order left the scenes'
+  order and the old walk lost its place); nothing previously linked changed. 3 last rows by hand
+  (Soldiers / Crew / Kitano's line). All chapter-log rows with Japanese now have English.
+- Checked in PCSX2: d00_00_s (card shown, no duplicate line), d01_00_s (same), a00_03_h (N00 7/8 at the top,
+  captures/narr/a03/sheet.jpg), the d00_m dialogue log (captures/narr/dlog/l0.png).
+- Opening credits overlap: NOT a bug. Every 0.5 s of the crawl checked frame by frame (captures/narr/op/col*.png):
+  no captions on top of each other. The "overlap" was an artefact of my side-by-side contact sheet.
+
+**Learned**
+- Chapter-end menu confirms with Circle (the Japanese way), not Cross.
+- Whisper large-v2 with --ff_vocal_extract mdx_kim2 --vad_filter True is reliable for "is there speech at all".
+
+**Next step**: the PS3 report of a character portrait drawn over the dialogue text (place unknown: ask the user
+  if they remember the scene); user review of the narration lines; then 1.0.3.
+
 ## 2026-12-12 (night) - play copy of PCSX2 for the user
 
 **Finished**: the user reported serious problems on a real PS3 and asked to see the game. The test copy
