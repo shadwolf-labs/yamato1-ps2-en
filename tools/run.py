@@ -17,10 +17,11 @@ Steps (run in order):
   peek:ADDR:LEN     print memory (hex)
   poke:ADDR:VAL     write a 32-bit word
   ff:on / ff:off    fast-forward (unlimited speed) on/off
+  rec               start/stop PCSX2's video capture with sound (captures/pcsx2/videos, MP4)
   watch:ADDR:S:NAME for S seconds, whenever the 32-bit word at ADDR changes to a new non-zero value,
                     print it (and the word after it) and take a screenshot 0.6 s later (NAME_NNN.png);
                     e.g. watch:5f8ee8:120:v = each voice clip started (its sector, then its file)
---state SLOT loads a save state first. Default image: the original disc (opened read-only).
+--state SLOT loads a save state first. --pcsx2 DIR --port N: another PCSX2 copy (e.g. captures/pcsx2_play_test). Default image: the original disc (opened read-only).
 """
 import os
 import sys
@@ -92,14 +93,21 @@ def step(p, out, st, t0, watched):
         watched[(a, name)] = (last, n)
     elif kind == "ff":
         p.key("O")
+    elif kind == "rec":
+        p.key("V")
     else:
         raise SystemExit("unknown step " + st)
     print(stamp, flush=True)
 
 
-def run(out, steps, image=ORIGINAL, state=None):
+def run(out, steps, image=ORIGINAL, state=None, pcsx2_dir=None, port=None):
     os.makedirs(out, exist_ok=True)
-    p = pcsx2_ctl.Pcsx2(image)
+    kw = {}
+    if pcsx2_dir:
+        kw["pcsx2_dir"] = os.path.abspath(pcsx2_dir)
+    if port:
+        kw["port"] = int(port)
+    p = pcsx2_ctl.Pcsx2(image, **kw)
     t0 = time.time()
     watched = {}
     try:
@@ -121,7 +129,11 @@ def main(argv):
         i = argv.index("--image"); image = argv[i + 1]; del argv[i:i + 2]
     if "--state" in argv:
         i = argv.index("--state"); state = argv[i + 1]; del argv[i:i + 2]
-    run(argv[0], argv[1:], image, state)
+    opts = {}
+    for flag, key in (("--pcsx2", "pcsx2_dir"), ("--port", "port")):
+        if flag in argv:
+            i = argv.index(flag); opts[key] = argv[i + 1]; del argv[i:i + 2]
+    run(argv[0], argv[1:], image, state, **opts)
     return 0
 
 

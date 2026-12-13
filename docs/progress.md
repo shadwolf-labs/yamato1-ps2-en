@@ -7,7 +7,17 @@
   with sound on, controllers on (SDL/XInput, pad 1 mapped to the first controller, keyboard kept), PINE off,
   main window shown. Launched visibly on the user's desktop with the 1.0.2 disc. captures/pcsx2 unchanged.
 
-**Next step**: the user's description of the PS3 problems (what, where, which PS3 model and how it was run).
+**PS3 report (CECHE01; user: no subtitles in "the movie after the title screen", same in the play copy)**:
+  not reproduced yet. New Game on the 1.0.2 disc in the test copy and in captures/pcsx2_play_test (an exact
+  copy of the play copy, PINE on port 28126) both show REM_00's three narration subtitles
+  (captures/ps3bug/play_sheet.jpg, your_setup_subtitles.png). Title-idle demo: same. Original disc: Start
+  didn't skip the opening, so no comparison yet. Recording with sound works (tools/run.py step rec; --pcsx2/--port
+  for another copy); Whisper on the 93 s recording ran >20 min and was stopped.
+- Found: opening credits (SCEN_OP) show two English captions on top of each other during changes
+  ("Leiji Matsumpment Staff"): needs a fix.
+- User also saw a character portrait drawn over dialogue text on the PS3 (not yet located).
+
+**Next step**: the user's screenshot/photo of the exact moment, then fix; credits overlap fix.
 
 ## 2026-12-12 (evening) - patched 1.0.2 disc image made
 
